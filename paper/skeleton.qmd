@@ -1,0 +1,107 @@
+---
+title: "TITLE: must contain the word data or dataset"
+format:
+  docx: default
+  html: default
+execute:
+  echo: false
+  message: false
+  warning: false
+---
+
+<!--
+Skeleton of the JeSLIB Data in Action template (Version 1, 2024-03-12),
+paper/jeslib-template.docx. Every version of the paper starts from a copy of
+this file. Rules from the template and the journal guidelines:
+
+- Do not add or remove headings. Fill every section; write "None" or
+  "Not applicable" where a section does not apply.
+- Main text (Background to Limitations, without Table 1) at most 1,000
+  words; abstract at most 250 words. Rscript paper/render.R <file> checks.
+- Pure description of the data: no analysed results, discussion,
+  interpretation or conclusions.
+- No tables or figures except Table 1.
+- Numbers only through inline R from paper/_common.R, never typed.
+- References in Chicago author-date (17th edition) with full https://doi.org/
+  links; cite with BibTeX keys from paper/references.bib, which is the Zotero
+  collection man-data-washopenresearch.
+-->
+
+```{r setup}
+source(rprojroot::find_package_root_file("paper", "_common.R"))
+```
+
+# Article Information
+
+## Article title
+
+TITLE, the same as in the YAML header.
+
+## Authors
+
+<!-- Full name, affiliation, postal address, email and ORCID for each author;
+mark the corresponding author. -->
+
+## Abstract
+
+<!-- At most 250 words: the dataset, the data collection process and its
+reuse potential. No conclusions or interpretations. -->
+
+## Keywords
+
+<!-- Three to ten keywords or keyword phrases, separated by commas. -->
+
+# Background
+
+<!-- The purpose and objective of the data, to put them in context. Why were
+the data collected? Are they a side product of another study? -->
+
+# Value of the Data
+
+<!-- Why the data may be of value to other researchers for reuse. No
+conclusions or inferences. May be a bulleted list. -->
+
+# Related Research Article(s)
+
+<!-- Citations of related publications or outputs based on the same data, as
+a bulleted list if there are several; otherwise "None" or "Not applicable". -->
+
+# Table 1: Overview of data files/datasets
+
+```{r table1}
+knitr::kable(table1)
+```
+
+# Data description and Methods
+
+<!-- The dataset and how the data were acquired: design and methods in
+enough detail for others to reproduce the data, including any processing and
+why. Purely descriptive. The update and versioning policy goes at the end of
+this section, since the template has no section for it. -->
+
+# Limitations
+
+<!-- Problems with collection or curation, sample sizes, quality, biases.
+May be a bulleted list; otherwise "None" or "Not applicable". -->
+
+# Additional Information
+
+## Acknowledgements
+
+<!-- Ethics approval and consent to participate; funding (funder, grant
+numbers, initials of the authors who received each award); other
+acknowledgements. -->
+
+## Data Availability Statement
+
+The data and materials described in this Data in Action article can be freely and openly accessed on Zenodo under `r doi_url(version_doi)`. Please see Table 1 for details and links to the data.
+
+## Conflict of interest
+
+<!-- Any potential conflict of interest, or: "The author(s) declare no
+conflict of interest associated with the publication of this manuscript." -->
+
+# References
+
+::: {#refs}
+:::

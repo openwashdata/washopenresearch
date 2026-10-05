@@ -21,3 +21,4 @@
 ^CONTEXT\.md$
 ^inst/extdata$
 ^prompts$
+^paper$
