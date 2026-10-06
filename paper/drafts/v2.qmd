@@ -1,0 +1,124 @@
+---
+title: "washopenresearch: how FAIR is WASH? Dataset on data sharing practices in the water sanitation and hygiene sector"
+bibliography: ../references.bib
+csl: ../chicago-author-date-17th-edition.csl
+format:
+  docx: default
+  html: default
+execute:
+  echo: false
+  message: false
+  warning: false
+---
+
+```{r setup}
+source(rprojroot::find_package_root_file("paper", "_common.R"))
+```
+
+```{r counts}
+# Extra descriptive counts for this draft, computed from the datasets list.
+iwa <- names(datasets)[vapply(datasets, function(d) all(grepl("iwaponline", d$paper_url)), logical(1))]
+n_iwa <- length(iwa)
+n_frozen <- length(frozen)
+n_whole <- sum(coverage$articles[coverage$updates == "monthly"])
+n_vars_iwa <- ncol(datasets$washdev)
+n_vars_plos <- ncol(datasets$ploswater)
+n_datapapers <- nrow(datasets$datapapers)
+row_of <- function(name) coverage[coverage$dataset == name, ]
+cov_text <- function(name) {
+  r <- row_of(name)
+  paste0(fmt(r$articles), " articles, ", r$first_year, " to ", r$last_year)
+}
+```
+
+# Article Information
+
+## Article title
+
+washopenresearch: how FAIR is WASH? Dataset on data sharing practices in the water sanitation and hygiene sector
+
+## Authors
+
+- Lars Schöbitz (corresponding author). Global Health Engineering, ETH Zürich, Clausiusstrasse 37, CLD D 10.1, 8092 Zürich, Switzerland. lschoebitz@ethz.ch. ORCID 0000-0003-2196-5015.
+- Mian Zhong. Affiliation and postal address [to follow]. Email [to follow]. ORCID 0009-0009-4546-7214.
+- Ludwig Luz. Affiliation and postal address [to follow]. lluz@ethz.ch. ORCID 0009-0007-9248-3204.
+- Yash Dubey. Energy and Technology Policy, ETH Zürich, Clausiusstrasse 37, CLD C 11, 8092 Zürich, Switzerland. yash.dubey@gess.ethz.ch. ORCID 0009-0001-2849-970X.
+- Elizabeth Tilley. Global Health Engineering, ETH Zürich, Clausiusstrasse 37, CLD D 10.1, 8092 Zürich, Switzerland. Email [to follow]. ORCID 0000-0002-2095-9724 [to follow: confirmation].
+
+## Abstract
+
+washopenresearch is an R data package that records, for published articles in water, sanitation and hygiene (WASH) research, whether and how the authors made their data available. Version `r paper_version` holds `r n_datasets` datasets with `r fmt(n_articles)` articles published from `r first_year` to `r last_year`. Of these, `r n_monthly` datasets each cover every article of a journal in which WASH research makes up more than half of the output: `r n_iwa` journals of IWA Publishing and PLOS Water. The other `r n_frozen` datasets are smaller and frozen: articles selected by a university newsletter, and WASH data papers in dedicated data journals. For each article the data record bibliographic metadata, the data availability statement and its type, the supplementary files, author names, affiliations, countries and ORCID iDs, and keywords. The IWA journals are collected by paced crawling of open access article pages, PLOS Water through its public API. A pipeline rebuilds every dataset from committed raw snapshots and decision sheets, checks each one against written validation rules, and is tested for reproducibility on every change. The datasets are released monthly on Zenodo as CSV, Excel and R data files with a data dictionary. The data can support research on data sharing practices, journal and funder policy work, the discovery of reusable WASH data, and the evaluation of training in open data practices.
+
+## Keywords
+
+data availability statements, data sharing, open research data, FAIR data, water sanitation and hygiene, metascience, research data management, R package, reproducible pipeline
+
+# Background
+
+We started collecting these data to establish a baseline of data sharing practices in the water, sanitation and hygiene (WASH) sector. The baseline lets us ask which types of files authors attach to their articles or deposit in repositories. It also helps us find data that could be republished through the data sharing workflows of openwashdata, a community for open data in WASH.
+
+We also teach online courses on data science with R, Git and GitHub, and Quarto, in which participants share a dataset following FAIR practices as part of a capstone project. The baseline will let us track whether these courses leave a lasting mark on the research practices of participants.
+
+The work is funded by the Open Research Data Program of the ETH Board. A separate research article analyses the data.
+
+# Value of the Data
+
+- Metascience researchers who study data sharing practices can reuse the data, and can apply the same collection methods to other fields of research.
+- Journal editors who want to change data sharing practices can see which statement types appear in their field. The data can help build the capacity of reviewers to respond to data availability statements and to request a data deposit where appropriate.
+- Funders who want to support rigorous research can identify where data sharing practices are already in place.
+- WASH researchers can use the statements and repository links to discover data for reuse.
+- openwashdata uses the data to evaluate its courses and measure their impact.
+
+# Related Research Article(s)
+
+- A research article that analyses these data is in preparation for PLOS Water.
+
+# Table 1: Overview of data files/datasets
+
+```{r table1}
+knitr::kable(table1)
+```
+
+# Data description and Methods
+
+The `r n_monthly` whole-journal datasets hold `r fmt(n_whole)` articles: `washdev` (`r cov_text("washdev")`), `ws` (`r cov_text("ws")`), `jwh` (`r cov_text("jwh")`), `aqua` (`r cov_text("aqua")`) and `ploswater` (`r cov_text("ploswater")`). A journal is indexed whole when more than half of its works match a WASH keyword list, a rule recorded in the repository's decision records. The frozen `uncnewsletter` holds articles selected by the research section of North Carolina Water News (`r cov_text("uncnewsletter")`), and `datapapers` holds WASH data papers (`r cov_text("datapapers")`).
+
+Each row is one article. The IWA datasets share `r n_vars_iwa` variables on article metadata, supplementary files (presence, number, file types, links), the data availability statement (presence, full text, type, repository links) and keywords. The statement type takes the levels "available in online repository", "in paper", "on request" and "not shareable". `ploswater` adds article type, publication date and the named repository, for `r n_vars_plos` variables. The data dictionary describes every variable.
+
+The IWA journals are collected by one R scraper that drives a headless browser through the tables of contents and reads each open access article page. PLOS Water comes from the public PLOS search API and the article XML. `datapapers` was harvested from Crossref and Europe PMC with a fixed list of WASH terms and screened by hand. `uncnewsletter` combines scraped links with manual annotation that followed a written guide. Every client identifies the project, checks robots.txt and paces its requests. The README section "Data acquisition, legal basis and ethics" gives the legal basis.
+
+A monthly command adds new journal issues to the raw snapshots and logs what each run added. A `targets` pipeline then builds the datasets from the committed snapshots, with package versions pinned in `renv.lock`. Manual corrections live in decision sheets keyed on the article identifier. Statements and affiliations that no rule resolves are written to review sheets, so nothing is reclassified silently. A validation gate stops the build when a dataset differs from the dictionary, repeats a key, holds an email address or access token, flags a statement without its text, uses a country name outside the United Nations list, or loses an article without a listed reason. On every push, continuous integration rebuilds the datasets and fails when they differ from the committed data.
+
+The dataset began as version 0.0.1 in May 2024 with `washdev` and `uncnewsletter`, collected with a Python scraper and spreadsheets [@zhong2024washopenresearch]. From July 2026 the lead author reworked it into its current state. The scraper moved to R, the other datasets were added, author email addresses were removed, and the build became the pipeline described above. Most commits of this rework were written with the AI assistant Claude (Anthropic) under the lead author's direction, and each such commit carries a trailer that says so [AI declaration: citation to follow].
+
+From version 1.0.0 on, the schema stays stable. New data appear monthly as minor versions. A release may append new journal issues and correct records through decision sheets, each correction with a changelog line, and an article leaves a dataset only with a listed reason. Frozen datasets are still built but not updated. New sources arrive as new datasets and never change existing ones. A planned article-level dataset, `washarticles`, will add WASH articles from generalist journals in this way. A major version would signal a schema change. NEWS.md records every release with a coverage table. Zenodo gives each release its own version DOI and the dataset a concept DOI that resolves to the newest version [@gee2026hunt]. Users cite the version DOI of the release they used (for this article `r doi_url(version_doi)`), or the concept DOI (`r doi_url(concept_doi)`) for the dataset as it keeps changing.
+
+# Limitations
+
+- Whole-journal datasets include every article of the journal. Some articles are not WASH research in a strict sense, and editorials, corrigenda and letters are included.
+- The statement type records what authors state. "Available in online repository" does not show whether the deposit or the repository follows the FAIR principles.
+- `uncnewsletter` and `datapapers` are small and were selected by others or by a one-time screening. Whether they remain separate datasets is under review. The source of the citation counts in `uncnewsletter` is not recorded.
+- The IWA data depend on what the article pages show. Links to IWA supplementary files keep the file path only, because the signed download links expire.
+
+# Additional Information
+
+## Acknowledgements
+
+Ethics approval and consent to participate: not applicable. The data describe published articles and involve no human participants. Author names, affiliations and ORCID iDs are kept. Author email addresses were removed from the datasets, the raw snapshots and the git history, and their removal from the archive of version 0.0.1 on Zenodo has been requested. The README section "Data acquisition, legal basis and ethics" sets out the legal basis and how to request a correction or removal.
+
+Funding: Open Research Data Program of the ETH Board, no grant number (E.T., L.S.).
+
+Other acknowledgements: none.
+
+## Data Availability Statement
+
+The data and materials described in this Data in Action article can be freely and openly accessed on Zenodo under `r doi_url(version_doi)`. Please see Table 1 for details and links to the data.
+
+## Conflict of interest
+
+The `r n_iwa` IWA datasets come from journals of IWA Publishing, and `washdev` covers the Journal of Water, Sanitation and Hygiene for Development. Elizabeth Tilley is an editor of that journal [exact title to follow], and Lars Schöbitz is a reviewer for it. The other authors declare no conflict of interest.
+
+# References
+
+::: {#refs}
+:::

@@ -40,10 +40,10 @@ if (length(bib) > 0 && any(startsWith(bib, "@"))) {
   message("Zotero not reachable; using the committed references.bib")
 }
 
-meta <- c(
-  "-M", paste0("bibliography=", file.path(paper, "references.bib")),
-  "-M", paste0("csl=", file.path(paper, "chicago-author-date-17th-edition.csl"))
-)
+# The bibliography and the citation style are set in each file's YAML
+# header: passed with -M alone, Quarto does not run citeproc and the
+# citations stay as raw keys.
+meta <- character()
 render <- function(to, ext, extra = character()) {
   # Quarto writes the output into the working directory, so run it from the
   # folder of the input.

@@ -1,5 +1,7 @@
 ---
 title: "TITLE: must contain the word data or dataset"
+bibliography: ../references.bib
+csl: ../chicago-author-date-17th-edition.csl
 format:
   docx: default
   html: default
