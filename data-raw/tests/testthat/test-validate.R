@@ -126,15 +126,6 @@ test_that("a country value that is not a UN name is rejected", {
   expect_error(validate(data), "un_country_names.*UGA")
 })
 
-test_that("a frozen dataset with a changed row count is rejected", {
-  data <- clean_dataset()
-  files <- gate_files(data, name = "uncnewsletter")
-  expect_error(
-    validate(data, name = "uncnewsletter", files = files),
-    "frozen_row_count.*expected 173"
-  )
-})
-
 test_that("an article lost since the last release is rejected", {
   released <- clean_dataset()
   data <- released[-2, ]

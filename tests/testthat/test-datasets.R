@@ -7,12 +7,6 @@
 # datasets grow with every monthly update, so their row counts have a floor
 # and no fixed value.
 
-test_that("frozen datasets keep their row counts", {
-  # No acquisition runs for these two sources any more.
-  expect_equal(nrow(uncnewsletter), 173)
-  expect_equal(nrow(datapapers), 8)
-})
-
 test_that("live datasets never fall below their v0.4.0 row counts", {
   expect_gte(nrow(washdev), 1173)
   expect_gte(nrow(ws), 4884)
@@ -28,9 +22,7 @@ test_that("every article appears once per dataset", {
   expect_false(anyDuplicated(ws$paperid) > 0)
   expect_false(anyDuplicated(jwh$paperid) > 0)
   expect_false(anyDuplicated(aqua$paperid) > 0)
-  expect_false(anyDuplicated(uncnewsletter$paperid) > 0)
   expect_false(anyDuplicated(ploswater$doi) > 0)
-  expect_false(anyDuplicated(datapapers$doi) > 0)
 })
 
 test_that("no dataset carries author email addresses", {
@@ -38,8 +30,7 @@ test_that("no dataset carries author email addresses", {
   # See drop_author_emails() in data-raw/helpers.R.
   datasets <- list(
     washdev = washdev, ws = ws, jwh = jwh, aqua = aqua,
-    ploswater = ploswater, uncnewsletter = uncnewsletter,
-    datapapers = datapapers
+    ploswater = ploswater
   )
   for (name in names(datasets)) {
     expect_false(
@@ -56,8 +47,7 @@ test_that("no free-text field carries an email address", {
   pattern <- "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"
   datasets <- list(
     washdev = washdev, ws = ws, jwh = jwh, aqua = aqua,
-    ploswater = ploswater, uncnewsletter = uncnewsletter,
-    datapapers = datapapers
+    ploswater = ploswater
   )
   for (name in names(datasets)) {
     data <- datasets[[name]]
@@ -76,8 +66,7 @@ test_that("no URL carries an access token", {
   # expired Silverchair signatures in #10.
   datasets <- list(
     washdev = washdev, ws = ws, jwh = jwh, aqua = aqua,
-    ploswater = ploswater, uncnewsletter = uncnewsletter,
-    datapapers = datapapers
+    ploswater = ploswater
   )
   # A JWT after "token=", or any access_token parameter. The "=" sits in a
   # character class so that this file holds no literal a secret scanner
@@ -101,8 +90,7 @@ test_that("no statement states a password", {
   # the password and keeps the sentence.
   datasets <- list(
     washdev = washdev, ws = ws, jwh = jwh, aqua = aqua,
-    ploswater = ploswater, uncnewsletter = uncnewsletter,
-    datapapers = datapapers
+    ploswater = ploswater
   )
   stated_password <- "(password|passcode)\\s*[:=]"
   for (name in names(datasets)) {
@@ -122,8 +110,7 @@ test_that("country columns hold no three letter codes", {
   # shipped ISO codes for 33 correspondence authors up to v0.4.0.
   datasets <- list(
     washdev = washdev, ws = ws, jwh = jwh, aqua = aqua,
-    ploswater = ploswater, uncnewsletter = uncnewsletter,
-    datapapers = datapapers
+    ploswater = ploswater
   )
   for (name in names(datasets)) {
     data <- datasets[[name]]
@@ -153,7 +140,7 @@ test_that("das_type uses the shared levels where a statement was mapped", {
 
 test_that("no dataset holds list columns", {
   # List columns break the flat-file exports (issue #8).
-  for (data in list(washdev, ws, jwh, aqua, ploswater, uncnewsletter, datapapers)) {
+  for (data in list(washdev, ws, jwh, aqua, ploswater)) {
     expect_false(any(vapply(data, is.list, logical(1))))
   }
 })
@@ -161,7 +148,7 @@ test_that("no dataset holds list columns", {
 test_that("every flagged data availability statement has its text", {
   # aqua stayed out of v0.4.0 because a guessed column type had dropped all
   # 539 of its statements while the flag still said they existed.
-  for (data in list(washdev, ws, jwh, aqua, ploswater, uncnewsletter)) {
+  for (data in list(washdev, ws, jwh, aqua, ploswater)) {
     expect_false(any(data$has_das %in% TRUE & is.na(data$das)))
   }
 })

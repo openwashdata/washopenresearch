@@ -35,9 +35,8 @@
 #'
 #' @param data A data frame with the columns `das_type` and `supp_file_type`.
 #'   `is_supp`, `num_supp`, and `supp_url` are used when present to detect
-#'   supplements with an unknown format. The washdev, uncnewsletter, and
-#'   ploswater datasets and the IWA journal snapshots in `data-raw/` all
-#'   carry these.
+#'   supplements with an unknown format. The washdev and ploswater
+#'   datasets and the IWA journal snapshots in `data-raw/` all carry these.
 #'
 #' @return `data` with one character column added: `das_in_paper_support`.
 #'   `NA` for papers that do not make the in-paper claim.

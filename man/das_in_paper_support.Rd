@@ -9,9 +9,8 @@ das_in_paper_support(data)
 \arguments{
 \item{data}{A data frame with the columns \code{das_type} and \code{supp_file_type}.
 \code{is_supp}, \code{num_supp}, and \code{supp_url} are used when present to detect
-supplements with an unknown format. The washdev, uncnewsletter, and
-ploswater datasets and the IWA journal snapshots in \verb{data-raw/} all
-carry these.}
+supplements with an unknown format. The washdev and ploswater
+datasets and the IWA journal snapshots in \verb{data-raw/} all carry these.}
 }
 \value{
 \code{data} with one character column added: \code{das_in_paper_support}.

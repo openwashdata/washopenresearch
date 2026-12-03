@@ -20,9 +20,7 @@ library(targets)
 # data-raw/ would execute the scrapers and the analysis scripts.
 tar_source(c("data-raw/helpers.R", "data-raw/pipeline"))
 
-datasets <- c(
-  "washdev", "ws", "jwh", "aqua", "ploswater", "uncnewsletter", "datapapers"
-)
+datasets <- c("washdev", "ws", "jwh", "aqua", "ploswater")
 iwa_journals <- c("washdev", "ws", "jwh", "aqua")
 
 # The two targets of a dataset: <dataset>_built holds what the build
@@ -73,11 +71,6 @@ list(
   tar_target(jwh_raw_file, "data-raw/jwh.csv", format = "file"),
   tar_target(aqua_raw_file, "data-raw/aqua.csv", format = "file"),
   tar_target(ploswater_raw_file, "data-raw/ploswater.csv", format = "file"),
-  tar_target(
-    uncnewsletter_raw_file, "data-raw/unc-article-url-manual-collection.csv",
-    format = "file"
-  ),
-  tar_target(datapapers_raw_file, "data-raw/datapapers_raw.csv", format = "file"),
 
   # Inputs of the validation gate --------------------------------------------
   tar_target(dictionary_file, "data-raw/dictionary.csv", format = "file"),
@@ -96,31 +89,11 @@ list(
     ploswater_das_fixes_file, "data-raw/ploswater-das-fixes.csv",
     format = "file"
   ),
-  tar_target(
-    uncnewsletter_supp_fixes_file, "data-raw/uncnewsletter-supp-fixes.csv",
-    format = "file"
-  ),
-  tar_target(
-    datapapers_screening_file, "data-raw/datapapers_screening.csv",
-    format = "file"
-  ),
-  tar_target(
-    datapapers_country_fixes_file, "data-raw/datapapers_country_fixes.csv",
-    format = "file"
-  ),
-  tar_target(
-    datapapers_repo_fixes_file, "data-raw/datapapers_repo_fixes.csv",
-    format = "file"
-  ),
 
-  # Frozen inputs ------------------------------------------------------------
+  # Frozen input -------------------------------------------------------------
   # Written once by data-raw/backfill_dois.R; not regenerated.
   tar_target(
     washdev_doi_backfill_file, "data-raw/washdev-doi-backfill.csv",
-    format = "file"
-  ),
-  tar_target(
-    uncnewsletter_doi_backfill_file, "data-raw/uncnewsletter-doi-backfill.csv",
     format = "file"
   ),
 
@@ -140,23 +113,6 @@ list(
   dataset_target(
     "ploswater",
     build_ploswater(ploswater_raw_file, das_fixes_file = ploswater_das_fixes_file)
-  ),
-  dataset_target(
-    "uncnewsletter",
-    build_uncnewsletter(
-      uncnewsletter_raw_file,
-      supp_fixes_file = uncnewsletter_supp_fixes_file,
-      doi_backfill_file = uncnewsletter_doi_backfill_file
-    )
-  ),
-  dataset_target(
-    "datapapers",
-    build_datapapers(
-      datapapers_raw_file,
-      screening_file = datapapers_screening_file,
-      country_fixes_file = datapapers_country_fixes_file,
-      repo_fixes_file = datapapers_repo_fixes_file
-    )
   ),
 
   # Committed outputs --------------------------------------------------------

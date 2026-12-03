@@ -1,3 +1,20 @@
+# washopenresearch (development version)
+
+## Breaking changes
+
+- The datasets `uncnewsletter` (173 articles) and `datapapers` (8 articles)
+  were removed from the package. Version 0.6.0 is the last version that
+  holds them:
+  <https://github.com/openwashdata/washopenresearch/releases/tag/v0.6.0>.
+  That release keeps both datasets, their CSV and XLSX exports, their raw
+  inputs and the code that built them. The package now holds the five
+  whole journal datasets `washdev`, `ws`, `jwh`, `aqua` and `ploswater`.
+  These five did not change with the removal.
+- Removed with the two datasets: their help pages, their rows in the data
+  dictionary, their sections and examples in the README, their raw inputs,
+  sheets and scripts in `data-raw/`, and the rule of the validation gate
+  that fixed their row counts.
+
 # washopenresearch 0.6.0
 
 The first monthly data update. It adds 47 articles to `ploswater`. The four

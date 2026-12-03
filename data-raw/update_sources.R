@@ -3,8 +3,7 @@
 #
 # Runs the IWA journals (washdev, jwh, aqua, ws) one after the other, with a
 # cooldown in between so that they never compete for the same IP address and
-# trip the site's throttle, then PLOS Water. The UNC newsletter and the data
-# papers are frozen and have no acquisition step.
+# trip the site's throttle, then PLOS Water.
 #
 # Each scraper runs as its own R process. The IWA scraper and the PLOS Water
 # downloader define helper functions with the same names, so in one session

@@ -4,12 +4,7 @@
 
 # The column that identifies an article in a dataset.
 dataset_key <- function(name) {
-  if (name %in% c("ploswater", "datapapers")) "doi" else "paperid"
-}
-
-# Datasets that no acquisition updates any more, with their row counts.
-frozen_row_counts <- function() {
-  c(uncnewsletter = 173L, datapapers = 8L)
+  if (name == "ploswater") "doi" else "paperid"
 }
 
 # The dataset as shipped in the last release, or NULL when that release did
@@ -130,12 +125,6 @@ gate_rules <- function() {
       if (length(unknown) > 0) {
         paste("country values that are not UN names:",
               paste(utils::head(unknown, 10), collapse = ", "))
-      }
-    },
-    frozen_row_count = function(data, context) {
-      expected <- frozen_row_counts()[context$name]
-      if (!is.na(expected) && nrow(data) != expected) {
-        paste0("frozen dataset has ", nrow(data), " rows, expected ", expected)
       }
     },
     no_lost_keys = function(data, context) {
