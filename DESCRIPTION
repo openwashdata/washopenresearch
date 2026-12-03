@@ -20,7 +20,6 @@ Depends:
 Imports:
     dplyr
 Suggests:
-    europepmc,
     rcrossref,
     testthat (>= 3.0.0)
 LazyData: true

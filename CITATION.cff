@@ -128,18 +128,6 @@ references:
   year: '2026'
   doi: 10.32614/CRAN.package.dplyr
 - type: software
-  title: europepmc
-  abstract: 'europepmc: R Interface to the Europe PubMed Central RESTful Web Service'
-  notes: Suggests
-  url: https://docs.ropensci.org/europepmc/
-  repository: https://CRAN.R-project.org/package=europepmc
-  authors:
-  - family-names: Jahn
-    given-names: Najko
-    email: najko.jahn@gmail.com
-  year: '2026'
-  doi: 10.32614/CRAN.package.europepmc
-- type: software
   title: rcrossref
   abstract: 'rcrossref: Client for Various ''CrossRef'' ''APIs'''
   notes: Suggests
