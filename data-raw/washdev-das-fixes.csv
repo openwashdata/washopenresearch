@@ -1,0 +1,8 @@
+paperid,das_type,reason
+99802,available in online repository,"Not confirmed by the maintainer. The statement points to public sources that the authors did not deposit themselves: the survey portals of NFHS, NSSO, IHDS and UDISE. The level holds if ""available in online repository"" covers such sources; if it does not, the cell is empty."
+105669,on request,The statement says the data are available upon reasonable request. Decided by the maintainer on 2026-10-05.
+107295,,"The statement is the template text of another publisher (MDPI) and says nothing about the data of this article, so it fits none of the levels. Decided by the maintainer on 2026-10-05."
+107910,in paper,The statement says all relevant data are provided as supplementary material. Decided by the maintainer on 2026-10-05.
+110627,available in online repository,The sequencing data are in the NCBI Sequence Read Archive under a BioProject ID. Decided by the maintainer on 2026-10-05.
+111441,on request,The data are not public for ethical and confidentiality reasons and are available from the corresponding author on reasonable request. Decided by the maintainer on 2026-10-05.
+111764,on request,The data are available from the corresponding authors upon request. Decided by the maintainer on 2026-10-05.

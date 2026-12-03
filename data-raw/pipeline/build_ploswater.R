@@ -22,7 +22,7 @@ ploswater_raw_col_types <- function() {
 # online repository > in paper > on request > not shareable. A statement no
 # rule catches stays NA and is listed in the review sheet. A statement the
 # rules cannot settle is decided by hand in the decision sheet
-# data-raw/ploswater-das-fixes.csv, see apply_ploswater_das_fixes().
+# data-raw/ploswater-das-fixes.csv, see apply_das_fixes().
 classify_ploswater_das <- function(has_das, das, das_repo_url) {
   detect <- function(pattern) {
     stringr::str_detect(das, stringr::regex(pattern, ignore_case = TRUE))
@@ -38,25 +38,13 @@ classify_ploswater_das <- function(has_das, das, das_repo_url) {
     detect("cannot be (shared|made)|not (be )?(publicly )?(available|shared)|restrictions apply|third[- ]party") ~ "not shareable",
     .default = NA_character_
   )
-  # All shared levels are declared, whether or not each one occurs.
-  factor(das_type, levels = das_type_levels())
+  das_type_factor(das_type)
 }
 
-# Apply the decision sheet of das_type (columns doi, das_type, reason): the
-# das_type of a listed article replaces the classified one. The value must
-# be one of the shared levels; `reason` says why, for the reader of the
-# sheet, and is not used.
+# Apply the das_type decision sheet of PLOS Water, which is keyed on the
+# DOI (columns doi, das_type, reason). See apply_das_fixes().
 apply_ploswater_das_fixes <- function(data, das_fixes_file) {
-  sheet <- read_doi_sheet(das_fixes_file, data)
-  unknown <- setdiff(sheet$das_type[!is.na(sheet$das_type)], das_type_levels())
-  if (length(unknown) > 0) {
-    stop(das_fixes_file, " has a das_type that is not one of the shared levels: ",
-         paste(unknown, collapse = ", "), call. = FALSE)
-  }
-  data$das_type <- as.character(data$das_type)
-  data <- apply_decisions(data, sheet, "das_type", key = "doi")
-  data$das_type <- factor(data$das_type, levels = das_type_levels())
-  data
+  apply_das_fixes(data, read_doi_sheet(das_fixes_file, data), "doi", das_fixes_file)
 }
 
 # Build the dataset: the shared column layout, the das_type classification,

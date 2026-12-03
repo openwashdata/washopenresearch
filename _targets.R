@@ -57,7 +57,9 @@ dataset_files <- lapply(datasets, function(name) {
 iwa_review_files <- lapply(iwa_journals, function(name) {
   tar_target_raw(
     paste0(name, "_review_files"),
-    bquote(write_iwa_review_sheets(.(as.symbol(name)), .(name))),
+    bquote(write_iwa_review_sheets(
+      .(as.symbol(name)), .(name), .(as.symbol(paste0(name, "_das_fixes_file")))
+    )),
     format = "file"
   )
 })
@@ -85,6 +87,14 @@ list(
     washdev_supp_type_fixes_file, "data-raw/washdev-supp-type-fixes.csv",
     format = "file"
   ),
+  # One das_type decision sheet per dataset.
+  tar_target(
+    washdev_das_fixes_file, "data-raw/washdev-das-fixes.csv",
+    format = "file"
+  ),
+  tar_target(ws_das_fixes_file, "data-raw/ws-das-fixes.csv", format = "file"),
+  tar_target(jwh_das_fixes_file, "data-raw/jwh-das-fixes.csv", format = "file"),
+  tar_target(aqua_das_fixes_file, "data-raw/aqua-das-fixes.csv", format = "file"),
   tar_target(
     ploswater_das_fixes_file, "data-raw/ploswater-das-fixes.csv",
     format = "file"
@@ -104,12 +114,22 @@ list(
       washdev_raw_file, iwa_config("washdev"),
       country_fixes_file = washdev_country_fixes_file,
       supp_type_fixes_file = washdev_supp_type_fixes_file,
-      doi_backfill_file = washdev_doi_backfill_file
+      doi_backfill_file = washdev_doi_backfill_file,
+      das_fixes_file = washdev_das_fixes_file
     )
   ),
-  dataset_target("ws", build_iwa(ws_raw_file, iwa_config("ws"))),
-  dataset_target("jwh", build_iwa(jwh_raw_file, iwa_config("jwh"))),
-  dataset_target("aqua", build_iwa(aqua_raw_file, iwa_config("aqua"))),
+  dataset_target(
+    "ws",
+    build_iwa(ws_raw_file, iwa_config("ws"), das_fixes_file = ws_das_fixes_file)
+  ),
+  dataset_target(
+    "jwh",
+    build_iwa(jwh_raw_file, iwa_config("jwh"), das_fixes_file = jwh_das_fixes_file)
+  ),
+  dataset_target(
+    "aqua",
+    build_iwa(aqua_raw_file, iwa_config("aqua"), das_fixes_file = aqua_das_fixes_file)
+  ),
   dataset_target(
     "ploswater",
     build_ploswater(ploswater_raw_file, das_fixes_file = ploswater_das_fixes_file)
@@ -119,7 +139,8 @@ list(
   dataset_files,
   iwa_review_files,
   tar_target(
-    ploswater_review_files, write_ploswater_review_sheets(ploswater),
+    ploswater_review_files,
+    write_ploswater_review_sheets(ploswater, ploswater_das_fixes_file),
     format = "file"
   )
 )

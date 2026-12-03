@@ -51,8 +51,7 @@ test_that("no free-text field carries an email address", {
   )
   for (name in names(datasets)) {
     data <- datasets[[name]]
-    # Text columns and the levels of factor columns: an unmapped statement
-    # keeps its full text in das_type, which is a factor.
+    # Text columns and the levels of factor columns.
     text <- unlist(lapply(data, function(column) {
       if (is.character(column)) column else if (is.factor(column)) levels(column)
     }))
@@ -131,10 +130,16 @@ test_that("the IWA datasets share one schema", {
   expect_setequal(names(aqua), names(washdev))
 })
 
-test_that("das_type uses the shared levels where a statement was mapped", {
-  shared <- c("available in online repository", "in paper", "on request")
-  for (data in list(washdev, ws, jwh, aqua)) {
-    expect_true(any(levels(data$das_type) %in% shared))
+test_that("das_type has the same five levels in every dataset", {
+  # A statement that fits none of the levels has a missing das_type; its
+  # text is in das.
+  five_levels <- c(
+    "available in online repository", "in paper", "on request",
+    "not shareable", "no data generated"
+  )
+  for (data in list(washdev, ws, jwh, aqua, ploswater)) {
+    expect_s3_class(data$das_type, "factor")
+    expect_identical(levels(data$das_type), five_levels)
   }
 })
 

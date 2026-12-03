@@ -14,7 +14,10 @@ clean_dataset <- function() {
       "Data are available at https://zenodo.org/records/1 (password [removed]).",
       NA
     ),
-    das_type = factor(c("in paper", "available in online repository", NA))
+    das_type = factor(
+      c("in paper", "available in online repository", NA),
+      levels = das_type_levels()
+    )
   )
 }
 
@@ -28,7 +31,7 @@ gate_files <- function(data = clean_dataset(), name = "ws", removed = NULL) {
       file_name = paste0(name, ".rda"),
       variable_name = names(data),
       variable_type = "x",
-      description = "x"
+      description = ifelse(names(data) == "das_type", das_type_description(), "x")
     ),
     dictionary
   )
@@ -118,6 +121,39 @@ test_that("a statement flag without statement text is rejected", {
   data <- clean_dataset()
   data$das[1] <- NA
   expect_error(validate(data), "statement_text")
+})
+
+test_that("a das_type with a statement as a level is rejected", {
+  data <- clean_dataset()
+  levels(data$das_type) <- c(levels(data$das_type), "All relevant data are on a shelf.")
+  expect_error(validate(data), "statement_type_levels")
+})
+
+test_that("a das_type that does not declare all five levels is rejected", {
+  data <- clean_dataset()
+  data$das_type <- droplevels(data$das_type)
+  expect_error(validate(data), "statement_type_levels")
+})
+
+test_that("a das_type with the levels in another order is rejected", {
+  data <- clean_dataset()
+  data$das_type <- factor(data$das_type, levels = rev(das_type_levels()))
+  expect_error(validate(data), "statement_type_levels")
+})
+
+test_that("a das_type that is text is rejected", {
+  data <- clean_dataset()
+  data$das_type <- as.character(data$das_type)
+  expect_error(validate(data), "statement_type_levels")
+})
+
+test_that("a dictionary that describes das_type in other words is rejected", {
+  files <- gate_files()
+  dictionary <- readr::read_csv(files$dictionary, col_types = readr::cols(.default = "c"))
+  dictionary$description[dictionary$variable_name == "das_type"] <-
+    "Type of the data availability statement"
+  readr::write_csv(dictionary, files$dictionary)
+  expect_error(validate(clean_dataset(), files = files), "statement_type_description")
 })
 
 test_that("a country value that is not a UN name is rejected", {

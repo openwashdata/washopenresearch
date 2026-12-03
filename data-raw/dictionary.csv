@@ -21,7 +21,7 @@ data,washdev.rda,correspondence_author_affiliation_country,character,Country of 
 data,washdev.rda,correspondence_author_orcid,character,ORCID of the correspondence author
 data,washdev.rda,has_das,logical,Whether the paper has a data availability statement
 data,washdev.rda,das,character,Original data availability statement of the paper.  NA if it does not have a data availability statement.
-data,washdev.rda,das_type,factor,"Type of the data availability statement including ""in paper""(data in full paper scope like supplementary material or appendix or main content) ""on request""(data available on request to the authors) ""available in online repository""(data is shared in a public online repository) ""not shareable""(data is not shareable). NA if it does not have a data availability statement."
+data,washdev.rda,das_type,factor,"Type of the data availability statement, one of five levels: ""available in online repository"" (data is shared in a public online repository), ""in paper"" (data in full paper scope like supplementary material or appendix or main content), ""on request"" (data available on request to the authors), ""not shareable"" (data is not shareable), ""no data generated"" (the study produced no datasets). NA if the paper has no data availability statement, or if its statement fits none of the five levels."
 data,washdev.rda,das_repo_url,character,Website urls of the data if the relevant data of the paper is shared on a public repository separated by a semicolon when there are multiple
 data,washdev.rda,keywords,character,Keywords of the paper separated by a semicolon
 data,washdev.rda,url_source,character,Publisher website of the paper
@@ -48,7 +48,7 @@ data,ploswater.rda,correspondence_author_affiliation_country,character,Country o
 data,ploswater.rda,correspondence_author_orcid,character,ORCID of the correspondence author
 data,ploswater.rda,has_das,logical,Whether the paper has a data availability statement
 data,ploswater.rda,das,character,Original data availability statement of the paper. NA if it does not have a data availability statement
-data,ploswater.rda,das_type,factor,"Type of the data availability statement including ""available in online repository""(data is shared in a public online repository) ""in paper""(data in full paper scope like supplementary material or appendix or main content) ""on request""(data available on request to the authors) ""not shareable""(data is not shareable) ""no data generated""(the study produced no datasets). NA if it does not have a data availability statement or no classification rule matched"
+data,ploswater.rda,das_type,factor,"Type of the data availability statement, one of five levels: ""available in online repository"" (data is shared in a public online repository), ""in paper"" (data in full paper scope like supplementary material or appendix or main content), ""on request"" (data available on request to the authors), ""not shareable"" (data is not shareable), ""no data generated"" (the study produced no datasets). NA if the paper has no data availability statement, or if its statement fits none of the five levels."
 data,ploswater.rda,das_repo_url,character,Website urls and dataset DOIs mentioned in the data availability statement separated by a semicolon when there are multiple
 data,ploswater.rda,das_repo_name,character,Recognized data repositories behind das_repo_url (e.g. zenodo dryad figshare osf github dataverse) separated by a semicolon when there are multiple
 data,ploswater.rda,keywords,character,Subject terms of the paper from the PLOS search API separated by a semicolon. PLOS Water articles carry no author keywords in their XML
@@ -78,7 +78,7 @@ data,ws.rda,correspondence_author_affiliation_country,character,Country of the c
 data,ws.rda,correspondence_author_orcid,character,ORCID of the correspondence author
 data,ws.rda,has_das,logical,Whether the paper has a data availability statement
 data,ws.rda,das,character,Original data availability statement of the paper.  NA if it does not have a data availability statement.
-data,ws.rda,das_type,factor,"Type of the data availability statement including ""in paper""(data in full paper scope like supplementary material or appendix or main content) ""on request""(data available on request to the authors) ""available in online repository""(data is shared in a public online repository) ""not shareable""(data is not shareable). NA if it does not have a data availability statement."
+data,ws.rda,das_type,factor,"Type of the data availability statement, one of five levels: ""available in online repository"" (data is shared in a public online repository), ""in paper"" (data in full paper scope like supplementary material or appendix or main content), ""on request"" (data available on request to the authors), ""not shareable"" (data is not shareable), ""no data generated"" (the study produced no datasets). NA if the paper has no data availability statement, or if its statement fits none of the five levels."
 data,ws.rda,das_repo_url,character,Website urls of the data if the relevant data of the paper is shared on a public repository separated by a semicolon when there are multiple
 data,ws.rda,keywords,character,Keywords of the paper separated by a semicolon
 data,ws.rda,doi,character,DOI of the paper. Collected by the R scraper; populated for every row
@@ -105,7 +105,7 @@ data,jwh.rda,correspondence_author_affiliation_country,character,Country of the 
 data,jwh.rda,correspondence_author_orcid,character,ORCID of the correspondence author
 data,jwh.rda,has_das,logical,Whether the paper has a data availability statement
 data,jwh.rda,das,character,Original data availability statement of the paper.  NA if it does not have a data availability statement.
-data,jwh.rda,das_type,factor,"Type of the data availability statement including ""in paper""(data in full paper scope like supplementary material or appendix or main content) ""on request""(data available on request to the authors) ""available in online repository""(data is shared in a public online repository) ""not shareable""(data is not shareable). NA if it does not have a data availability statement."
+data,jwh.rda,das_type,factor,"Type of the data availability statement, one of five levels: ""available in online repository"" (data is shared in a public online repository), ""in paper"" (data in full paper scope like supplementary material or appendix or main content), ""on request"" (data available on request to the authors), ""not shareable"" (data is not shareable), ""no data generated"" (the study produced no datasets). NA if the paper has no data availability statement, or if its statement fits none of the five levels."
 data,jwh.rda,das_repo_url,character,Website urls of the data if the relevant data of the paper is shared on a public repository separated by a semicolon when there are multiple
 data,jwh.rda,keywords,character,Keywords of the paper separated by a semicolon
 data,jwh.rda,doi,character,DOI of the paper. Collected by the R scraper; populated for every row
@@ -132,7 +132,7 @@ data,aqua.rda,correspondence_author_affiliation_country,character,Country of the
 data,aqua.rda,correspondence_author_orcid,character,ORCID of the correspondence author
 data,aqua.rda,has_das,logical,Whether the paper has a data availability statement
 data,aqua.rda,das,character,Original data availability statement of the paper.  NA if it does not have a data availability statement.
-data,aqua.rda,das_type,factor,"Type of the data availability statement including ""in paper""(data in full paper scope like supplementary material or appendix or main content) ""on request""(data available on request to the authors) ""available in online repository""(data is shared in a public online repository) ""not shareable""(data is not shareable). NA if it does not have a data availability statement."
+data,aqua.rda,das_type,factor,"Type of the data availability statement, one of five levels: ""available in online repository"" (data is shared in a public online repository), ""in paper"" (data in full paper scope like supplementary material or appendix or main content), ""on request"" (data available on request to the authors), ""not shareable"" (data is not shareable), ""no data generated"" (the study produced no datasets). NA if the paper has no data availability statement, or if its statement fits none of the five levels."
 data,aqua.rda,das_repo_url,character,Website urls of the data if the relevant data of the paper is shared on a public repository separated by a semicolon when there are multiple
 data,aqua.rda,keywords,character,Keywords of the paper separated by a semicolon
 data,aqua.rda,doi,character,DOI of the paper. Collected by the R scraper; populated for every row

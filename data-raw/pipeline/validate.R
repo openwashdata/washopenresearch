@@ -118,6 +118,31 @@ gate_rules <- function() {
               "statement have no statement text")
       }
     },
+    statement_type_levels = function(data, context) {
+      # A factor with exactly these levels cannot hold another value, so
+      # this rule also keeps free text out of das_type.
+      if (!"das_type" %in% names(data)) {
+        return(NULL)
+      }
+      if (!is.factor(data$das_type) ||
+            !identical(levels(data$das_type), das_type_levels())) {
+        paste0("das_type is not a factor with exactly the five levels, in ",
+               "this order: ", paste(das_type_levels(), collapse = ", "))
+      }
+    },
+    statement_type_description = function(data, context) {
+      if (!"das_type" %in% names(data)) {
+        return(NULL)
+      }
+      described <- context$dictionary$description[
+        context$dictionary$file_name == paste0(context$name, ".rda") &
+          context$dictionary$variable_name == "das_type"
+      ]
+      if (!identical(described, das_type_description())) {
+        paste("the data dictionary does not describe das_type in the words",
+              "of das_type_description()")
+      }
+    },
     un_country_names = function(data, context) {
       columns <- grep("affiliation_country$", names(data), value = TRUE)
       values <- unique(unlist(data[columns], use.names = FALSE))

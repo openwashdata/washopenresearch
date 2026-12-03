@@ -1,0 +1,11 @@
+paperid,das_type,reason
+94239,in paper,"The statement says all data, models and code appear in the published articles. Decided by the maintainer on 2026-10-05."
+95171,on request,The data cannot be shared openly and are available on request from the authors. Decided by the maintainer on 2026-10-05.
+96720,in paper,The data are in the supplementary file. Decided by the maintainer on 2026-10-05.
+96719,available in online repository,"Not confirmed by the maintainer. The statement points to public sources that the authors did not deposit themselves: the National Groundwater Information Center and the Korea Meteorological Administration. The level holds if ""available in online repository"" covers such sources; if it does not, the cell is empty."
+98061,on request,The data are available upon request. Decided by the maintainer on 2026-10-05.
+100276,in paper,The statement says all relevant data are available within the article. Decided by the maintainer on 2026-10-05.
+105191,on request,The data are available upon request. Decided by the maintainer on 2026-10-05.
+105475,available in online repository,"Not confirmed by the maintainer. The statement points to public sources that the authors did not deposit themselves: the India Meteorological Department, the ESGF node for CORDEX data and India WRIS. The level holds if ""available in online repository"" covers such sources; if it does not, the cell is empty."
+107938,on request,The data are available on request from the corresponding author. Decided by the maintainer on 2026-10-05.
+108698,available in online repository,"The data are openly available under a DOI, apart from one case study that is restricted for commercial reasons. Decided by the maintainer on 2026-10-05."

@@ -1,0 +1,28 @@
+paperid,das_type,reason
+77655,on request,The data are available on request from the corresponding author and are not public for privacy or ethical reasons. Decided by the maintainer on 2026-10-05.
+77954,available in online repository,"The processed data and the script are in a data package on Zenodo with a DOI. Raw data go by request, and other data are in the paper. Decided by the maintainer on 2026-10-05."
+80613,on request,The data are available on request to the corresponding author. Decided by the maintainer on 2026-10-05.
+83043,on request,Readers are asked to contact the corresponding author. Decided by the maintainer on 2026-10-05.
+84988,on request,"The data cannot be made public, and readers are told to contact the author. Decided by the maintainer on 2026-10-05."
+85304,available in online repository,The data are uploaded on GitHub. Decided by the maintainer on 2026-10-05.
+87069,on request,The data can be made available to readers if needed. Decided by the maintainer on 2026-10-05.
+87618,on request,The data can be obtained from the corresponding author on request. Decided by the maintainer on 2026-10-05.
+91413,available in online repository,The data and codes are available under a dataset DOI of Mendeley Data. Decided by the maintainer on 2026-10-05.
+92500,available in online repository,"Not confirmed by the maintainer. The statement points to public sources that the authors did not deposit themselves: an input-output table in a statistical yearbook on a government website. The level holds if ""available in online repository"" covers such sources; if it does not, the cell is empty."
+93055,on request,All data will be made available to readers if needed. Decided by the maintainer on 2026-10-05.
+95208,available in online repository,"Not confirmed by the maintainer. The statement points to public sources that the authors did not deposit themselves: the water database of the USDA Agricultural Research Service. The level holds if ""available in online repository"" covers such sources; if it does not, the cell is empty."
+95801,no data generated,"The statement says there are no data available, and the article has no supplementary files. Decided by the maintainer on 2026-10-05."
+96700,on request,The data are not yet public and can be requested from the corresponding authors. Decided by the maintainer on 2026-10-05.
+97038,in paper,"The standard sentence on data in the paper or its Supplementary Information, with a capital R in ""Relevant"" that the rule does not match. Decided by the maintainer on 2026-10-05."
+99908,on request,The data will be available upon reasonable request. Decided by the maintainer on 2026-10-05.
+99913,available in online repository,The data are uploaded to figshare with a DOI. Decided by the maintainer on 2026-10-05.
+101479,available in online repository,"Not confirmed by the maintainer. The statement says the data are available online as listed in the references, which are sources the authors did not deposit themselves. The level holds if ""available in online repository"" covers such sources. The drafted decision of 2026-10-05 was ""no data generated""."
+102367,available in online repository,"Not confirmed by the maintainer. The statement points to public sources that the authors did not deposit themselves: the climate data portals of GPCC, NASA POWER, Climate Engine and CRU. The level holds if ""available in online repository"" covers such sources; if it does not, the cell is empty."
+105423,in paper,The data are provided in the supplementary file. Decided by the maintainer on 2026-10-05.
+105267,available in online repository,"Not confirmed by the maintainer. The statement points to public sources that the authors did not deposit themselves: the websites of Melbourne Water and the Bureau of Meteorology. The level holds if ""available in online repository"" covers such sources; if it does not, the cell is empty."
+106504,on request,The data may be shared upon request. Decided by the maintainer on 2026-10-05.
+106867,on request,The data will be made available to readers on reasonable request. Decided by the maintainer on 2026-10-05.
+107850,available in online repository,The data are on OpenEI with a DOI. Decided by the maintainer on 2026-10-05.
+107859,in paper,The statement says all relevant data are available in the manuscript. Decided by the maintainer on 2026-10-05.
+110212,on request,"The repository is not public, and the authors will consider access upon reasonable request. Decided by the maintainer on 2026-10-05."
+111061,,"Only the Google Earth Engine scripts are linked, and the statement says nothing about the ground measurements, so it fits none of the levels. Decided by the maintainer on 2026-10-05."

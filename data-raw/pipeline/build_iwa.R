@@ -5,8 +5,9 @@
 # every sheet is a tracked input of the pipeline.
 
 # Rules mapping a data availability statement onto the shared das_type
-# levels, applied in order. A statement no rule matches keeps its full text
-# and is listed in the journal's review sheet.
+# levels, applied in order. A statement no rule maps gets no das_type and is
+# listed in the journal's review sheet, until a row in the journal's
+# decision sheet (data-raw/<journal>-das-fixes.csv) settles it.
 #
 # washdev has its own, older rule set. It is kept as it was when the dataset
 # was first published, because changing a rule reclassifies shipped rows.
@@ -70,12 +71,26 @@ map_das_type <- function(x, rules) {
   x
 }
 
-# Build one IWA dataset. The three sheet arguments are paths, or NULL for a
+# The das_type of each article by the journal's rules, as text. The rules
+# read the raw das_type column. The scraper fills it with the statement, or
+# with the journal's standard sentence on online repositories alone when a
+# statement opens with that sentence. Where a row has a statement and an
+# empty raw das_type, the statement itself is read: seven washdev rows of
+# volume 13 issue 12, written in December 2024 by the scraper of that time,
+# are such rows. A statement the rules do not turn into one of the five
+# levels gets no das_type.
+classify_iwa_das <- function(das, raw_das_type, rules) {
+  mapped <- map_das_type(dplyr::coalesce(raw_das_type, das), rules)
+  dplyr::if_else(mapped %in% das_type_levels(), mapped, NA_character_)
+}
+
+# Build one IWA dataset. The four sheet arguments are paths, or NULL for a
 # journal that has no such sheet.
 build_iwa <- function(raw_file, config,
                       country_fixes_file = NULL,
                       supp_type_fixes_file = NULL,
-                      doi_backfill_file = NULL) {
+                      doi_backfill_file = NULL,
+                      das_fixes_file = NULL) {
   data <- process_iwa_journal(raw_file)
 
   if (!is.null(country_fixes_file)) {
@@ -97,7 +112,7 @@ build_iwa <- function(raw_file, config,
   }
 
   data <- data |>
-    dplyr::mutate(das_type = map_das_type(das_type, config$das_rules)) |>
+    dplyr::mutate(das_type = classify_iwa_das(das, das_type, config$das_rules)) |>
     dplyr::mutate(dplyr::across(
       c(supp_file_type, supp_url, das_repo_url, keywords),
       collapse_list_col
@@ -115,10 +130,14 @@ build_iwa <- function(raw_file, config,
       dplyr::mutate(doi = dplyr::coalesce(doi, doi_backfill), doi_backfill = NULL)
   }
 
-  # das_type becomes a factor only after the text is cleaned: an unmapped
-  # statement keeps its full text in das_type, and the cleaning that masks
-  # addresses and credentials works on text columns.
-  data |>
-    drop_author_emails() |>
-    dplyr::mutate(das_type = das_type_factor_shared_first(das_type))
+  data <- drop_author_emails(data)
+
+  # The decisions of the das_type decision sheet come last, and das_type
+  # leaves the build as the shared factor with or without a sheet.
+  if (is.null(das_fixes_file)) {
+    return(dplyr::mutate(data, das_type = das_type_factor(das_type)))
+  }
+  apply_das_fixes(
+    data, read_paperid_sheet(das_fixes_file, data), "paperid", das_fixes_file
+  )
 }

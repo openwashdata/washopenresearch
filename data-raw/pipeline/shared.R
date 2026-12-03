@@ -1,5 +1,5 @@
 # Pieces every dataset build shares: reading and applying sheets keyed on an
-# article identifier, and the das_type factor.
+# article identifier, and the das_type levels.
 
 # Refuse a sheet unless every row can be applied to exactly one article of
 # `data`. A sheet that repeats a key or names a key the dataset does not have
@@ -59,13 +59,78 @@ apply_decisions <- function(data, sheet, columns, key = "paperid") {
   data
 }
 
-# The das_type levels the datasets share, in the order they are listed
-# wherever they lead a factor.
-das_type_levels <- function() {
+# The five das_type levels and what each one means, in the order of the
+# factor. This is the one place that states them. The factor of every
+# dataset, the decision sheets, the validation gate and the description in
+# the data dictionary all read it.
+das_type_meanings <- function() {
   c(
-    "available in online repository", "in paper", "on request",
-    "not shareable", "no data generated"
+    "available in online repository" =
+      "data is shared in a public online repository",
+    "in paper" =
+      "data in full paper scope like supplementary material or appendix or main content",
+    "on request" = "data available on request to the authors",
+    "not shareable" = "data is not shareable",
+    "no data generated" = "the study produced no datasets"
   )
+}
+
+das_type_levels <- function() {
+  names(das_type_meanings())
+}
+
+# The description of das_type in the data dictionary. It is the same for
+# every dataset, and the validation gate refuses a dictionary that describes
+# das_type in other words.
+das_type_description <- function() {
+  meanings <- das_type_meanings()
+  paste0(
+    "Type of the data availability statement, one of five levels: ",
+    paste0("\"", names(meanings), "\" (", meanings, ")", collapse = ", "),
+    ". NA if the paper has no data availability statement, or if its ",
+    "statement fits none of the five levels."
+  )
+}
+
+# das_type as every dataset ships it: a factor that declares the five
+# levels in their fixed order, whether or not each one occurs. A value
+# outside the levels stops the build; it does not turn into a missing value.
+das_type_factor <- function(x) {
+  unknown <- setdiff(x[!is.na(x)], das_type_levels())
+  if (length(unknown) > 0) {
+    stop("das_type values outside the five levels: ",
+         paste(unknown, collapse = ", "), call. = FALSE)
+  }
+  factor(x, levels = das_type_levels())
+}
+
+# Apply a das_type decision sheet (the key column, das_type, reason) and
+# return das_type as the shared factor. The das_type of a listed article
+# replaces the built one and must be one of the five levels. A row with an
+# empty das_type keeps the built value: it records that the statement was
+# read and fits none of the levels, and it takes the article off the review
+# sheet (see undecided_statements()). `reason` says in a sentence why; every
+# row needs one, and the build does not use it otherwise.
+apply_das_fixes <- function(data, sheet, key, path) {
+  missing_columns <- setdiff(c(key, "das_type", "reason"), names(sheet))
+  if (length(missing_columns) > 0) {
+    stop(path, " lacks the columns: ",
+         paste(missing_columns, collapse = ", "), call. = FALSE)
+  }
+  unknown <- setdiff(sheet$das_type[!is.na(sheet$das_type)], das_type_levels())
+  if (length(unknown) > 0) {
+    stop(path, " has a das_type that is not one of the shared levels: ",
+         paste(unknown, collapse = ", "), call. = FALSE)
+  }
+  without_reason <- sheet[[key]][is.na(sheet$reason)]
+  if (length(without_reason) > 0) {
+    stop(path, " has rows without a reason: ",
+         paste(without_reason, collapse = ", "), call. = FALSE)
+  }
+  data$das_type <- as.character(data$das_type)
+  data <- apply_decisions(data, sheet, "das_type", key = key)
+  data$das_type <- das_type_factor(data$das_type)
+  data
 }
 
 # Sort text with a collation that does not depend on the session locale.
@@ -73,19 +138,4 @@ das_type_levels <- function() {
 # different level orders on macOS and on a Linux runner.
 sort_text <- function(x) {
   stringi::stri_sort(x, locale = "en_US")
-}
-
-# Factor of das_type values with all levels in sorted order.
-das_type_factor <- function(x) {
-  factor(x, levels = sort_text(unique(x[!is.na(x)])))
-}
-
-# Factor of das_type values that mix the shared levels with the full text of
-# statements no rule mapped. The shared levels that occur come first, in
-# their fixed order, then the statements in sorted order, so that the
-# categories are not scattered among the statements.
-das_type_factor_shared_first <- function(x) {
-  present <- unique(x[!is.na(x)])
-  shared <- intersect(das_type_levels(), present)
-  factor(x, levels = c(shared, sort_text(setdiff(present, shared))))
 }

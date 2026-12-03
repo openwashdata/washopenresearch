@@ -92,16 +92,22 @@ unresolved_countries <- function(data) {
   )
 }
 
-# The two review sheets of an IWA journal. A statement no rule mapped keeps
-# its full text in das_type, so the unmapped ones are those outside the
-# levels the journal's rules map to.
-write_iwa_review_sheets <- function(data, name) {
+# Articles with a statement and no das_type that the das_type decision
+# sheet does not list. A sheet row with an empty das_type records that the
+# statement was read and fits none of the five levels, so the article is
+# decided and leaves the review sheet.
+undecided_statements <- function(data, decided_keys) {
+  dplyr::filter(data, has_das, is.na(das_type), !paperid %in% decided_keys)
+}
+
+# The two review sheets of an IWA journal. A statement no rule mapped has a
+# missing das_type; the sheet shows its text.
+write_iwa_review_sheets <- function(data, name, das_fixes_file) {
   das_review <- file.path("data-raw", paste0(name, "-das-review.csv"))
   country_review <- file.path("data-raw", paste0(name, "-country-review.csv"))
-  mapped <- unique(unname(iwa_config(name)$das_rules))
-  data |>
-    dplyr::filter(has_das, !das_type %in% mapped) |>
-    dplyr::select(paperid, volume, issue, das_type) |>
+  decided <- read_paperid_sheet(das_fixes_file, data)$paperid
+  undecided_statements(data, decided) |>
+    dplyr::select(paperid, volume, issue, das) |>
     write_csv_if_changed(das_review)
   unresolved_countries(data) |>
     dplyr::select(
@@ -113,12 +119,12 @@ write_iwa_review_sheets <- function(data, name) {
 }
 
 # The two review sheets of PLOS Water. A statement no rule classified has a
-# missing das_type.
-write_ploswater_review_sheets <- function(data) {
+# missing das_type. The identifier of an article is its DOI.
+write_ploswater_review_sheets <- function(data, das_fixes_file) {
   das_review <- "data-raw/ploswater-das-review.csv"
   country_review <- "data-raw/ploswater-country-review.csv"
-  data |>
-    dplyr::filter(has_das, is.na(das_type)) |>
+  decided <- read_doi_sheet(das_fixes_file, data)$doi
+  undecided_statements(data, decided) |>
     dplyr::select(paperid, das) |>
     write_csv_if_changed(das_review)
   unresolved_countries(data) |>

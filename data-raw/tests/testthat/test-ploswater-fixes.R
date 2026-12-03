@@ -41,6 +41,7 @@ test_that("the committed sheet names shared levels only", {
   sheet <- readr::read_csv("data-raw/ploswater-das-fixes.csv",
                            col_types = readr::cols(.default = readr::col_character()))
   expect_equal(names(sheet), c("doi", "das_type", "reason"))
-  expect_true(all(sheet$das_type %in% das_type_levels()))
+  # An empty das_type records a statement that fits none of the levels.
+  expect_true(all(is.na(sheet$das_type) | sheet$das_type %in% das_type_levels()))
   expect_false(anyDuplicated(sheet$doi) > 0)
 })
