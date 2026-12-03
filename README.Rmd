@@ -376,9 +376,10 @@ cleaning that follows is shared too: `process_iwa_journal()` in
 country standardisation and the multi-value fields, while the data
 availability statement mapping and the review files stay per-journal.
 
-Statements that no rule maps keep their full text and are listed in a
-review file per journal (`data-raw/*-das-review.csv`), so nothing is
-silently reclassified. The same applies to affiliations whose country
+A statement that no rule maps has no `das_type` and is listed in a
+review file per journal (`data-raw/*-das-review.csv`) until a row in the
+journal's decision sheet (`data-raw/*-das-fixes.csv`) settles it, so
+nothing is silently reclassified. The same applies to affiliations whose country
 could not be standardised (`data-raw/*-country-review.csv`).
 
 ## Data acquisition, legal basis and ethics

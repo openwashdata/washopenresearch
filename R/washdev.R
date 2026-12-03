@@ -29,7 +29,7 @@
 #'   \item{correspondence_author_orcid}{ORCID of the correspondence author}
 #'   \item{has_das}{Whether the paper has a data availability statement}
 #'   \item{das}{Original data availability statement of the paper.  NA if it does not have a data availability statement.}
-#'   \item{das_type}{Type of the data availability statement including in paper(data in full paper scope like supplementary material or appendix or main content) on request(data available on request to the authors) available in online repository(data is shared in a public online repository) not shareable(data is not shareable). NA if it does not have a data availability statement.}
+#'   \item{das_type}{Type of the data availability statement, one of five levels: "available in online repository" (data is shared in a public online repository), "in paper" (data in full paper scope like supplementary material or appendix or main content), "on request" (data available on request to the authors), "not shareable" (data is not shareable), "no data generated" (the study produced no datasets). NA if the paper has no data availability statement, or if its statement fits none of the five levels.}
 #'   \item{das_repo_url}{Website urls of the data if the relevant data of the paper is shared on a public repository, separated by "; " when there are multiple}
 #'   \item{keywords}{Keywords of the paper, separated by "; "}
 #'   \item{url_source}{Publisher website of the paper}

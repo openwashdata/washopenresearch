@@ -49,10 +49,10 @@ live in `data-raw/pipeline/`, one build function per dataset.
 
 | Dataset | Raw snapshot | Sheets it reads | Build function |
 |---|---|---|---|
-| `washdev` | `washdev.csv` | `washdev-country-fixes.csv`, `washdev-supp-type-fixes.csv`, `washdev-doi-backfill.csv` | `build_iwa()` |
-| `ws` | `ws.csv` | none | `build_iwa()` |
-| `jwh` | `jwh.csv` | none | `build_iwa()` |
-| `aqua` | `aqua.csv` | none | `build_iwa()` |
+| `washdev` | `washdev.csv` | `washdev-country-fixes.csv`, `washdev-supp-type-fixes.csv`, `washdev-das-fixes.csv`, `washdev-doi-backfill.csv` | `build_iwa()` |
+| `ws` | `ws.csv` | `ws-das-fixes.csv` | `build_iwa()` |
+| `jwh` | `jwh.csv` | `jwh-das-fixes.csv` | `build_iwa()` |
+| `aqua` | `aqua.csv` | `aqua-das-fixes.csv` | `build_iwa()` |
 | `ploswater` | `ploswater.csv` | `ploswater-das-fixes.csv` | `build_ploswater()` |
 
 After a build that changed a dataset, finish the package integration:
@@ -70,6 +70,10 @@ written. The build stops, naming every broken rule, when a dataset
   an access token in a URL,
 - flags an article as having a data availability statement without the
   statement text,
+- has a `das_type` that is not a factor with exactly the five levels in
+  their fixed order (see "The five levels of `das_type`"), or a data
+  dictionary that describes `das_type` in other words than
+  `das_type_description()`,
 - has a country value that is not a UN country name, or
 - lost an article that was in the last release. An article may only leave a
   dataset through a row in `removed-keys.csv` (dataset, key, reason).
@@ -307,14 +311,45 @@ Which sheet takes which decision:
 
 | Dataset | Country of an affiliation | `das_type` of a statement | Other |
 |---|---|---|---|
-| `washdev` | `washdev-country-fixes.csv` | none | `washdev-supp-type-fixes.csv` |
-| `ws`, `jwh`, `aqua` | none | none | none |
+| `washdev` | `washdev-country-fixes.csv` | `washdev-das-fixes.csv` (`paperid`, `das_type`, `reason`) | `washdev-supp-type-fixes.csv` |
+| `ws`, `jwh`, `aqua` | none | `<dataset>-das-fixes.csv` (`paperid`, `das_type`, `reason`) | none |
 | `ploswater` | none | `ploswater-das-fixes.csv` (`doi`, `das_type`, `reason`) | none |
 
 Where the table says "none", a review row can only be settled by a rule in
-the pipeline code or by adding a sheet of that kind for the dataset. In
-`ploswater-das-fixes.csv` the `das_type` must be one of the five shared
-levels, and `reason` says in a sentence why the statement was decided so.
+the pipeline code or by adding a sheet of that kind for the dataset.
+
+The five `*-das-fixes.csv` sheets work the same way:
+
+- `das_type` must be one of the five levels. The build stops on any other
+  value.
+- An empty `das_type` records that the statement was read and fits none of
+  the five levels. The built value stays, which for a statement on a review
+  sheet is a missing `das_type`, and the article leaves the review sheet.
+- `reason` says in a sentence why the statement was decided so. Every row
+  needs one.
+- A reason that starts with "Not confirmed by the maintainer." marks a
+  level that was proposed and is built, and that the maintainer has not
+  confirmed yet. To confirm or change such a row, edit its `das_type` and
+  its `reason` and run the build again.
+  `grep "Not confirmed" data-raw/*-das-fixes.csv` lists the open rows.
+
+### The five levels of `das_type`
+
+Every dataset has the same five levels of `das_type`, in the same order:
+"available in online repository", "in paper", "on request",
+"not shareable" and "no data generated". They are stated once, with their
+meanings, in `das_type_meanings()` in `pipeline/shared.R`. The factor of
+every dataset, the check of the decision sheets, the validation gate and
+the description of `das_type` in `dictionary.csv` are all taken from there.
+The rules of a dataset map a statement to a level, and a decision sheet
+row settles a statement the rules cannot. A statement that fits no level
+has a missing `das_type`; its text is in `das`. No dataset holds a
+statement as a value of `das_type`.
+
+For the IWA journals the rules read the raw `das_type` column of the
+snapshot. Where a row has a statement and an empty raw `das_type`, the
+rules read the statement in `das`. Seven `washdev` rows of volume 13,
+issue 12 are such rows.
 
 **The frozen input** holds the Crossref DOI matches of `washdev`, written
 by `backfill_dois.R`. The script refuses to run again, because it would
@@ -322,8 +357,9 @@ overwrite the sheet and keep matches for the few rows still without a DOI
 only. Setting `BACKFILL_DOIS_OVERWRITE=yes` lifts the refusal.
 
 **Review sheets** list what the automatic steps could not resolve: data
-availability statements no rule mapped to a `das_type`, and affiliations
-whose country could not be standardised. The country lookup
+availability statements that have no `das_type` and no row in the
+dataset's `*-das-fixes.csv`, and affiliations whose country could not be
+standardised. The country lookup
 (`to_un_country_name()` in `helpers.R`) takes a value it knows as it is.
 For a value it does not know it reads typographic apostrophes as plain
 ones, and then looks for a country name at the end of the value, which
@@ -383,6 +419,7 @@ a review sheet, the next build overwrites it.
 | `private/` | signed supplement links and other files that are not committed | scrapers |
 | `journalwash4d.xlsx`, `journalwash4d_cleaned.xlsx` | early manual collection for the washdev source; not referenced by any script, kept for provenance | frozen |
 | `washdev-country-fixes.csv`, `washdev-supp-type-fixes.csv` | decision sheets keyed on `paperid` | humans (curation) |
+| `washdev-das-fixes.csv`, `ws-das-fixes.csv`, `jwh-das-fixes.csv`, `aqua-das-fixes.csv` | decision sheets of `das_type`, keyed on `paperid` | humans (curation) |
 | `ploswater-das-fixes.csv` | decision sheet of `das_type`, keyed on `doi` | humans (curation) |
 | `washdev-doi-backfill.csv`, `washdev-doi-review.csv` | Crossref DOI matches of `washdev` and the rows that did not match | frozen |
 | `journal_wash_share.csv` | the measured 1996 to 2026 WASH share and the indexing decision per candidate journal (#18, `adr/0001`), written once on 2026-07-23 | frozen |
