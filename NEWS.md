@@ -14,6 +14,14 @@
   dictionary, their sections and examples in the README, their raw inputs,
   sheets and scripts in `data-raw/`, and the rule of the validation gate
   that fixed their row counts.
+- `das_type` has the same five levels in every dataset, in the same order:
+  "available in online repository", "in paper", "on request",
+  "not shareable" and "no data generated". Up to version 0.6.0 the four
+  IWA datasets declared only the levels that occurred, and a statement
+  that no rule mapped kept its full text as a level of its own
+  (`levels(ws$das_type)` had 30 values). A statement that fits none of the
+  five levels now has a missing `das_type`, and its text is in `das`. No
+  row count and no other column changed.
 
 ## New data
 
@@ -29,6 +37,57 @@ What the update command added, from `data-raw/update-log.csv`:
 | Date | Journal | Issues added | Articles added | Finished |
 |---|---|---:|---:|---|
 | 2026-12-03 | `ploswater` | 1 | 5 | yes |
+
+## Changes
+
+- `das_type`: every statement that no rule maps is now decided row by row
+  in a decision sheet per dataset, `data-raw/<dataset>-das-fixes.csv`
+  (`paperid` or `doi`, `das_type`, `reason`). The sheets of `washdev`,
+  `ws`, `jwh` and `aqua` are new, and the sheet of `ploswater` gains 15
+  rows. 78 values of `das_type` changed:
+
+  | Dataset | Values changed | Statement text to a level | Statement text to missing | Missing to a level |
+  |---|---:|---:|---:|---:|
+  | `washdev` | 14 | 6 | 1 | 7 |
+  | `ws` | 27 | 26 | 1 | 0 |
+  | `jwh` | 16 | 16 | 0 | 0 |
+  | `aqua` | 10 | 10 | 0 | 0 |
+  | `ploswater` | 11 | 0 | 0 | 11 |
+
+  `das_type` after the change, for the articles with a statement:
+
+  | Dataset | available in online repository | in paper | on request | not shareable | no data generated | No level fits |
+  |---|---:|---:|---:|---:|---:|---:|
+  | `washdev` | 44 | 373 | 128 | 0 | 0 | 1 |
+  | `ws` | 71 | 1,239 | 311 | 0 | 1 | 1 |
+  | `jwh` | 50 | 581 | 101 | 0 | 1 | 0 |
+  | `aqua` | 19 | 422 | 98 | 0 | 0 | 0 |
+  | `ploswater` | 206 | 143 | 4 | 11 | 4 | 3 |
+
+  The five statements without a level are decided so in the sheets: an
+  empty `das_type` there records that the statement fits none of the five
+  levels. 16 rows of the sheets carry a proposed level that the maintainer
+  has not confirmed yet. Their `reason` starts with "Not confirmed by the
+  maintainer.".
+- The data dictionary and the help pages describe `das_type` with one text
+  for all five datasets. The validation gate stops a build in which
+  `das_type` is not a factor with exactly the five levels, or in which the
+  dictionary describes it in other words. The levels and their meanings
+  are stated once, in `das_type_meanings()` in
+  `data-raw/pipeline/shared.R`.
+- The review sheets `data-raw/<dataset>-das-review.csv` list a statement
+  only while it has no `das_type` and no row in the decision sheet. The
+  sheets of the IWA journals show the statement in a column `das`. All
+  five sheets are empty after this change.
+
+## Bug fixes
+
+- `washdev`: seven articles of volume 13, issue 12 (paperid 98803, 98841,
+  98932, 99074, 99077, 99204 and 99226) had a data availability statement
+  and no `das_type`. Their rows in the raw snapshot have an empty raw
+  `das_type`, and the build read that column only. The build now reads the
+  statement where the raw value is empty, and the seven articles are
+  "in paper".
 
 # washopenresearch 0.6.0
 
