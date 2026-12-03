@@ -1,4 +1,32 @@
-# washopenresearch (development version)
+# washopenresearch 1.0.0
+
+Version 1.0.0 holds five datasets, each a whole journal: `washdev`, `ws`,
+`jwh`, `aqua` and `ploswater`. The two small datasets `uncnewsletter` and
+`datapapers` were removed, and version 0.6.0 is the last version that
+holds them. `das_type` has one set of five levels in every dataset. The
+monthly update of December 2026 adds 5 articles to `ploswater`. Access to
+the four IWA journals (`washdev`, `ws`, `jwh`, `aqua`) is still open.
+iwaponline.com refuses the client of this project since it identifies
+itself, the project does not fetch with a false user agent, and a request
+to IWA Publishing for access is in preparation. Until access is settled,
+these four datasets hold the journal issues of version 0.5.0, and
+Water Supply volume 3, issue 4 stays missing from `ws`.
+
+## Coverage
+
+| Dataset | Updates | Articles | Years | Latest issue |
+|---|---|---:|---|---|
+| `washdev` | on hold | 1,174 | 2011 to 2026 | Vol. 16 Issue 6 |
+| `ws` | on hold | 4,884 | 2001 to 2026 | Vol. 26 Issue 6 |
+| `jwh` | on hold | 2,013 | 2003 to 2026 | Vol. 24 Issue 6 |
+| `aqua` | on hold | 1,819 | 1998 to 2026 | Vol. 75 Issue 6 |
+| `ploswater` | monthly | 486 | 2022 to 2026 | Vol. 5 Issue 12, published up to 2026-12-02 |
+
+What the update command added, from `data-raw/update-log.csv`:
+
+| Date | Journal | Issues added | Articles added | Finished |
+|---|---|---:|---:|---|
+| 2026-12-03 | `ploswater` | 1 | 5 | yes |
 
 ## Breaking changes
 
@@ -28,15 +56,10 @@
 - `ploswater`: the monthly update of December 2026 adds 5 articles, 481
   become 486. They were published between 11 November and 2 December 2026
   in volume 5, issues 11 and 12 (4 research articles and 1 opinion). The
-  481 articles of version 0.6.0 did not change.
+  update changed none of the 481 articles of version 0.6.0.
 - The four IWA journals (`washdev`, `ws`, `jwh`, `aqua`) were not updated.
-  They stay on hold, and their datasets are the same as in version 0.6.0.
-
-What the update command added, from `data-raw/update-log.csv`:
-
-| Date | Journal | Issues added | Articles added | Finished |
-|---|---|---:|---:|---|
-| 2026-12-03 | `ploswater` | 1 | 5 | yes |
+  They stay on hold, and their datasets hold the same articles as in
+  version 0.6.0.
 
 ## Changes
 

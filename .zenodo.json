@@ -22,7 +22,7 @@
   ],
   "license": "cc-by-4.0",
   "keywords": ["open-data", "open-research-data", "open-science", "openwashdata", "sanitation", "wash"],
-  "version": "0.6.0",
+  "version": "1.0.0",
   "communities": [
     {
       "identifier": "openwashdata"
