@@ -14,7 +14,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/openwashdata/washopenresearch/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/openwashdata/washopenresearch/blob/v0.6.0/inst/CITATION)
 
 Zhong M, Luz L, Schöbitz L, Dubey Y (2026). “washopenresearch: Dataset
 about open research data information in Water, Sanitation, and Hygiene.”
