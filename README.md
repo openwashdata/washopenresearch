@@ -96,7 +96,7 @@ version 0.5.0. The table shows what each dataset covers in this version.
 | `ws` | on hold | 4,884 | 2001 to 2026 | Vol. 26 Issue 6 |
 | `jwh` | on hold | 2,013 | 2003 to 2026 | Vol. 24 Issue 6 |
 | `aqua` | on hold | 1,819 | 1998 to 2026 | Vol. 75 Issue 6 |
-| `ploswater` | monthly | 481 | 2022 to 2026 | Vol. 5 Issue 11, published up to 2026-11-06 |
+| `ploswater` | monthly | 486 | 2022 to 2026 | Vol. 5 Issue 12, published up to 2026-12-02 |
 
 ### washdev
 
@@ -111,7 +111,7 @@ washdev |>
   gt::as_raw_html()
 ```
 
-<div id="fwyjxthmyt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="kbisafbsvu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   &#10;  <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" bgcolor="#FFFFFF">
   <thead style="border-style: none;">
     <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -699,12 +699,14 @@ factor
 
 <td style="text-align:left;">
 
-Type of the data availability statement including “in paper”(data in
-full paper scope like supplementary material or appendix or main
-content) “on request”(data available on request to the authors)
-“available in online repository”(data is shared in a public online
-repository) “not shareable”(data is not shareable). NA if it does not
-have a data availability statement.
+Type of the data availability statement, one of five levels: “available
+in online repository” (data is shared in a public online repository),
+“in paper” (data in full paper scope like supplementary material or
+appendix or main content), “on request” (data available on request to
+the authors), “not shareable” (data is not shareable), “no data
+generated” (the study produced no datasets). NA if the paper has no data
+availability statement, or if its statement fits none of the five
+levels.
 </td>
 
 </tr>
@@ -810,7 +812,7 @@ ws |>
   gt::as_raw_html()
 ```
 
-<div id="zcloxryrmp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="aczsqaezrz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   &#10;  <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" bgcolor="#FFFFFF">
   <thead style="border-style: none;">
     <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -1399,12 +1401,14 @@ factor
 
 <td style="text-align:left;">
 
-Type of the data availability statement including “in paper”(data in
-full paper scope like supplementary material or appendix or main
-content) “on request”(data available on request to the authors)
-“available in online repository”(data is shared in a public online
-repository) “not shareable”(data is not shareable). NA if it does not
-have a data availability statement.
+Type of the data availability statement, one of five levels: “available
+in online repository” (data is shared in a public online repository),
+“in paper” (data in full paper scope like supplementary material or
+appendix or main content), “on request” (data available on request to
+the authors), “not shareable” (data is not shareable), “no data
+generated” (the study produced no datasets). NA if the paper has no data
+availability statement, or if its statement fits none of the five
+levels.
 </td>
 
 </tr>
@@ -1507,7 +1511,7 @@ jwh |>
   gt::as_raw_html()
 ```
 
-<div id="sphixmousj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="tqwunadivo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   &#10;  <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" bgcolor="#FFFFFF">
   <thead style="border-style: none;">
     <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -2096,12 +2100,14 @@ factor
 
 <td style="text-align:left;">
 
-Type of the data availability statement including “in paper”(data in
-full paper scope like supplementary material or appendix or main
-content) “on request”(data available on request to the authors)
-“available in online repository”(data is shared in a public online
-repository) “not shareable”(data is not shareable). NA if it does not
-have a data availability statement.
+Type of the data availability statement, one of five levels: “available
+in online repository” (data is shared in a public online repository),
+“in paper” (data in full paper scope like supplementary material or
+appendix or main content), “on request” (data available on request to
+the authors), “not shareable” (data is not shareable), “no data
+generated” (the study produced no datasets). NA if the paper has no data
+availability statement, or if its statement fits none of the five
+levels.
 </td>
 
 </tr>
@@ -2206,7 +2212,7 @@ aqua |>
   gt::as_raw_html()
 ```
 
-<div id="yrucqtpits" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="bslbfjvmjv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   &#10;  <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" bgcolor="#FFFFFF">
   <thead style="border-style: none;">
     <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -2795,12 +2801,14 @@ factor
 
 <td style="text-align:left;">
 
-Type of the data availability statement including “in paper”(data in
-full paper scope like supplementary material or appendix or main
-content) “on request”(data available on request to the authors)
-“available in online repository”(data is shared in a public online
-repository) “not shareable”(data is not shareable). NA if it does not
-have a data availability statement.
+Type of the data availability statement, one of five levels: “available
+in online repository” (data is shared in a public online repository),
+“in paper” (data in full paper scope like supplementary material or
+appendix or main content), “on request” (data available on request to
+the authors), “not shareable” (data is not shareable), “no data
+generated” (the study produced no datasets). NA if the paper has no data
+availability statement, or if its statement fits none of the five
+levels.
 </td>
 
 </tr>
@@ -2893,7 +2901,7 @@ Publisher website of the paper
 The dataset `ploswater` contains data on all articles of the journal
 [*PLOS Water*](https://journals.plos.org/water/) from its first volume
 (2022) onward, collected through the public PLOS API rather than web
-scraping. It has 481 observations. Data availability statements are
+scraping. It has 486 observations. Data availability statements are
 mandatory at PLOS, so the interesting variation lies in `das_type`,
 `das_repo_url`, and `das_repo_name`, which describe how and where the
 data behind each article is stored. All article types are included; use
@@ -2906,7 +2914,7 @@ ploswater |>
   gt::as_raw_html()
 ```
 
-<div id="mvuitwdxih" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="cljngodqkb" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   &#10;  <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" bgcolor="#FFFFFF">
   <thead style="border-style: none;">
     <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -3505,13 +3513,14 @@ factor
 
 <td style="text-align:left;">
 
-Type of the data availability statement including “available in online
-repository”(data is shared in a public online repository) “in
-paper”(data in full paper scope like supplementary material or appendix
-or main content) “on request”(data available on request to the authors)
-“not shareable”(data is not shareable) “no data generated”(the study
-produced no datasets). NA if it does not have a data availability
-statement or no classification rule matched
+Type of the data availability statement, one of five levels: “available
+in online repository” (data is shared in a public online repository),
+“in paper” (data in full paper scope like supplementary material or
+appendix or main content), “on request” (data available on request to
+the authors), “not shareable” (data is not shareable), “no data
+generated” (the study produced no datasets). NA if the paper has no data
+availability statement, or if its statement fits none of the five
+levels.
 </td>
 
 </tr>
@@ -3738,10 +3747,11 @@ column harmonisation, country standardisation and the multi-value
 fields, while the data availability statement mapping and the review
 files stay per-journal.
 
-Statements that no rule maps keep their full text and are listed in a
-review file per journal (`data-raw/*-das-review.csv`), so nothing is
-silently reclassified. The same applies to affiliations whose country
-could not be standardised (`data-raw/*-country-review.csv`).
+A statement that no rule maps has no `das_type` and is listed in a
+review file per journal (`data-raw/*-das-review.csv`) until a row in the
+journal’s decision sheet (`data-raw/*-das-fixes.csv`) settles it, so
+nothing is silently reclassified. The same applies to affiliations whose
+country could not be standardised (`data-raw/*-country-review.csv`).
 
 ## Data acquisition, legal basis and ethics
 
@@ -3808,6 +3818,6 @@ citation("washopenresearch")
 #>     url = {https://github.com/openwashdata/washopenresearch},
 #>     abstract = {The goal of washopenresearch is to provide an overview of open research data related to Water Sanitation and Hygiene (WASH). The package provides access to five datasets: `washdev`, `ws`, `jwh`, `aqua`, and `ploswater`. Each dataset collects information on scientific articles about (1) article metadata (e.g. title, first author, correspondence author), (2) supplementary material information, (3) data availability statement, and (4) semantic information (e.g. keywords).},
 #>     keywords = {open-data,open-research-data,open-science,openwashdata,sanitation,wash},
-#>     version = {0.6.0},
+#>     version = {1.0.0},
 #>   }
 ```
