@@ -1,6 +1,6 @@
 {
   "title": "Dataset about open research data information in Water, Sanitation, and Hygiene",
-  "description": "<p>The goal of washopenresearch is to provide an overview of open research data related to Water Sanitation and Hygiene (WASH). The package provides access to seven datasets: `washdev`, `ws`, `jwh`, `aqua`, `uncnewsletter`, `ploswater`, and `datapapers`. Each dataset collects information on scientific articles about (1) article metadata (e.g. title, first author, correspondence author), (2) supplementary material information, (3) data availability statement, and (4) semantic information (e.g. keywords).<\/p><p>Explore the data on a curated website: <a href=\"https://openwashdata.github.io/washopenresearch/\">https://openwashdata.github.io/washopenresearch/<\/a><\/p>",
+  "description": "<p>The goal of washopenresearch is to provide an overview of open research data related to Water Sanitation and Hygiene (WASH). The package provides access to five datasets: `washdev`, `ws`, `jwh`, `aqua`, and `ploswater`. Each dataset collects information on scientific articles about (1) article metadata (e.g. title, first author, correspondence author), (2) supplementary material information, (3) data availability statement, and (4) semantic information (e.g. keywords).<\/p><p>Explore the data on a curated website: <a href=\"https://openwashdata.github.io/washopenresearch/\">https://openwashdata.github.io/washopenresearch/<\/a><\/p>",
   "upload_type": "dataset",
   "creators": [
     {

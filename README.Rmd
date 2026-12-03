@@ -38,7 +38,7 @@ library(wordcloud2)
 
 The goal of washopenresearch is to provide an overview of open research
 data related to Water Sanitation and Hygiene (WASH). The current version
-contains seven datasets from the following sources:
+contains five datasets from the following sources:
 
 -   `washdev`: Open access journal [*Journal of Water, Sanitation and
     Hygiene for Development*](https://iwaponline.com/washdev)
@@ -47,21 +47,13 @@ contains seven datasets from the following sources:
     Health*](https://iwaponline.com/jwh)
 -   `aqua`: Journal [*AQUA - Water Infrastructure, Ecosystems and
     Society*](https://iwaponline.com/aqua)
--   `uncnewsletter`: Research section of the newsletter [North Carolina
-    Water
-    News](https://waterinstitute.unc.edu/our-work/nc-water-news-newsletter)
 -   `ploswater`: Open access journal [*PLOS
     Water*](https://journals.plos.org/water/)
--   `datapapers`: WASH-related data papers in seven dedicated data
-    journals ([Scientific
-    Data](https://www.nature.com/sdata/), [Data in
-    Brief](https://www.sciencedirect.com/journal/data-in-brief), [Gates
-    Open Research](https://gatesopenresearch.org),
-    [F1000Research](https://f1000research.com),
-    [GigaScience](https://academic.oup.com/gigascience),
-    [GigaByte](https://gigabytejournal.com), and
-    [Data](https://www.mdpi.com/journal/data)), harvested from Crossref
-    and Europe PMC
+
+Up to version 0.6.0 the package also held the two small datasets
+`uncnewsletter` and `datapapers`. They were removed after that version and
+stay available in the release
+<https://github.com/openwashdata/washopenresearch/releases/tag/v0.6.0>.
 
 ![Word cloud of the most frequent keywords in articles of the Journal of Water, Sanitation and Hygiene for Development, with water, sanitation, and hygiene appearing largest](man/figures/washdev_wordcloud.png){width="515"}
 
@@ -96,12 +88,12 @@ read_csv("data-raw/dictionary.csv") |>
 
 ## Data
 
-The package provides access to seven datasets `washdev`, `ws`, `jwh`,
-`aqua`, `uncnewsletter`, `ploswater`, and `datapapers`. Each dataset collects
+The package provides access to five datasets `washdev`, `ws`, `jwh`,
+`aqua`, and `ploswater`. Each dataset collects
 information on scientific articles about (1) article metadata (e.g.
 title, first author, correspondence author), (2) supplementary material
-information, (3) data availability statement or linked data repository,
-and (4) semantic information (e.g. keywords or abstract).
+information, (3) data availability statement, and (4) semantic
+information (e.g. keywords).
 
 Author email addresses were removed in version 0.4.0. They are personal
 data, and the research questions this package serves use author country,
@@ -121,9 +113,8 @@ published since the last one. The four datasets of the IWA journals
 (`washdev`, `ws`, `jwh`, `aqua`) are on hold since October 2026. The journal
 site refuses the client of this project since it identifies itself, and a
 request to IWA Publishing for access is in preparation. Until access is
-settled, these datasets hold the journal issues of version 0.5.0. `uncnewsletter` and
-`datapapers` are frozen. They are still built with every release but no
-longer updated. The table shows what each dataset covers in this version.
+settled, these datasets hold the journal issues of version 0.5.0. The
+table shows what each dataset covers in this version.
 
 ```{r, echo=FALSE}
 # The newest journal issue in a dataset, by volume and issue number
@@ -151,9 +142,7 @@ dplyr::bind_rows(
   coverage_row(
     "ploswater", ploswater, "monthly",
     paste0(latest_issue(ploswater), ", published up to ", max(ploswater$publication_date))
-  ),
-  coverage_row("uncnewsletter", uncnewsletter, "frozen", "newsletter ceased in May 2024"),
-  coverage_row("datapapers", datapapers, "frozen", "harvested on 23 July 2026")
+  )
 ) |>
   knitr::kable(align = "llrll")
 ```
@@ -269,32 +258,6 @@ readr::read_csv("data-raw/dictionary.csv") |>
   kableExtra::scroll_box(height = "200px")
 ```
 
-### uncnewsletter
-
-The dataset `uncnewsletter` contains data on a curated list of articles
-published at the Research section of the newsletter North Carolina Water
-News. It has `r nrow(uncnewsletter)` observations from 2020 to 2023.
-The newsletter ceased publication in May 2024, so this dataset is a
-frozen source.
-
-```{r}
-uncnewsletter |> 
-  head(3) |> 
-  gt::gt() |>
-  gt::as_raw_html()
-```
-
-For an overview of the variable descriptions, see the following table.
-
-```{r echo=FALSE, message=FALSE, warning=FALSE}
-readr::read_csv("data-raw/dictionary.csv") |>
-  dplyr::filter(file_name == "uncnewsletter.rda") |>
-  dplyr::select(variable_name:description) |>
-  knitr::kable() |>
-  kableExtra::kable_styling("striped") |>
-  kableExtra::scroll_box(height = "200px")
-```
-
 ### ploswater
 
 The dataset `ploswater` contains data on all articles of the journal
@@ -318,35 +281,6 @@ For an overview of the variable descriptions, see the following table.
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
 readr::read_csv("data-raw/dictionary.csv") |>
   dplyr::filter(file_name == "ploswater.rda") |>
-  dplyr::select(variable_name:description) |>
-  knitr::kable() |>
-  kableExtra::kable_styling("striped") |>
-  kableExtra::scroll_box(height = "200px")
-```
-
-### datapapers
-
-The dataset `datapapers` contains WASH-related data papers published in
-seven dedicated data journals, identified from Crossref and Europe PMC
-metadata and screened for relevance (see `data-raw/README.md` for the
-pipeline). It has `r nrow(datapapers)` observations. The dataset is
-frozen: it was harvested once and its screening is closed. Because a data
-paper exists to describe a shared dataset, `data_repo_url` and
-`data_repo` take the role that the data availability statement variables
-play in the other two datasets.
-
-```{r}
-datapapers |>
-  head(3) |>
-  gt::gt() |>
-  gt::as_raw_html()
-```
-
-For an overview of the variable descriptions, see the following table.
-
-```{r echo=FALSE, message=FALSE, warning=FALSE}
-readr::read_csv("data-raw/dictionary.csv") |>
-  dplyr::filter(file_name == "datapapers.rda") |>
   dplyr::select(variable_name:description) |>
   knitr::kable() |>
   kableExtra::kable_styling("striped") |>
@@ -418,42 +352,6 @@ saveWidget(wc, "man/figures/wc.html", selfcontained = F)
 webshot("man/figures/wc.html", "man/figures/washdev_wordcloud.png", delay = 3)
 ```
 
-### uncnewsletter
-
-1.  What are the top 10 source websites of the publications selected by
-    the newsletter?
-
-```{r uncnewsletter_source_websites}
-uncnewsletter |> 
-  group_by(url_source) |>
-  summarise(count=n()) |>
-  arrange(desc(count)) |>
-  head(10) |>
-  ggplot() +
-    geom_col(aes(x = reorder(url_source, count), 
-                 y = count)) +
-   labs(title = "Top 10 publication websites",
-        subtitle = "in the selection of North Carolina Water News",
-        x = "Website URL", y = "Count") +
-   scale_x_discrete(labels = scales::label_wrap(15))+
-   coord_flip() +
-   theme_classic()
-```
-
-### datapapers
-
-1.  How many papers per journal, and how many resolve to a data
-    repository?
-
-```{r}
-datapapers |>
-  group_by(journal) |>
-  summarise(papers = n(),
-            with_repository_link = sum(!is.na(data_repo_url))) |>
-  arrange(desc(papers)) |>
-  knitr::kable()
-```
-
 ## Method
 
 We describe the raw data collection procedure of each dataset in this
@@ -483,30 +381,6 @@ review file per journal (`data-raw/*-das-review.csv`), so nothing is
 silently reclassified. The same applies to affiliations whose country
 could not be standardised (`data-raw/*-country-review.csv`).
 
-### datapapers
-
-The collection of `datapapers` is fully scripted in R. Crossref is
-queried by journal ISSN and Europe PMC by journal name (for the
-F1000-platform journals) with a fixed list of WASH search terms; the
-harvest is committed as a raw snapshot with the retrieval date and
-matching query terms recorded per row. Relevance screening and country
-corrections are captured in committed CSV decision sheets keyed on DOI,
-so the pipeline runs end-to-end non-interactively. See
-`data-raw/README.md` for the run order.
-
-### uncnewsletter
-
-The collection of `uncnewsletter` is a combination of web scraping and
-manual annotation. We first use the newsletter archive to scrape all
-publication website links. The code can be found at
-`inst/python/uncnewsletter_scraping.py`, which was removed from the
-package when the Python tooling went (#17); it is recoverable from the
-git history. Two annotators worked on the
-manual extraction of the needed variables on these publications. For
-each publication, an annotator follows the guide to fill in the value on
-an collaborative spreadsheet. The guide is converted into the data
-dictionary for this dataset.
-
 ## Data acquisition, legal basis and ethics
 
 **What is collected, from where.** For each article: bibliographic
@@ -515,9 +389,7 @@ facts, author names, affiliations and ORCID iDs, and keywords. PLOS Water
 comes from the PLOS search API and the article XML. The four IWA journals
 come from paced crawling of open access article pages on iwaponline.com,
 which offers no API; IWA's rights page states that its open access
-licences allow crawling. `datapapers` came from the Crossref and Europe PMC
-APIs, `uncnewsletter` from the newsletter archive by hand; both are
-frozen.
+licences allow crawling.
 
 **What is not collected.** Author email addresses left the datasets in
 0.4.0 and the raw snapshots in 0.5.0; earlier releases and the git
@@ -529,8 +401,7 @@ of the Swiss Copyright Act (the package is maintained in Switzerland)
 and, in the publishers' jurisdictions, text and data mining for research
 under Articles 3 and 4 of EU Directive 2019/790 and section 29A of the
 UK Copyright, Designs and Patents Act. The data are bibliographic facts under
-CC BY 4.0. Abstracts in `datapapers` keep the licence
-of their article; Data in Brief articles can be CC BY-NC-ND.
+CC BY 4.0.
 
 **How the clients behave.** Every client identifies the project, version
 and contact address, checks each host's robots.txt before a run, honours

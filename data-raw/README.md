@@ -54,8 +54,6 @@ live in `data-raw/pipeline/`, one build function per dataset.
 | `jwh` | `jwh.csv` | none | `build_iwa()` |
 | `aqua` | `aqua.csv` | none | `build_iwa()` |
 | `ploswater` | `ploswater.csv` | `ploswater-das-fixes.csv` | `build_ploswater()` |
-| `uncnewsletter` | `unc-article-url-manual-collection.csv` | `uncnewsletter-supp-fixes.csv`, `uncnewsletter-doi-backfill.csv` | `build_uncnewsletter()` |
-| `datapapers` | `datapapers_raw.csv` | `datapapers_screening.csv`, `datapapers_country_fixes.csv`, `datapapers_repo_fixes.csv` | `build_datapapers()` |
 
 After a build that changed a dataset, finish the package integration:
 `devtools::document()`, re-knit `README.Rmd`, and update the counts in the
@@ -67,13 +65,12 @@ Every built dataset passes through `validate_dataset()` before anything is
 written. The build stops, naming every broken rule, when a dataset
 
 - has columns that differ from `dictionary.csv`,
-- repeats a key (`paperid`, or `doi` for `ploswater` and `datapapers`),
+- repeats a key (`paperid`, or `doi` for `ploswater`),
 - holds a list column, an email column, an email address inside text, or
   an access token in a URL,
 - flags an article as having a data availability statement without the
   statement text,
-- has a country value that is not a UN country name,
-- is frozen and changed its row count, or
+- has a country value that is not a UN country name, or
 - lost an article that was in the last release. An article may only leave a
   dataset through a row in `removed-keys.csv` (dataset, key, reason).
 
@@ -185,15 +182,10 @@ the PLOS search API, in a fixed sort order, downloads the XML of those whose
 DOI is not in the snapshot yet, and appends them. The snapshot holds one row
 per DOI.
 
-Two sources are frozen. They are still built, but no longer updated:
-
-- `uncnewsletter`: the newsletter ceased publication in May 2024. The
-  snapshot combines scraped links with manual annotation.
-- `datapapers`: harvested once from Crossref and Europe PMC
-  (`01_datapapers_acquire.R`, `02_datapapers_screen.R`) and screened by hand
-  (`make_datapapers_worklist.R`, `make_datapapers_review_app.R`,
-  `apply_datapapers_decisions.R`). Screening is closed; candidates without a
-  decision stay out of the build.
+The datasets `uncnewsletter` and `datapapers` were removed after version
+0.6.0, together with their raw inputs, sheets and scripts. All of it is in
+the git history and in the release
+<https://github.com/openwashdata/washopenresearch/releases/tag/v0.6.0>.
 
 ### Identification, pacing and robots.txt
 
@@ -284,12 +276,12 @@ for both.
 
 | Variable | Read by | Purpose, where to get it |
 |---|---|---|
-| `WASHOPENRESEARCH_CONTACT` | every client (`client.R`): the scrapers, the update command, the Crossref, Europe PMC and OpenAlex scripts | the contact address in the user agent and in Crossref's polite pool. Required; nothing is fetched without it |
+| `WASHOPENRESEARCH_CONTACT` | every client (`client.R`): the scrapers, the update command, the Crossref and OpenAlex scripts | the contact address in the user agent and in Crossref's polite pool. Required; nothing is fetched without it |
 | `OPENALEX_API_KEY` | `das_in_paper_article_types.R`, the coverage assessment scripts | a registered OpenAlex key lifts the free daily budget (https://openalex.org) |
 | `OPENPOLICYFINDER_KEY` | `coverage-assessment/pull_oa_policies.R` | the Jisc Open Policy Finder API key (https://openpolicyfinder.jisc.ac.uk) |
 | `IWA_PAUSE_RANGE` | `iwa_scraping.R` | "min,max" seconds between page fetches, default `8,15` |
 | `IWA_COOLDOWN` | `update_sources.R` | seconds between two IWA journals, default 300 |
-| `BACKFILL_DOIS_OVERWRITE` | `backfill_dois.R` | `yes` to rewrite the frozen DOI backfill sheets |
+| `BACKFILL_DOIS_OVERWRITE` | `backfill_dois.R` | `yes` to rewrite the frozen DOI backfill sheet |
 
 The routes of the article-level dataset (#76) add their keys to this table
 as they arrive.
@@ -301,12 +293,12 @@ writes them.
 
 | Kind | Written by | Read by the build | Files |
 |---|---|---|---|
-| Decision sheet | a person | yes | `*-fixes.csv`, `datapapers_*_fixes.csv`, `datapapers_screening.csv` |
-| Frozen input | a script, once | yes | `*-doi-backfill.csv` |
+| Decision sheet | a person | yes | `*-fixes.csv` |
+| Frozen input | a script, once | yes | `washdev-doi-backfill.csv` |
 | Review sheet | the build | no | `*-das-review.csv`, `*-country-review.csv` |
 
 **Decision sheets** hold manual corrections, one row per article, keyed on
-`paperid` (or on `doi` for `ploswater` and `datapapers`). A filled cell
+`paperid` (or on `doi` for `ploswater`). A filled cell
 replaces the built value; an empty cell means no decision for that column.
 The build stops when a sheet repeats a key or names an article the dataset
 does not have.
@@ -318,18 +310,16 @@ Which sheet takes which decision:
 | `washdev` | `washdev-country-fixes.csv` | none | `washdev-supp-type-fixes.csv` |
 | `ws`, `jwh`, `aqua` | none | none | none |
 | `ploswater` | none | `ploswater-das-fixes.csv` (`doi`, `das_type`, `reason`) | none |
-| `uncnewsletter` | none | none | `uncnewsletter-supp-fixes.csv` |
-| `datapapers` | `datapapers_country_fixes.csv` | none | `datapapers_repo_fixes.csv` |
 
 Where the table says "none", a review row can only be settled by a rule in
 the pipeline code or by adding a sheet of that kind for the dataset. In
 `ploswater-das-fixes.csv` the `das_type` must be one of the five shared
 levels, and `reason` says in a sentence why the statement was decided so.
 
-**Frozen inputs** are the Crossref DOI matches written by `backfill_dois.R`.
-The script refuses to run again, because it would overwrite both sheets,
-and for `washdev` keep matches for the few rows still without a DOI only.
-Setting `BACKFILL_DOIS_OVERWRITE=yes` lifts the refusal.
+**The frozen input** holds the Crossref DOI matches of `washdev`, written
+by `backfill_dois.R`. The script refuses to run again, because it would
+overwrite the sheet and keep matches for the few rows still without a DOI
+only. Setting `BACKFILL_DOIS_OVERWRITE=yes` lifts the refusal.
 
 **Review sheets** list what the automatic steps could not resolve: data
 availability statements no rule mapped to a `das_type`, and affiliations
@@ -382,7 +372,7 @@ a review sheet, the next build overwrites it.
 | `run_tests.R`, `tests/` | tests of the pipeline code | code review |
 | `removed-keys.csv` | articles deliberately removed from a dataset, with the reason | humans (curation) |
 | `pipeline/` | build, shared and writer functions of the pipeline | code review |
-| `helpers.R` | shared helpers (strict CSV reader, country lookup and cleaning, email masking, journal and term lists) | code review |
+| `helpers.R` | shared helpers (strict CSV reader, country lookup and cleaning, email masking) | code review |
 | `update_sources.R` | entry point of the monthly acquisition | code review |
 | `monthly-data-update.md` | checklist of the monthly data update; a workflow opens it as an issue on the 5th of each month | code review |
 | `update-log.csv` | what each acquisition run added, one row per journal and run | `update_sources.R` |
@@ -391,14 +381,10 @@ a review sheet, the next build overwrites it.
 | `*_issues.csv` | cached list of journal issues per IWA journal | scrapers |
 | `ploswater.csv` | raw snapshot of the PLOS Water download | `ploswater.R` |
 | `private/` | signed supplement links and other files that are not committed | scrapers |
-| `unc-article-url-manual-collection.csv` | scraped URLs plus manual annotation of UNC newsletter articles | frozen |
 | `journalwash4d.xlsx`, `journalwash4d_cleaned.xlsx` | early manual collection for the washdev source; not referenced by any script, kept for provenance | frozen |
-| `datapapers_raw.csv` | committed snapshot of the Crossref and Europe PMC harvest | frozen |
-| `datapapers_screening.csv` | one row per candidate: `doi, title, journal, published_year, auto_relevant, include, reason` | frozen |
-| `datapapers_country_fixes.csv`, `datapapers_repo_fixes.csv` | corrections for data papers, keyed on `doi` | humans (curation) |
-| `washdev-country-fixes.csv`, `washdev-supp-type-fixes.csv`, `uncnewsletter-supp-fixes.csv` | decision sheets keyed on `paperid` | humans (curation) |
+| `washdev-country-fixes.csv`, `washdev-supp-type-fixes.csv` | decision sheets keyed on `paperid` | humans (curation) |
 | `ploswater-das-fixes.csv` | decision sheet of `das_type`, keyed on `doi` | humans (curation) |
-| `*-doi-backfill.csv`, `*-doi-review.csv` | Crossref DOI matches and the rows that did not match | frozen |
+| `washdev-doi-backfill.csv`, `washdev-doi-review.csv` | Crossref DOI matches of `washdev` and the rows that did not match | frozen |
 | `journal_wash_share.csv` | the measured 1996 to 2026 WASH share and the indexing decision per candidate journal (#18, `adr/0001`), written once on 2026-07-23 | frozen |
 | `*-das-review.csv`, `*-country-review.csv` | review sheets | the build |
 | `dictionary.csv` | data dictionary rendered in the README and pkgdown site | with each schema change |
