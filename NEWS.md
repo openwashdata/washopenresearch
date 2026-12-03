@@ -15,6 +15,21 @@
   sheets and scripts in `data-raw/`, and the rule of the validation gate
   that fixed their row counts.
 
+## New data
+
+- `ploswater`: the monthly update of December 2026 adds 5 articles, 481
+  become 486. They were published between 11 November and 2 December 2026
+  in volume 5, issues 11 and 12 (4 research articles and 1 opinion). The
+  481 articles of version 0.6.0 did not change.
+- The four IWA journals (`washdev`, `ws`, `jwh`, `aqua`) were not updated.
+  They stay on hold, and their datasets are the same as in version 0.6.0.
+
+What the update command added, from `data-raw/update-log.csv`:
+
+| Date | Journal | Issues added | Articles added | Finished |
+|---|---|---:|---:|---|
+| 2026-12-03 | `ploswater` | 1 | 5 | yes |
+
 # washopenresearch 0.6.0
 
 The first monthly data update. It adds 47 articles to `ploswater`. The four
