@@ -382,6 +382,16 @@ journal's decision sheet (`data-raw/*-das-fixes.csv`) settles it, so
 nothing is silently reclassified. The same applies to affiliations whose country
 could not be standardised (`data-raw/*-country-review.csv`).
 
+`das_type` has the same six levels in every dataset: "in paper",
+"on request", "available in online repository", "available online outside
+a repository", "not shareable" and "no data generated". "available in
+online repository" means that the authors deposited the data of the study
+in a data repository. `data-raw/data-repositories.csv` lists the hosts
+that count. "available online outside a repository" covers the authors'
+own data outside a data repository (GitHub or a similar platform alone, a
+file sharing link) and public third party sources the authors did not
+deposit to (portals of governments, agencies and survey programmes).
+
 ## Data acquisition, legal basis and ethics
 
 **What is collected, from where.** For each article: bibliographic

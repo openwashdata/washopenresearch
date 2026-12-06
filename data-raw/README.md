@@ -70,8 +70,8 @@ written. The build stops, naming every broken rule, when a dataset
   an access token in a URL,
 - flags an article as having a data availability statement without the
   statement text,
-- has a `das_type` that is not a factor with exactly the five levels in
-  their fixed order (see "The five levels of `das_type`"), or a data
+- has a `das_type` that is not a factor with exactly the six levels in
+  their fixed order (see "The six levels of `das_type`"), or a data
   dictionary that describes `das_type` in other words than
   `das_type_description()`,
 - has a country value that is not a UN country name, or
@@ -318,13 +318,18 @@ Which sheet takes which decision:
 Where the table says "none", a review row can only be settled by a rule in
 the pipeline code or by adding a sheet of that kind for the dataset.
 
-The five `*-das-fixes.csv` sheets work the same way:
+The `*-das-fixes.csv` sheets of the five datasets work the same way:
 
-- `das_type` must be one of the five levels. The build stops on any other
-  value.
+- `das_type` must be one of the six levels or the reserved value `none`.
+  The build stops on any other value.
 - An empty `das_type` records that the statement was read and fits none of
-  the five levels. The built value stays, which for a statement on a review
+  the six levels. The built value stays, which for a statement on a review
   sheet is a missing `das_type`, and the article leaves the review sheet.
+- `none` takes away a level that a rule gives: the `das_type` of the
+  article becomes missing. It is for a statement that a rule maps to a
+  level and that fits none of them, for example a statement whose only
+  link leads to an earlier publication. An empty cell cannot say this,
+  because it keeps the built value.
 - `reason` says in a sentence why the statement was decided so. Every row
   needs one.
 - A reason that starts with "Not confirmed by the maintainer." marks a
@@ -333,11 +338,12 @@ The five `*-das-fixes.csv` sheets work the same way:
   its `reason` and run the build again.
   `grep "Not confirmed" data-raw/*-das-fixes.csv` lists the open rows.
 
-### The five levels of `das_type`
+### The six levels of `das_type`
 
-Every dataset has the same five levels of `das_type`, in the same order:
-"available in online repository", "in paper", "on request",
-"not shareable" and "no data generated". They are stated once, with their
+Every dataset has the same six levels of `das_type`, in the same order:
+"in paper", "on request", "available in online repository",
+"available online outside a repository", "not shareable" and
+"no data generated". They are stated once, with their
 meanings, in `das_type_meanings()` in `pipeline/shared.R`. The factor of
 every dataset, the check of the decision sheets, the validation gate and
 the description of `das_type` in `dictionary.csv` are all taken from there.
@@ -350,6 +356,66 @@ For the IWA journals the rules read the raw `das_type` column of the
 snapshot. Where a row has a statement and an empty raw `das_type`, the
 rules read the statement in `das`. Seven `washdev` rows of volume 13,
 issue 12 are such rows.
+
+The standard sentence of IWA Publishing "Data cannot be made publicly
+available; readers should contact the corresponding author for details."
+is "not shareable". It says the data cannot be shared and offers none.
+A statement that adds something to the sentence, such as an offer of data
+on request, is "on request" by the rules and is settled in the decision
+sheet where that reading does not fit.
+
+### Repository or online outside a repository
+
+"available in online repository" means that the authors deposited the data
+of the study in a data repository. "available online outside a repository"
+covers two kinds of statements: the authors' own data outside a data
+repository (GitHub or a similar platform alone, a file sharing link), and
+public third party sources the authors did not deposit to (portals of
+governments, agencies and survey programmes).
+
+`data-repositories.csv` is the host list that settles which place is
+which. It is a tracked input of the pipeline, so an edited row rebuilds
+the datasets.
+
+| Column | Holds |
+|---|---|
+| `pattern` | a regular expression, matched against the statement and its links in lower case |
+| `kind` | `host`, `doi prefix` or `name` (a repository named without a link, such as "GenBank") |
+| `repository` | the name of the repository or website |
+| `counts` | `yes` for a data repository the authors deposit in, `no` for any other place |
+| `re3data_id` | the identifier at <https://www.re3data.org>, where one was found by name |
+| `evidence` | why the row counts or does not count |
+
+- A registration at re3data is evidence and not the rule. re3data also
+  lists GitHub, the DHS Program and portals of agencies, which do not
+  count here, because the authors of an article did not deposit there.
+- Only the rows with `counts` = `yes` change what the build does. A link
+  that matches none of them is a place outside a repository, whether or
+  not a `no` row names it. The `no` rows record that a host was read and
+  judged.
+- `classify_online_location()` in `pipeline/shared.R` applies the list. A
+  statement that names a place that counts is "available in online
+  repository", also when it names other places as well. A statement with
+  any other link, a bare domain or the name of a code hosting or file
+  sharing platform is "available online outside a repository".
+- For the IWA journals the split applies to the statements that the
+  journal rules map to "available in online repository". A statement that
+  consists of the standard sentence "All relevant data are available from
+  an online repository or repositories" and names no place keeps
+  "available in online repository": `das_type` records what the statement
+  says.
+- For `ploswater` the order of the rules is: no data generated, online
+  repository, in paper, on request, not shareable, online outside a
+  repository. A statement with a link reaches the last rule only when no
+  rule before it caught the statement.
+- An evidence text that starts with "Not confirmed by the maintainer."
+  marks a verdict that is built and not confirmed yet. To change a
+  verdict, edit `counts` and run the build again. A decision sheet row of
+  an article wins over the host list, so check the sheets for rows of the
+  same host.
+- A data repository that is not on the list yet gives "available online
+  outside a repository" for its articles. When a new article names a host
+  that the list does not have, add a row for it.
 
 **The frozen input** holds the Crossref DOI matches of `washdev`, written
 by `backfill_dois.R`. The script refuses to run again, because it would
@@ -421,6 +487,7 @@ a review sheet, the next build overwrites it.
 | `washdev-country-fixes.csv`, `washdev-supp-type-fixes.csv` | decision sheets keyed on `paperid` | humans (curation) |
 | `washdev-das-fixes.csv`, `ws-das-fixes.csv`, `jwh-das-fixes.csv`, `aqua-das-fixes.csv` | decision sheets of `das_type`, keyed on `paperid` | humans (curation) |
 | `ploswater-das-fixes.csv` | decision sheet of `das_type`, keyed on `doi` | humans (curation) |
+| `data-repositories.csv` | host list: which hosts, DOI prefixes and repository names count as a data repository | humans (curation) |
 | `washdev-doi-backfill.csv`, `washdev-doi-review.csv` | Crossref DOI matches of `washdev` and the rows that did not match | frozen |
 | `journal_wash_share.csv` | the measured 1996 to 2026 WASH share and the indexing decision per candidate journal (#18, `adr/0001`), written once on 2026-07-23 | frozen |
 | `*-das-review.csv`, `*-country-review.csv` | review sheets | the build |

@@ -3,8 +3,9 @@
 Version 1.0.0 holds five datasets, each a whole journal: `washdev`, `ws`,
 `jwh`, `aqua` and `ploswater`. The two small datasets `uncnewsletter` and
 `datapapers` were removed, and version 0.6.0 is the last version that
-holds them. `das_type` has one set of five levels in every dataset. The
-monthly update of December 2026 adds 5 articles to `ploswater`. Access to
+holds them. `das_type` has one set of six levels in every dataset, and
+"available in online repository" now means a deposit by the authors in a
+data repository. The monthly update of December 2026 adds 5 articles to `ploswater`. Access to
 the four IWA journals (`washdev`, `ws`, `jwh`, `aqua`) is still open.
 iwaponline.com refuses the client of this project since it identifies
 itself, the project does not fetch with a false user agent, and a request
@@ -42,14 +43,72 @@ What the update command added, from `data-raw/update-log.csv`:
   dictionary, their sections and examples in the README, their raw inputs,
   sheets and scripts in `data-raw/`, and the rule of the validation gate
   that fixed their row counts.
-- `das_type` has the same five levels in every dataset, in the same order:
-  "available in online repository", "in paper", "on request",
-  "not shareable" and "no data generated". Up to version 0.6.0 the four
-  IWA datasets declared only the levels that occurred, and a statement
-  that no rule mapped kept its full text as a level of its own
-  (`levels(ws$das_type)` had 30 values). A statement that fits none of the
-  five levels now has a missing `das_type`, and its text is in `das`. No
-  row count and no other column changed.
+- `das_type` has the same six levels in every dataset, in the same order:
+  "in paper", "on request", "available in online repository",
+  "available online outside a repository", "not shareable" and
+  "no data generated". Up to version 0.6.0 the four IWA datasets declared
+  only the levels that occurred, and a statement that no rule mapped kept
+  its full text as a level of its own (`levels(ws$das_type)` had 30
+  values). A statement that fits none of the six levels now has a missing
+  `das_type`, and its text is in `das`. No row count and no other column
+  changed.
+- "available in online repository" has a strict meaning from this version
+  on: the authors deposited the data of the study in a data repository
+  (for example Zenodo, figshare, Dryad, OSF, a Dataverse, HydroShare, a
+  sequence archive or an institutional data repository). The hosts, DOI
+  prefixes and repository names that count are listed in
+  `data-raw/data-repositories.csv`. A registration at
+  <https://www.re3data.org> is evidence for a row of that list and is not
+  the rule, because re3data also lists GitHub and portals of agencies.
+- The new level "available online outside a repository" takes two kinds of
+  statements: the authors' own data outside a data repository (GitHub or a
+  similar platform alone, a file sharing link), and public third party
+  sources the authors did not deposit to (portals of governments, agencies
+  and survey programmes). Up to version 0.6.0 such statements had
+  "available in online repository".
+- A statement that consists of the standard sentence of IWA Publishing
+  "All relevant data are available from an online repository or
+  repositories" and names no place keeps "available in online repository"
+  (28 statements). `das_type` records what the statement says.
+- Of the 390 statements that had "available in online repository", 218
+  keep it and 172 move:
+
+  | Dataset | Keep the level | To "available online outside a repository" | To "in paper" | To "on request" | To "not shareable" | To "no data generated" | To no level |
+  |---|---:|---:|---:|---:|---:|---:|---:|
+  | `washdev` | 20 | 24 | 0 | 0 | 0 | 0 | 0 |
+  | `ws` | 25 | 43 | 0 | 0 | 0 | 1 | 2 |
+  | `jwh` | 26 | 22 | 0 | 0 | 1 | 0 | 1 |
+  | `aqua` | 7 | 11 | 0 | 0 | 0 | 0 | 1 |
+  | `ploswater` | 140 | 35 | 14 | 7 | 6 | 1 | 3 |
+  | Total | 218 | 135 | 14 | 7 | 7 | 2 | 7 |
+
+  In `ploswater` a statement with a link no longer gets the repository
+  level for the link alone. Where it says in the first place that the data
+  are in the paper, on request or not shareable, it has that level. One
+  `ploswater` statement moved the other way, from "in paper" to "available
+  in online repository" (a submission to GenBank).
+- The standard sentence of IWA Publishing "Data cannot be made publicly
+  available; readers should contact the corresponding author for details."
+  is now "not shareable". It was "on request" up to version 0.6.0. The
+  sentence says the data cannot be shared and offers none. 600 statements
+  change: 122 in `washdev`, 288 in `ws`, 99 in `jwh` and 91 in `aqua`. A
+  statement that adds an offer of data to the sentence stays "on request".
+- `das_type` before and after these three changes, for the articles with
+  a statement. "Before" is the dataset with every statement decided and
+  the meanings of version 0.6.0:
+
+  | Dataset | | in paper | on request | available in online repository | available online outside a repository | not shareable | no data generated | No level fits |
+  |---|---|---:|---:|---:|---:|---:|---:|---:|
+  | `washdev` | before | 373 | 128 | 44 | 0 | 0 | 0 | 1 |
+  | `washdev` | after | 373 | 6 | 20 | 24 | 122 | 0 | 1 |
+  | `ws` | before | 1,239 | 311 | 71 | 0 | 0 | 1 | 1 |
+  | `ws` | after | 1,239 | 23 | 25 | 43 | 288 | 2 | 3 |
+  | `jwh` | before | 581 | 101 | 50 | 0 | 0 | 1 | 0 |
+  | `jwh` | after | 581 | 2 | 26 | 22 | 100 | 1 | 1 |
+  | `aqua` | before | 422 | 98 | 19 | 0 | 0 | 0 | 0 |
+  | `aqua` | after | 422 | 7 | 7 | 11 | 91 | 0 | 1 |
+  | `ploswater` | before | 143 | 4 | 206 | 0 | 11 | 4 | 3 |
+  | `ploswater` | after | 156 | 11 | 141 | 35 | 17 | 5 | 6 |
 
 ## New data
 
@@ -77,24 +136,26 @@ What the update command added, from `data-raw/update-log.csv`:
   | `aqua` | 10 | 10 | 0 | 0 |
   | `ploswater` | 11 | 0 | 0 | 11 |
 
-  `das_type` after the change, for the articles with a statement:
-
-  | Dataset | available in online repository | in paper | on request | not shareable | no data generated | No level fits |
-  |---|---:|---:|---:|---:|---:|---:|
-  | `washdev` | 44 | 373 | 128 | 0 | 0 | 1 |
-  | `ws` | 71 | 1,239 | 311 | 0 | 1 | 1 |
-  | `jwh` | 50 | 581 | 101 | 0 | 1 | 0 |
-  | `aqua` | 19 | 422 | 98 | 0 | 0 | 0 |
-  | `ploswater` | 206 | 143 | 4 | 11 | 4 | 3 |
-
-  The five statements without a level are decided so in the sheets: an
-  empty `das_type` there records that the statement fits none of the five
-  levels. 16 rows of the sheets carry a proposed level that the maintainer
-  has not confirmed yet. Their `reason` starts with "Not confirmed by the
-  maintainer.".
+  These 78 values are the step from statement texts to levels. The
+  tables under "Breaking changes" show `das_type` after it ("before") and
+  after the change of the levels ("after").
+- The decision sheets accept the reserved value `none`. It sets the
+  `das_type` of an article to missing where a rule gives a level and the
+  statement fits none, for example a statement whose only link leads to an
+  earlier publication (8 rows). An empty cell keeps the built value, as
+  before. 12 statements have no level, each decided so in a sheet.
+- 50 rows of the decision sheets carry a level that the maintainer has not
+  confirmed yet. Their `reason` starts with "Not confirmed by the
+  maintainer.". 29 rows of `data-raw/data-repositories.csv` carry the same
+  mark in `evidence`: sequence archives, the Humanitarian Data Exchange,
+  data releases of the USGS, institutional repositories that were not
+  found by name at re3data, and six hosts with an unclear verdict.
+- `das_repo_url` and `das_repo_name` are unchanged. Their descriptions now
+  say that they hold the links and platform names found in the statement,
+  whether or not the place counts as a data repository.
 - The data dictionary and the help pages describe `das_type` with one text
   for all five datasets. The validation gate stops a build in which
-  `das_type` is not a factor with exactly the five levels, or in which the
+  `das_type` is not a factor with exactly the six levels, or in which the
   dictionary describes it in other words. The levels and their meanings
   are stated once, in `das_type_meanings()` in
   `data-raw/pipeline/shared.R`.
