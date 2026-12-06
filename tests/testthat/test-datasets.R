@@ -130,16 +130,17 @@ test_that("the IWA datasets share one schema", {
   expect_setequal(names(aqua), names(washdev))
 })
 
-test_that("das_type has the same five levels in every dataset", {
+test_that("das_type has the same six levels in every dataset", {
   # A statement that fits none of the levels has a missing das_type; its
   # text is in das.
-  five_levels <- c(
-    "available in online repository", "in paper", "on request",
-    "not shareable", "no data generated"
+  six_levels <- c(
+    "in paper", "on request", "available in online repository",
+    "available online outside a repository", "not shareable",
+    "no data generated"
   )
   for (data in list(washdev, ws, jwh, aqua, ploswater)) {
     expect_s3_class(data$das_type, "factor")
-    expect_identical(levels(data$das_type), five_levels)
+    expect_identical(levels(data$das_type), six_levels)
   }
 })
 

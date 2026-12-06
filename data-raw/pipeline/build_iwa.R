@@ -11,8 +11,10 @@
 #
 # washdev has its own, older rule set. It is kept as it was when the dataset
 # was first published, because changing a rule reclassifies shipped rows.
+# One rule was added for version 1.0.0, see iwa_not_shareable_rule().
 washdev_das_rules <- function() {
   c(
+    iwa_not_shareable_rule(),
     "^All relevant data are available from.*" = "available in online repository",
     "^All relevant data used in this study are available from online repositories.*" = "available in online repository",
     ".*available on Zenodo.*" = "available in online repository",
@@ -21,9 +23,32 @@ washdev_das_rules <- function() {
   )
 }
 
+# The standard sentence of IWA Publishing for data that are not public:
+# "Data cannot be made publicly available; readers should contact the
+# corresponding author for details." It says the data cannot be shared and
+# offers no data, so it is "not shareable". The rule matches the sentence
+# alone, with or without its semicolon and with stray punctuation at the
+# end. A statement that adds anything to the sentence falls through to the
+# rules below, which read "readers should contact the corresponding author"
+# as "on request"; such statements are few and are settled in the decision
+# sheets. The rule stands first in both rule sets.
+iwa_not_shareable_rule <- function() {
+  c(
+    "^Data cannot be made publicly available;? readers should contact the corresponding author for details[.;\\s]*$" = "not shareable"
+  )
+}
+
+# The standard sentence of IWA Publishing for data in a repository. It names
+# no place, so classify_online_location() leaves it out when it looks for a
+# link.
+iwa_repository_sentence <- function() {
+  "All relevant data are available from an online repository or repositories"
+}
+
 # The rule set for every IWA journal added after washdev.
 iwa_das_rules <- function() {
   c(
+    iwa_not_shareable_rule(),
     "^All relevant data are (included in|available)( from)? an? online repositor.*" = "available in online repository",
     "^All relevant data are available from.*" = "available in online repository",
     ".*available on Zenodo.*" = "available in online repository",
@@ -77,16 +102,36 @@ map_das_type <- function(x, rules) {
 # statement opens with that sentence. Where a row has a statement and an
 # empty raw das_type, the statement itself is read: seven washdev rows of
 # volume 13 issue 12, written in December 2024 by the scraper of that time,
-# are such rows. A statement the rules do not turn into one of the five
+# are such rows. A statement the rules do not turn into one of the six
 # levels gets no das_type.
-classify_iwa_das <- function(das, raw_das_type, rules) {
+#
+# A statement the rules map to "available in online repository" is then
+# split by the place it names (see classify_online_location()): a data
+# repository of the host list keeps the level, any other link gives
+# "available online outside a repository". A statement that names no place
+# at all keeps "available in online repository", because das_type records
+# what the statement says.
+classify_iwa_das <- function(das, raw_das_type, rules,
+                             das_repo_url = NA_character_,
+                             repositories = NULL) {
   mapped <- map_das_type(dplyr::coalesce(raw_das_type, das), rules)
-  dplyr::if_else(mapped %in% das_type_levels(), mapped, NA_character_)
+  mapped <- dplyr::if_else(mapped %in% das_type_levels(), mapped, NA_character_)
+  if (is.null(repositories)) {
+    return(mapped)
+  }
+  location <- classify_online_location(
+    das, das_repo_url, repositories, ignore = iwa_repository_sentence()
+  )
+  dplyr::if_else(
+    mapped %in% "available in online repository" & !is.na(location),
+    location, mapped
+  )
 }
 
 # Build one IWA dataset. The four sheet arguments are paths, or NULL for a
-# journal that has no such sheet.
-build_iwa <- function(raw_file, config,
+# journal that has no such sheet. `repositories_file` is the host list
+# data-raw/data-repositories.csv.
+build_iwa <- function(raw_file, config, repositories_file,
                       country_fixes_file = NULL,
                       supp_type_fixes_file = NULL,
                       doi_backfill_file = NULL,
@@ -111,11 +156,14 @@ build_iwa <- function(raw_file, config,
     data <- dplyr::mutate(data, supp_file_type = strsplit(supp_file_type, " & "))
   }
 
+  repositories <- read_data_repositories(repositories_file)
   data <- data |>
-    dplyr::mutate(das_type = classify_iwa_das(das, das_type, config$das_rules)) |>
     dplyr::mutate(dplyr::across(
       c(supp_file_type, supp_url, das_repo_url, keywords),
       collapse_list_col
+    )) |>
+    dplyr::mutate(das_type = classify_iwa_das(
+      das, das_type, config$das_rules, das_repo_url, repositories
     ))
 
   if (config$integer_issue) {

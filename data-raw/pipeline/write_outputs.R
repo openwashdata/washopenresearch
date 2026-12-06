@@ -94,7 +94,7 @@ unresolved_countries <- function(data) {
 
 # Articles with a statement and no das_type that the das_type decision
 # sheet does not list. A sheet row with an empty das_type records that the
-# statement was read and fits none of the five levels, so the article is
+# statement was read and fits none of the six levels, so the article is
 # decided and leaves the review sheet.
 undecided_statements <- function(data, decided_keys) {
   dplyr::filter(data, has_das, is.na(das_type), !paperid %in% decided_keys)

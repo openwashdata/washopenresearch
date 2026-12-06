@@ -126,7 +126,7 @@ gate_rules <- function() {
       }
       if (!is.factor(data$das_type) ||
             !identical(levels(data$das_type), das_type_levels())) {
-        paste0("das_type is not a factor with exactly the five levels, in ",
+        paste0("das_type is not a factor with exactly the six levels, in ",
                "this order: ", paste(das_type_levels(), collapse = ", "))
       }
     },

@@ -78,6 +78,15 @@ list(
   tar_target(dictionary_file, "data-raw/dictionary.csv", format = "file"),
   tar_target(removed_keys_file, "data-raw/removed-keys.csv", format = "file"),
 
+  # The host list -----------------------------------------------------------
+  # Which hosts, DOI prefixes and repository names count as a data
+  # repository. It splits "available in online repository" from "available
+  # online outside a repository" in every dataset.
+  tar_target(
+    data_repositories_file, "data-raw/data-repositories.csv",
+    format = "file"
+  ),
+
   # Decision sheets ----------------------------------------------------------
   tar_target(
     washdev_country_fixes_file, "data-raw/washdev-country-fixes.csv",
@@ -111,7 +120,7 @@ list(
   dataset_target(
     "washdev",
     build_iwa(
-      washdev_raw_file, iwa_config("washdev"),
+      washdev_raw_file, iwa_config("washdev"), data_repositories_file,
       country_fixes_file = washdev_country_fixes_file,
       supp_type_fixes_file = washdev_supp_type_fixes_file,
       doi_backfill_file = washdev_doi_backfill_file,
@@ -120,19 +129,32 @@ list(
   ),
   dataset_target(
     "ws",
-    build_iwa(ws_raw_file, iwa_config("ws"), das_fixes_file = ws_das_fixes_file)
+    build_iwa(
+      ws_raw_file, iwa_config("ws"), data_repositories_file,
+      das_fixes_file = ws_das_fixes_file
+    )
   ),
   dataset_target(
     "jwh",
-    build_iwa(jwh_raw_file, iwa_config("jwh"), das_fixes_file = jwh_das_fixes_file)
+    build_iwa(
+      jwh_raw_file, iwa_config("jwh"), data_repositories_file,
+      das_fixes_file = jwh_das_fixes_file
+    )
   ),
   dataset_target(
     "aqua",
-    build_iwa(aqua_raw_file, iwa_config("aqua"), das_fixes_file = aqua_das_fixes_file)
+    build_iwa(
+      aqua_raw_file, iwa_config("aqua"), data_repositories_file,
+      das_fixes_file = aqua_das_fixes_file
+    )
   ),
   dataset_target(
     "ploswater",
-    build_ploswater(ploswater_raw_file, das_fixes_file = ploswater_das_fixes_file)
+    build_ploswater(
+      ploswater_raw_file,
+      das_fixes_file = ploswater_das_fixes_file,
+      repositories_file = data_repositories_file
+    )
   ),
 
   # Committed outputs --------------------------------------------------------

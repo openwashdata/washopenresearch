@@ -48,6 +48,40 @@ test_that("a filled raw das_type is what the rules read", {
   )
 })
 
+test_that("the standard sentence on data that cannot be made public is not shareable", {
+  sentence <- paste(
+    "Data cannot be made publicly available; readers should contact the",
+    "corresponding author for details."
+  )
+  variants <- c(
+    sentence,
+    paste0(sentence, ";."),
+    sub(";", "", sentence, fixed = TRUE)
+  )
+  for (rules in list(washdev_das_rules(), iwa_das_rules())) {
+    expect_equal(
+      classify_iwa_das(variants, variants, rules),
+      rep("not shareable", 3)
+    )
+  }
+})
+
+test_that("a statement that adds to that sentence stays on request", {
+  das <- c(
+    paste(
+      "Data cannot be made publicly available; readers should contact the",
+      "corresponding author for details. Data will be made available on request."
+    ),
+    paste(
+      "Data can be made publicly available upon reasonable request; readers",
+      "should contact the corresponding author for details."
+    )
+  )
+  for (rules in list(washdev_das_rules(), iwa_das_rules())) {
+    expect_equal(classify_iwa_das(das, das, rules), rep("on request", 2))
+  }
+})
+
 test_that("a statement no rule maps gets no das_type, and so does no statement", {
   expect_equal(
     classify_iwa_das(
@@ -81,6 +115,22 @@ test_that("a row with an empty das_type keeps the built value", {
   expect_equal(as.character(fixed$das_type), c("in paper", NA, NA, NA))
 })
 
+test_that("a row with the value none takes away the built level", {
+  path <- write_iwa_fixes(c("1,none,an earlier publication is no place for data"))
+  fixed <- apply_das_fixes(iwa_rows(), read_paperid_sheet(path, iwa_rows()), "paperid", path)
+  expect_equal(as.character(fixed$das_type), c(NA_character_, NA, NA, NA))
+  expect_equal(levels(fixed$das_type), das_type_levels())
+  # The article is decided, so it does not come back on the review sheet.
+  fixed$has_das <- iwa_rows()$has_das
+  expect_equal(undecided_statements(fixed, 1L)$paperid, 2:3)
+})
+
+test_that("none and a level in one sheet both apply", {
+  path <- write_iwa_fixes(c("1,none,x", "2,on request,y"))
+  fixed <- apply_das_fixes(iwa_rows(), read_paperid_sheet(path, iwa_rows()), "paperid", path)
+  expect_equal(as.character(fixed$das_type), c(NA, "on request", NA, NA))
+})
+
 test_that("a row without a reason stops the build", {
   path <- write_iwa_fixes("2,on request,")
   expect_error(
@@ -98,7 +148,7 @@ test_that("a sheet without the reason column stops the build", {
   )
 })
 
-test_that("a das_type outside the five levels stops the build", {
+test_that("a das_type outside the six levels stops the build", {
   path <- write_iwa_fixes("2,upon request,x")
   expect_error(
     apply_das_fixes(iwa_rows(), read_paperid_sheet(path, iwa_rows()), "paperid", path),
@@ -114,7 +164,7 @@ test_that("the review sheet lists statements without das_type that no row decide
   expect_equal(undecided_statements(data, 3L)$paperid, 2L)
 })
 
-test_that("every committed das_type sheet names the five levels only, with a reason", {
+test_that("every committed das_type sheet names the six levels or none, with a reason", {
   withr::local_dir("../../..")
   keys <- c(washdev = "paperid", ws = "paperid", jwh = "paperid", aqua = "paperid",
             ploswater = "doi")
@@ -125,7 +175,8 @@ test_that("every committed das_type sheet names the five levels only, with a rea
     )
     expect_equal(names(sheet), c(keys[[name]], "das_type", "reason"), info = name)
     expect_true(
-      all(is.na(sheet$das_type) | sheet$das_type %in% das_type_levels()),
+      all(is.na(sheet$das_type) |
+            sheet$das_type %in% c(das_type_levels(), das_type_none())),
       info = name
     )
     expect_false(anyNA(sheet$reason), info = name)

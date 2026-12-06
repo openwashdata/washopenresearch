@@ -59,17 +59,19 @@ apply_decisions <- function(data, sheet, columns, key = "paperid") {
   data
 }
 
-# The five das_type levels and what each one means, in the order of the
+# The six das_type levels and what each one means, in the order of the
 # factor. This is the one place that states them. The factor of every
 # dataset, the decision sheets, the validation gate and the description in
 # the data dictionary all read it.
 das_type_meanings <- function() {
   c(
-    "available in online repository" =
-      "data is shared in a public online repository",
     "in paper" =
       "data in full paper scope like supplementary material or appendix or main content",
     "on request" = "data available on request to the authors",
+    "available in online repository" =
+      "the authors deposited the data of the study in a data repository",
+    "available online outside a repository" =
+      "data are online in a place that is no such deposit, which covers the authors' own data outside a data repository, like a code hosting platform or a file sharing link, and public third party sources the authors did not deposit to, like portals of governments, agencies and survey programmes",
     "not shareable" = "data is not shareable",
     "no data generated" = "the study produced no datasets"
   )
@@ -85,39 +87,134 @@ das_type_levels <- function() {
 das_type_description <- function() {
   meanings <- das_type_meanings()
   paste0(
-    "Type of the data availability statement, one of five levels: ",
+    "Type of the data availability statement, one of six levels: ",
     paste0("\"", names(meanings), "\" (", meanings, ")", collapse = ", "),
     ". NA if the paper has no data availability statement, or if its ",
-    "statement fits none of the five levels."
+    "statement fits none of the six levels."
   )
 }
 
-# das_type as every dataset ships it: a factor that declares the five
+# das_type as every dataset ships it: a factor that declares the six
 # levels in their fixed order, whether or not each one occurs. A value
 # outside the levels stops the build; it does not turn into a missing value.
 das_type_factor <- function(x) {
   unknown <- setdiff(x[!is.na(x)], das_type_levels())
   if (length(unknown) > 0) {
-    stop("das_type values outside the five levels: ",
+    stop("das_type values outside the six levels: ",
          paste(unknown, collapse = ", "), call. = FALSE)
   }
   factor(x, levels = das_type_levels())
 }
 
+# The list of hosts, DOI prefixes and repository names that decides whether
+# a place named in a statement is a data repository
+# (data-raw/data-repositories.csv). `pattern` is a regular expression that is
+# matched against the statement and its links in lower case. `counts` is
+# "yes" for a data repository the authors deposit in and "no" for any other
+# place. Only the "yes" rows change what the build does: a link that matches
+# no "yes" row is a place outside a repository whether or not a "no" row
+# names it. The "no" rows record that a host was read and judged.
+read_data_repositories <- function(path) {
+  repositories <- read_strict_csv(
+    path, readr::cols(.default = readr::col_character())
+  )
+  columns <- c("pattern", "kind", "repository", "counts", "re3data_id", "evidence")
+  missing_columns <- setdiff(columns, names(repositories))
+  if (length(missing_columns) > 0) {
+    stop(path, " lacks the columns: ",
+         paste(missing_columns, collapse = ", "), call. = FALSE)
+  }
+  if (anyNA(repositories$pattern) || anyDuplicated(repositories$pattern) > 0) {
+    stop(path, " has an empty or a repeated pattern.", call. = FALSE)
+  }
+  if (!all(repositories$counts %in% c("yes", "no"))) {
+    stop(path, " has a value of counts that is not yes or no.", call. = FALSE)
+  }
+  if (!all(repositories$kind %in% c("host", "doi prefix", "name"))) {
+    stop(path, " has a kind that is not host, doi prefix or name.", call. = FALSE)
+  }
+  repositories
+}
+
+# What counts as a link in a statement: a web address, a DOI, or a bare
+# domain such as "mics.unicef.org".
+online_link_pattern <- function() {
+  paste0(
+    "https?://|http//|\\bwww\\.|\\b10\\.\\d{4,}/|",
+    "\\b[a-z0-9-]+(\\.[a-z0-9-]+)*\\.(org|com|gov|edu|net|in|info)\\b"
+  )
+}
+
+# Code hosting and file sharing platforms that statements name without a
+# link ("the data are on GitHub").
+online_platform_pattern <- function() {
+  paste0(
+    "github|gitlab\\.|bitbucket\\.org|drive\\.google\\.com|docs\\.google\\.com|",
+    "sites\\.google\\.com|\\bbox\\.com|dropbox\\.com|1drv\\.ms|onedrive|",
+    "pan\\.baidu\\.com"
+  )
+}
+
+# Where a statement that shares data online places them. Returns
+# - "available in online repository" when the statement or its links name a
+#   host, a DOI prefix or a repository name that counts in `repositories`;
+# - "available online outside a repository" when the statement holds any
+#   other link, a bare domain, or the name of a code hosting or file sharing
+#   platform;
+# - NA when the statement names no place at all.
+# `ignore` is a sentence to leave out of the search for other links: the
+# standard sentence of IWA Publishing holds no place, and nothing in it
+# should read as one.
+classify_online_location <- function(das, das_repo_url, repositories,
+                                     ignore = NULL) {
+  text <- tolower(paste(
+    dplyr::coalesce(das, ""), dplyr::coalesce(das_repo_url, "")
+  ))
+  counted <- repositories$pattern[repositories$counts == "yes"]
+  in_repository <- stringr::str_detect(
+    text, paste0("(", counted, ")", collapse = "|")
+  )
+  rest <- text
+  if (!is.null(ignore)) {
+    rest <- stringr::str_replace(rest, stringr::fixed(tolower(ignore)), " ")
+  }
+  elsewhere <- stringr::str_detect(
+    rest, paste0(online_link_pattern(), "|", online_platform_pattern())
+  )
+  dplyr::case_when(
+    is.na(das) ~ NA_character_,
+    in_repository ~ "available in online repository",
+    elsewhere ~ "available online outside a repository",
+    .default = NA_character_
+  )
+}
+
+# The value a decision sheet uses for "no level": the statement was read and
+# fits none of the levels, although a rule gives it one. An empty cell
+# cannot say this, because an empty cell keeps the built value.
+das_type_none <- function() {
+  "none"
+}
+
 # Apply a das_type decision sheet (the key column, das_type, reason) and
 # return das_type as the shared factor. The das_type of a listed article
-# replaces the built one and must be one of the five levels. A row with an
-# empty das_type keeps the built value: it records that the statement was
-# read and fits none of the levels, and it takes the article off the review
-# sheet (see undecided_statements()). `reason` says in a sentence why; every
-# row needs one, and the build does not use it otherwise.
+# replaces the built one and must be one of the six levels or the reserved
+# value "none". A row with "none" sets das_type to missing against a rule
+# that gives a level. A row with an empty das_type keeps the built value: it
+# records that the statement was read and fits none of the levels, and it
+# takes the article off the review sheet (see undecided_statements()).
+# `reason` says in a sentence why; every row needs one, and the build does
+# not use it otherwise.
 apply_das_fixes <- function(data, sheet, key, path) {
   missing_columns <- setdiff(c(key, "das_type", "reason"), names(sheet))
   if (length(missing_columns) > 0) {
     stop(path, " lacks the columns: ",
          paste(missing_columns, collapse = ", "), call. = FALSE)
   }
-  unknown <- setdiff(sheet$das_type[!is.na(sheet$das_type)], das_type_levels())
+  unknown <- setdiff(
+    sheet$das_type[!is.na(sheet$das_type)],
+    c(das_type_levels(), das_type_none())
+  )
   if (length(unknown) > 0) {
     stop(path, " has a das_type that is not one of the shared levels: ",
          paste(unknown, collapse = ", "), call. = FALSE)
@@ -128,7 +225,9 @@ apply_das_fixes <- function(data, sheet, key, path) {
          paste(without_reason, collapse = ", "), call. = FALSE)
   }
   data$das_type <- as.character(data$das_type)
-  data <- apply_decisions(data, sheet, "das_type", key = key)
+  no_level <- sheet$das_type %in% das_type_none()
+  data <- apply_decisions(data, sheet[!no_level, ], "das_type", key = key)
+  data$das_type[match(sheet[[key]][no_level], data[[key]])] <- NA_character_
   data$das_type <- das_type_factor(data$das_type)
   data
 }

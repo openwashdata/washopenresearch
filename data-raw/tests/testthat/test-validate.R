@@ -129,7 +129,7 @@ test_that("a das_type with a statement as a level is rejected", {
   expect_error(validate(data), "statement_type_levels")
 })
 
-test_that("a das_type that does not declare all five levels is rejected", {
+test_that("a das_type that does not declare all six levels is rejected", {
   data <- clean_dataset()
   data$das_type <- droplevels(data$das_type)
   expect_error(validate(data), "statement_type_levels")
