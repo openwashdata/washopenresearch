@@ -18,43 +18,43 @@ abstract: 'The goal of washopenresearch is to provide an overview of open resear
   first author, correspondence author), (2) supplementary material information, (3)
   data availability statement, and (4) semantic information (e.g. keywords).'
 authors:
-- family-names: Zhong
-  given-names: Mian
-  email: mzhong@ethz.ch
-  orcid: https://orcid.org/0009-0009-4546-7214
-- family-names: Luz
-  given-names: Ludwig
-  email: lluz@ethz.ch
-  orcid: https://orcid.org/0009-0007-9248-3204
 - family-names: Schöbitz
   given-names: Lars
   email: lschoebitz@ethz.ch
   orcid: https://orcid.org/0000-0003-2196-5015
+- family-names: Zhong
+  given-names: Mian
+  orcid: https://orcid.org/0009-0009-4546-7214
+- family-names: Luz
+  given-names: Ludwig
+  orcid: https://orcid.org/0009-0007-9248-3204
 - family-names: Dubey
   given-names: Yash
-  email: yash.dubey@gess.ethz.ch
   orcid: https://orcid.org/0009-0001-2849-970X
+- family-names: Tilley
+  given-names: Elizabeth
+  orcid: https://orcid.org/0000-0002-2095-9724
 preferred-citation:
   type: generic
   title: 'washopenresearch: Dataset about open research data information in Water,
     Sanitation, and Hygiene'
   authors:
-  - family-names: Zhong
-    given-names: Mian
-    email: mzhong@ethz.ch
-    orcid: https://orcid.org/0009-0009-4546-7214
-  - family-names: Luz
-    given-names: Ludwig
-    email: lluz@ethz.ch
-    orcid: https://orcid.org/0009-0007-9248-3204
   - family-names: Schöbitz
     given-names: Lars
     email: lschoebitz@ethz.ch
     orcid: https://orcid.org/0000-0003-2196-5015
+  - family-names: Zhong
+    given-names: Mian
+    orcid: https://orcid.org/0009-0009-4546-7214
+  - family-names: Luz
+    given-names: Ludwig
+    orcid: https://orcid.org/0009-0007-9248-3204
   - family-names: Dubey
     given-names: Yash
-    email: yash.dubey@gess.ethz.ch
     orcid: https://orcid.org/0009-0001-2849-970X
+  - family-names: Tilley
+    given-names: Elizabeth
+    orcid: https://orcid.org/0000-0002-2095-9724
   year: '2026'
   doi: 10.5281/zenodo.11185699
   url: https://github.com/openwashdata/washopenresearch
@@ -76,10 +76,10 @@ repository-code: https://github.com/openwashdata/washopenresearch
 url: https://github.com/openwashdata/washopenresearch
 date-released: '2026-11-11'
 contact:
-- family-names: Zhong
-  given-names: Mian
-  email: mzhong@ethz.ch
-  orcid: https://orcid.org/0009-0009-4546-7214
+- family-names: Schöbitz
+  given-names: Lars
+  email: lschoebitz@ethz.ch
+  orcid: https://orcid.org/0000-0003-2196-5015
 keywords:
 - open-data
 - open-research-data
