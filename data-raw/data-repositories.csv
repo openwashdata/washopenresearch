@@ -22,9 +22,9 @@ openicpsr\.org,host,openICPSR,yes,r3d100012693,"Registered at https://www.re3dat
 10\.5285/,doi prefix,"NERC data centres, here EIDC",yes,r3d100010199,"Registered at https://www.re3data.org, matched by name. The DOI prefix is not checked against a source."
 eidc\.ac\.uk,host,EIDC,yes,r3d100010199,"Registered at https://www.re3data.org, matched by name."
 catalogue\.ceh\.ac\.uk,host,EIDC,yes,r3d100010199,"Registered at https://www.re3data.org, matched by name."
-10\.5066/,doi prefix,USGS data releases (ScienceBase),yes,r3d100011379,"Not confirmed by the maintainer. Registered at https://www.re3data.org, matched by name. The DOI prefix is not checked against a source. Whether data releases of USGS authors in the repository of their own agency count is an open point."
-ncbi\.nlm\.nih\.gov,host,"NCBI: SRA, BioProject, GenBank",yes,r3d100010775; r3d100013330; r3d100010528,"Not confirmed by the maintainer. Sequence archive, registered at https://www.re3data.org and matched by name. Whether sequence archives count is an open point."
-ebi\.ac\.uk/ena,host,European Nucleotide Archive,yes,r3d100010527,"Not confirmed by the maintainer. Sequence archive, registered at https://www.re3data.org and matched by name. Whether sequence archives count is an open point."
+10\.5066/,doi prefix,USGS data releases (ScienceBase),yes,r3d100011379,"Registered at https://www.re3data.org, matched by name. The DOI prefix is not checked against a source."
+ncbi\.nlm\.nih\.gov,host,"NCBI: SRA, BioProject, GenBank",yes,r3d100010775; r3d100013330; r3d100010528,"Sequence archive, registered at https://www.re3data.org and matched by name."
+ebi\.ac\.uk/ena,host,European Nucleotide Archive,yes,r3d100010527,"Sequence archive, registered at https://www.re3data.org and matched by name."
 10\.15485/,doi prefix,ESS-DIVE,yes,r3d100000019,"Registered at https://www.re3data.org, matched by name. The DOI prefix is not checked against a source."
 ess-dive\.lbl\.gov,host,ESS-DIVE,yes,r3d100000019,"Registered at https://www.re3data.org, matched by name."
 10\.5064/,doi prefix,Qualitative Data Repository,yes,r3d100011038,"Registered at https://www.re3data.org, matched by name. The DOI prefix is not checked against a source."
@@ -42,26 +42,26 @@ orda\.sheffield\.ac\.uk,host,"ORDA, University of Sheffield",yes,r3d100012124,"R
 10\.15129/,doi prefix,University of Strathclyde KnowledgeBase Datasets,yes,r3d100012412,"Registered at https://www.re3data.org, matched by name. The DOI prefix is not checked against a source."
 10\.34847/,doi prefix,NAKALA,yes,r3d100012102,"Registered at https://www.re3data.org, matched by name. The DOI prefix is not checked against a source."
 10\.35110/,doi prefix,Indigeo,yes,r3d100014607,"Registered at https://www.re3data.org, matched by name. The DOI prefix is not checked against a source."
-data\.humdata\.org,host,Humanitarian Data Exchange,yes,r3d100013193,"Not confirmed by the maintainer. Registered at https://www.re3data.org, matched by name. Whether the Humanitarian Data Exchange counts is an open point."
-10\.7481/,doi prefix,OpenEI,yes,r3d100010060,"Not confirmed by the maintainer. OpenEI is registered at https://www.re3data.org, matched by name. That the DOI prefix belongs to it is not checked against a source."
-10\.25678/,doi prefix,Eawag ERIC,yes,,Not confirmed by the maintainer. Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
-10\.17604/,doi prefix,Scholarship@Miami,yes,,Not confirmed by the maintainer. Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
-10\.32873/,doi prefix,University of Nebraska data repository,yes,,Not confirmed by the maintainer. Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
-10\.25417/,doi prefix,UIC Indigo,yes,,Not confirmed by the maintainer. Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
-10\.21985/,doi prefix,Northwestern Arch,yes,,Not confirmed by the maintainer. Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
-10\.22237/,doi prefix,Wayne State DigitalCommons,yes,,Not confirmed by the maintainer. Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
-digitalcommons\.wayne\.edu,host,Wayne State DigitalCommons,yes,,Not confirmed by the maintainer. Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
-10\.57996/,doi prefix,Cranfield CERES,yes,,Not confirmed by the maintainer. Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
-10\.15159/,doi prefix,Estonian University of Life Sciences,yes,,Not confirmed by the maintainer. Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
-10\.23719/,doi prefix,US EPA ScienceHub,yes,,Not confirmed by the maintainer. Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
-sequence read archive,name,NCBI Sequence Read Archive,yes,r3d100010775,"Not confirmed by the maintainer. Sequence archive, registered at https://www.re3data.org and matched by name. Whether sequence archives count is an open point."
-\bsra\b,name,NCBI Sequence Read Archive,yes,r3d100010775,"Not confirmed by the maintainer. Sequence archive, registered at https://www.re3data.org and matched by name. Whether sequence archives count is an open point."
-genbank,name,GenBank,yes,r3d100010528,"Not confirmed by the maintainer. Sequence archive, registered at https://www.re3data.org and matched by name. Whether sequence archives count is an open point."
-bioproject,name,NCBI BioProject,yes,r3d100013330,"Not confirmed by the maintainer. Sequence archive, registered at https://www.re3data.org and matched by name. Whether sequence archives count is an open point."
-\bprj[ned][a-z]\d+,name,BioProject accession number,yes,r3d100013330,"Not confirmed by the maintainer. Sequence archive, registered at https://www.re3data.org and matched by name. Whether sequence archives count is an open point."
-\bsrp\d+,name,Sequence Read Archive accession number,yes,r3d100010775,"Not confirmed by the maintainer. Sequence archive, registered at https://www.re3data.org and matched by name. Whether sequence archives count is an open point."
-ddbj,name,DNA Data Bank of Japan,yes,,"Not confirmed by the maintainer. Sequence archive, registered at https://www.re3data.org and matched by name. Whether sequence archives count is an open point."
-european nucleotide,name,European Nucleotide Archive,yes,r3d100010527,"Not confirmed by the maintainer. Sequence archive, registered at https://www.re3data.org and matched by name. Whether sequence archives count is an open point."
+data\.humdata\.org,host,Humanitarian Data Exchange,yes,r3d100013193,"Registered at https://www.re3data.org, matched by name."
+10\.7481/,doi prefix,OpenEI,yes,r3d100010060,"OpenEI is registered at https://www.re3data.org, matched by name. That the DOI prefix belongs to it is not checked against a source."
+10\.25678/,doi prefix,Eawag ERIC,yes,,Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
+10\.17604/,doi prefix,Scholarship@Miami,yes,,Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
+10\.32873/,doi prefix,University of Nebraska data repository,yes,,Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
+10\.25417/,doi prefix,UIC Indigo,yes,,Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
+10\.21985/,doi prefix,Northwestern Arch,yes,,Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
+10\.22237/,doi prefix,Wayne State DigitalCommons,yes,,Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
+digitalcommons\.wayne\.edu,host,Wayne State DigitalCommons,yes,,Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
+10\.57996/,doi prefix,Cranfield CERES,yes,,Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
+10\.15159/,doi prefix,Estonian University of Life Sciences,yes,,Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
+10\.23719/,doi prefix,US EPA ScienceHub,yes,,Institutional repository with no match by name in the list of https://www.re3data.org. Repository and DOI prefix are not checked against a source.
+sequence read archive,name,NCBI Sequence Read Archive,yes,r3d100010775,"Sequence archive, registered at https://www.re3data.org and matched by name."
+\bsra\b,name,NCBI Sequence Read Archive,yes,r3d100010775,"Sequence archive, registered at https://www.re3data.org and matched by name."
+genbank,name,GenBank,yes,r3d100010528,"Sequence archive, registered at https://www.re3data.org and matched by name."
+bioproject,name,NCBI BioProject,yes,r3d100013330,"Sequence archive, registered at https://www.re3data.org and matched by name."
+\bprj[ned][a-z]\d+,name,BioProject accession number,yes,r3d100013330,"Sequence archive, registered at https://www.re3data.org and matched by name."
+\bsrp\d+,name,Sequence Read Archive accession number,yes,r3d100010775,"Sequence archive, registered at https://www.re3data.org and matched by name."
+ddbj,name,DNA Data Bank of Japan,yes,,"Sequence archive, registered at https://www.re3data.org and matched by name."
+european nucleotide,name,European Nucleotide Archive,yes,r3d100010527,"Sequence archive, registered at https://www.re3data.org and matched by name."
 ess-dive,name,ESS-DIVE,yes,r3d100000019,Repository named in the statement without a link.
 zenodo,name,Zenodo,yes,r3d100010468,Repository named in the statement without a link.
 \bdryad\b,name,Dryad,yes,r3d100000044,Repository named in the statement without a link.
@@ -99,12 +99,12 @@ creativecommons\.org,host,Creative Commons,no,,Licence text.
 sciencedirect\.com,host,ScienceDirect,no,,Journal article.
 digitalcommons\.mtu\.edu,host,Digital Commons at Michigan Tech,no,,Dissertation in a publication repository.
 engagedscholarship\.csuohio\.edu,host,EngagedScholarship at Cleveland State University,no,,Theses in a publication repository.
-data\.zef\.de,host,Data catalogue of ZEF,no,,"Not confirmed by the maintainer. Unclear: data catalogue of the authors' institute, not found by name in the list of https://www.re3data.org (washdev 75870)."
-makir\.mak\.ac\.ug,host,Makerere University Institutional Repository,no,,"Not confirmed by the maintainer. Unclear: university repository, likely a thesis record (washdev 110449)."
-goo\.gl,host,Short link,no,,"Not confirmed by the maintainer. Unclear: short link, the target is not known from the statement (ws 83515)."
-dial\.uclouvain\.be,host,"DIAL, UCLouvain",no,,"Not confirmed by the maintainer. Unclear: university publication repository, the link is a PDF (ws 94154)."
+data\.zef\.de,host,Data catalogue of ZEF,no,,"Unclear: data catalogue of the authors' institute, not found by name in the list of https://www.re3data.org (washdev 75870)."
+makir\.mak\.ac\.ug,host,Makerere University Institutional Repository,no,,"Unclear: university repository, likely a thesis record (washdev 110449)."
+goo\.gl,host,Short link,no,,"Unclear: short link, the target is not known from the statement (ws 83515)."
+dial\.uclouvain\.be,host,"DIAL, UCLouvain",no,,"Unclear: university publication repository, the link is a PDF (ws 94154)."
 data\.disl\.edu,host,Dauphin Island Sea Lab data portal,no,,"Not confirmed by the maintainer. Unclear: data portal of a marine laboratory, not found by name in the list of https://www.re3data.org (jwh 106972)."
-data\.riverscapes\.net,host,Riverscapes Data Exchange,no,,"Not confirmed by the maintainer. Unclear: data exchange of a consortium, not found by name in the list of https://www.re3data.org (ploswater 10.1371/journal.pwat.0000428)."
+data\.riverscapes\.net,host,Riverscapes Data Exchange,no,,"Unclear: data exchange of a consortium, not found by name in the list of https://www.re3data.org (ploswater 10.1371/journal.pwat.0000428)."
 10\.48690/,doi prefix,"LandScan, Oak Ridge National Laboratory",no,,Third party source.
 10\.1061/,doi prefix,ASCE journals,no,,Journal article.
 10\.1002/,doi prefix,Wiley journals,no,,Journal article.
