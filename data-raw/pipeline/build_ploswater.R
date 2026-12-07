@@ -75,6 +75,10 @@ build_ploswater <- function(raw_file, das_fixes_file, repositories_file) {
     )) |>
     dplyr::relocate(das_type, .after = das) |>
     dplyr::mutate(
+      supp_has_data_file = supp_has_data_file(is_supp, supp_file_type),
+      .after = supp_url
+    ) |>
+    dplyr::mutate(
       first_author_affiliation_country =
         to_un_country_name(first_author_affiliation_country),
       correspondence_author_affiliation_country =

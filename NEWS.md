@@ -122,6 +122,36 @@ What the update command added, from `data-raw/update-log.csv`:
   They stay on hold, and their datasets hold the same articles as in
   version 0.6.0.
 
+## New variable
+
+- `supp_has_data_file` (logical, in all five datasets, after `supp_url`)
+  says whether the supplementary materials of an article include a data
+  file. It is `TRUE` when at least one file type in `supp_file_type` is a
+  table (xlsx, xls, ods, csv, tsv), a format of statistics software (dta,
+  sav, rds, rda), structured text (json, xml, txt, asc, dat), geodata
+  (kml, shp, nc) or an archive (zip, gz, rar, 7z). It is `FALSE` when the
+  article has supplementary materials and none has such a type, and
+  missing when the article has no supplementary materials. The list is
+  stated once, in `supp_data_file_types()` in
+  `data-raw/pipeline/shared.R`.
+- The variable separates two cases that share the level "in paper": a
+  statement backed by a data file in the supplement, and a statement that
+  rests on the manuscript or on documents alone. `das_type` still says
+  what the authors state. The variable reads file types only and does
+  not say what a file holds.
+
+  | Dataset | "in paper" | Supplement with a data file | Supplement without | No supplement |
+  |---|---:|---:|---:|---:|
+  | `washdev` | 373 | 22 | 136 | 215 |
+  | `ws` | 1,239 | 8 | 231 | 1,000 |
+  | `jwh` | 580 | 25 | 234 | 321 |
+  | `aqua` | 421 | 8 | 86 | 327 |
+  | `ploswater` | 155 | 75 | 69 | 11 |
+
+- `das_in_paper_support()` is unchanged. Its class "structured supplement"
+  holds documents (docx, doc) and tables alike; `supp_has_data_file` is
+  the variable to tell them apart.
+
 ## Changes
 
 - `das_type`: every statement that no rule maps is now decided row by row
@@ -146,12 +176,11 @@ What the update command added, from `data-raw/update-log.csv`:
   statement fits none, for example a statement whose only link leads to an
   earlier publication (10 rows). An empty cell keeps the built value, as
   before. 14 statements have no level, each decided so in a sheet.
-- 2 rows of the decision sheets carry a level that the maintainer has not
-  confirmed yet (`ploswater` 10.1371/journal.pwat.0000104 and
-  10.1371/journal.pwat.0000373). Their `reason` starts with "Not confirmed
-  by the maintainer.". 1 row of `data-raw/data-repositories.csv` carries
-  the same mark in `evidence` (the data portal of the Dauphin Island Sea
-  Lab).
+- Every row of the decision sheets and every verdict of
+  `data-raw/data-repositories.csv` that the build of 6 December set
+  without confirmation was read and decided by the maintainer on
+  7 December 2026. No row carries the mark "Not confirmed by the
+  maintainer." any more.
 - `das_repo_url` and `das_repo_name` are unchanged. Their descriptions now
   say that they hold the links and platform names found in the statement,
   whether or not the place counts as a data repository.

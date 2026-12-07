@@ -238,3 +238,64 @@ apply_das_fixes <- function(data, sheet, key, path) {
 sort_text <- function(x) {
   stringi::stri_sort(x, locale = "en_US")
 }
+
+# File types that count as a data file among the supplementary files of an
+# article. This is the one place that states them; supp_has_data_file() and
+# the description in the data dictionary read it. The list is wide on
+# purpose: tables, formats of statistics software, structured text, geodata
+# and archives. An archive counts because it can hold any of the others.
+# Documents (docx, doc, pdf), images, slides and code files do not count.
+supp_data_file_types <- function() {
+  c(
+    "xlsx", "xls", "ods", "csv", "tsv",
+    "dta", "sav", "rds", "rda",
+    "json", "xml", "txt", "asc", "dat",
+    "kml", "shp", "nc",
+    "zip", "gz", "rar", "7z"
+  )
+}
+
+# The file types named in one value of supp_file_type, in lower case. The
+# values separate types with ";" (and "&" or "," in older rows), and some
+# name a type by the last part of its media type.
+supp_file_type_tokens <- function(supp_file_type) {
+  tokens <- trimws(strsplit(tolower(supp_file_type), "[;&,]")[[1]])
+  tokens <- sub("^vnd\\.openxmlformats-officedocument\\.", "", tokens)
+  tokens[tokens %in% "spreadsheetml.sheet"] <- "xlsx"
+  tokens[tokens %in% c("vnd.ms-excel", "ms-excel")] <- "xls"
+  tokens[nzchar(tokens)]
+}
+
+# Whether the supplementary files of an article include a data file: TRUE
+# when at least one file type is in supp_data_file_types(), FALSE when the
+# article has supplementary files and none is, and missing when the article
+# has no supplementary files or their types were not recorded. The variable
+# reads file types only. It does not say what a file holds.
+supp_has_data_file <- function(is_supp, supp_file_type) {
+  types <- supp_data_file_types()
+  has <- vapply(
+    supp_file_type,
+    function(value) {
+      if (is.na(value)) {
+        return(NA)
+      }
+      any(supp_file_type_tokens(value) %in% types)
+    },
+    logical(1),
+    USE.NAMES = FALSE
+  )
+  has[!(is_supp %in% TRUE)] <- NA
+  has
+}
+
+# The description of supp_has_data_file in the data dictionary, the same
+# for every dataset.
+supp_has_data_file_description <- function() {
+  paste0(
+    "Whether the supplementary materials include a data file, judged by ",
+    "file type (", paste(supp_data_file_types(), collapse = ", "), "): ",
+    "TRUE when at least one file has such a type, FALSE when the paper has ",
+    "supplementary materials and none has, missing when the paper has no ",
+    "supplementary materials. The variable does not say what a file holds"
+  )
+}

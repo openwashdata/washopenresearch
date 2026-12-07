@@ -10,6 +10,7 @@ data,washdev.rda,is_supp,logical,Whether the paper has supplementary materials
 data,washdev.rda,num_supp,integer,Number of supplementary material files
 data,washdev.rda,supp_file_type,character,File types of the supplementary materials separated by a semicolon when there are multiple
 data,washdev.rda,supp_url,character,Website urls of the supplementary materials separated by a semicolon when there are multiple
+data,washdev.rda,supp_has_data_file,logical,"Whether the supplementary materials include a data file, judged by file type (xlsx, xls, ods, csv, tsv, dta, sav, rds, rda, json, xml, txt, asc, dat, kml, shp, nc, zip, gz, rar, 7z): TRUE when at least one file has such a type, FALSE when the paper has supplementary materials and none has, missing when the paper has no supplementary materials. The variable does not say what a file holds"
 data,washdev.rda,num_authors,integer,Number of the authors
 data,washdev.rda,first_author_name,character,Name of the first author
 data,washdev.rda,first_author_affiliation,character,Academic affiliation of the first author
@@ -37,6 +38,7 @@ data,ploswater.rda,is_supp,logical,Whether the paper has supplementary materials
 data,ploswater.rda,num_supp,integer,Number of supplementary material files
 data,ploswater.rda,supp_file_type,character,File types of the supplementary materials separated by a semicolon when there are multiple
 data,ploswater.rda,supp_url,character,Website urls of the supplementary materials separated by a semicolon when there are multiple. Stable download endpoints that do not expire
+data,ploswater.rda,supp_has_data_file,logical,"Whether the supplementary materials include a data file, judged by file type (xlsx, xls, ods, csv, tsv, dta, sav, rds, rda, json, xml, txt, asc, dat, kml, shp, nc, zip, gz, rar, 7z): TRUE when at least one file has such a type, FALSE when the paper has supplementary materials and none has, missing when the paper has no supplementary materials. The variable does not say what a file holds"
 data,ploswater.rda,num_authors,integer,Number of the authors
 data,ploswater.rda,first_author_name,character,Name of the first author
 data,ploswater.rda,first_author_affiliation,character,Academic affiliation of the first author
@@ -67,6 +69,7 @@ data,ws.rda,is_supp,logical,Whether the paper has supplementary materials
 data,ws.rda,num_supp,integer,Number of supplementary material files
 data,ws.rda,supp_file_type,character,File types of the supplementary materials separated by a semicolon when there are multiple
 data,ws.rda,supp_url,character,Website urls of the supplementary materials separated by a semicolon when there are multiple
+data,ws.rda,supp_has_data_file,logical,"Whether the supplementary materials include a data file, judged by file type (xlsx, xls, ods, csv, tsv, dta, sav, rds, rda, json, xml, txt, asc, dat, kml, shp, nc, zip, gz, rar, 7z): TRUE when at least one file has such a type, FALSE when the paper has supplementary materials and none has, missing when the paper has no supplementary materials. The variable does not say what a file holds"
 data,ws.rda,num_authors,integer,Number of the authors
 data,ws.rda,first_author_name,character,Name of the first author
 data,ws.rda,first_author_affiliation,character,Academic affiliation of the first author
@@ -94,6 +97,7 @@ data,jwh.rda,is_supp,logical,Whether the paper has supplementary materials
 data,jwh.rda,num_supp,integer,Number of supplementary material files
 data,jwh.rda,supp_file_type,character,File types of the supplementary materials separated by a semicolon when there are multiple
 data,jwh.rda,supp_url,character,Website urls of the supplementary materials separated by a semicolon when there are multiple
+data,jwh.rda,supp_has_data_file,logical,"Whether the supplementary materials include a data file, judged by file type (xlsx, xls, ods, csv, tsv, dta, sav, rds, rda, json, xml, txt, asc, dat, kml, shp, nc, zip, gz, rar, 7z): TRUE when at least one file has such a type, FALSE when the paper has supplementary materials and none has, missing when the paper has no supplementary materials. The variable does not say what a file holds"
 data,jwh.rda,num_authors,integer,Number of the authors
 data,jwh.rda,first_author_name,character,Name of the first author
 data,jwh.rda,first_author_affiliation,character,Academic affiliation of the first author
@@ -121,6 +125,7 @@ data,aqua.rda,is_supp,logical,Whether the paper has supplementary materials
 data,aqua.rda,num_supp,integer,Number of supplementary material files
 data,aqua.rda,supp_file_type,character,File types of the supplementary materials separated by a semicolon when there are multiple
 data,aqua.rda,supp_url,character,Website urls of the supplementary materials separated by a semicolon when there are multiple
+data,aqua.rda,supp_has_data_file,logical,"Whether the supplementary materials include a data file, judged by file type (xlsx, xls, ods, csv, tsv, dta, sav, rds, rda, json, xml, txt, asc, dat, kml, shp, nc, zip, gz, rar, 7z): TRUE when at least one file has such a type, FALSE when the paper has supplementary materials and none has, missing when the paper has no supplementary materials. The variable does not say what a file holds"
 data,aqua.rda,num_authors,integer,Number of the authors
 data,aqua.rda,first_author_name,character,Name of the first author
 data,aqua.rda,first_author_affiliation,character,Academic affiliation of the first author

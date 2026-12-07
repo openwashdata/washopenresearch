@@ -144,6 +144,14 @@ test_that("das_type has the same six levels in every dataset", {
   }
 })
 
+test_that("supp_has_data_file is logical and set for articles with supplements", {
+  for (data in list(washdev, ws, jwh, aqua, ploswater)) {
+    expect_type(data$supp_has_data_file, "logical")
+    expect_false(any(is.na(data$supp_has_data_file) & data$is_supp %in% TRUE))
+    expect_true(all(is.na(data$supp_has_data_file[!(data$is_supp %in% TRUE)])))
+  }
+})
+
 test_that("no dataset holds list columns", {
   # List columns break the flat-file exports (issue #8).
   for (data in list(washdev, ws, jwh, aqua, ploswater)) {

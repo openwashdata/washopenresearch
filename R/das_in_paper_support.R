@@ -29,6 +29,10 @@
 #'     on the printed tables and figures.
 #' }
 #'
+#' The class `"structured supplement"` holds documents (docx, doc) and
+#' tables (xlsx, xls) alike. The variable `supp_has_data_file` of every
+#' dataset tells them apart.
+#'
 #' The classification is structural: it says where the claimed data could
 #' be, not whether it is actually there. Verifying the content of printed
 #' tables and supplement files is the follow-up work in issue #47.

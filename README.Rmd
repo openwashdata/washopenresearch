@@ -392,6 +392,12 @@ own data outside a data repository (GitHub or a similar platform alone, a
 file sharing link) and public third party sources the authors did not
 deposit to (portals of governments, agencies and survey programmes).
 
+"in paper" covers data in the manuscript and data in the supplementary
+materials. `supp_has_data_file` tells the two apart as far as file types
+can: it is `TRUE` when the supplementary materials include a data file
+such as a spreadsheet, a CSV file or an archive, and `FALSE` when they
+hold documents or images only. It does not say what a file holds.
+
 ## Data acquisition, legal basis and ethics
 
 **What is collected, from where.** For each article: bibliographic

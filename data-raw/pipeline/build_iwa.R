@@ -164,7 +164,11 @@ build_iwa <- function(raw_file, config, repositories_file,
     )) |>
     dplyr::mutate(das_type = classify_iwa_das(
       das, das_type, config$das_rules, das_repo_url, repositories
-    ))
+    )) |>
+    dplyr::mutate(
+      supp_has_data_file = supp_has_data_file(is_supp, supp_file_type),
+      .after = supp_url
+    )
 
   if (config$integer_issue) {
     data <- dplyr::mutate(data, issue = as.integer(issue))
