@@ -103,7 +103,7 @@ data\.zef\.de,host,Data catalogue of ZEF,no,,"Unclear: data catalogue of the aut
 makir\.mak\.ac\.ug,host,Makerere University Institutional Repository,no,,"Unclear: university repository, likely a thesis record (washdev 110449)."
 goo\.gl,host,Short link,no,,"Unclear: short link, the target is not known from the statement (ws 83515)."
 dial\.uclouvain\.be,host,"DIAL, UCLouvain",no,,"Unclear: university publication repository, the link is a PDF (ws 94154)."
-data\.disl\.edu,host,Dauphin Island Sea Lab data portal,no,,"Not confirmed by the maintainer. Unclear: data portal of a marine laboratory, not found by name in the list of https://www.re3data.org (jwh 106972)."
+data\.disl\.edu,host,Dauphin Island Sea Lab data portal,yes,,"Data portal of a marine laboratory, not found by name in the list of https://www.re3data.org. The statement gives a DOI for the dataset there, and the maintainer counts the portal as a data repository (jwh 106972)."
 data\.riverscapes\.net,host,Riverscapes Data Exchange,no,,"Unclear: data exchange of a consortium, not found by name in the list of https://www.re3data.org (ploswater 10.1371/journal.pwat.0000428)."
 10\.48690/,doi prefix,"LandScan, Oak Ridge National Laboratory",no,,Third party source.
 10\.1061/,doi prefix,ASCE journals,no,,Journal article.
