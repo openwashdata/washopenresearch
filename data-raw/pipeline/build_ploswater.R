@@ -56,7 +56,8 @@ apply_ploswater_das_fixes <- function(data, das_fixes_file) {
 
 # Build the dataset: the shared column layout, the das_type classification,
 # the decisions of the das_type decision sheet and standardised countries.
-build_ploswater <- function(raw_file, das_fixes_file, repositories_file) {
+build_ploswater <- function(raw_file, das_fixes_file, repositories_file,
+                            accessible_data_file) {
   repositories <- read_data_repositories(repositories_file)
   data <- read_strict_csv(raw_file, ploswater_raw_col_types()) |>
     # Same column layout as the other datasets; PLOS has no site-specific
@@ -84,6 +85,88 @@ build_ploswater <- function(raw_file, das_fixes_file, repositories_file) {
       correspondence_author_affiliation_country =
         to_un_country_name(correspondence_author_affiliation_country)
     ) |>
-    drop_author_emails()
+    drop_author_emails() |>
+    add_accessible_data(accessible_data_file)
   apply_ploswater_das_fixes(data, das_fixes_file)
+}
+
+# The "Accessible Data" link of the article pages (#99) ---------------------
+
+# The snapshot written by data-raw/ploswater_accessible_data.R: one row per
+# article page that was read, with the link of the button "Accessible Data"
+# (empty when the page has no button). The build refuses a snapshot that
+# lacks an article of `data`, repeats one, or holds a page that did not
+# answer as expected: a missing link must mean "no button", never "not
+# read".
+read_accessible_data <- function(path, data) {
+  snapshot <- read_strict_csv(
+    path,
+    readr::cols(
+      http_status = readr::col_integer(),
+      has_element = readr::col_logical(),
+      .default = readr::col_character()
+    )
+  )
+  repeated <- unique(snapshot$doi[duplicated(snapshot$doi)])
+  if (length(repeated) > 0) {
+    stop(path, " lists an article more than once: ",
+         paste(repeated, collapse = ", "), call. = FALSE)
+  }
+  not_read <- setdiff(data$doi, snapshot$doi)
+  if (length(not_read) > 0) {
+    stop(path, " has no row for ", length(not_read), " article(s), first: ",
+         not_read[[1]], ". Run data-raw/ploswater_accessible_data.R.",
+         call. = FALSE)
+  }
+  unusable <- snapshot$doi[!(snapshot$http_status %in% 200L) |
+                             !(snapshot$has_element %in% TRUE)]
+  if (length(unusable) > 0) {
+    stop(path, " holds pages that did not answer as expected: ",
+         paste(unusable, collapse = ", "), call. = FALSE)
+  }
+  snapshot[c("doi", "accessible_data_url")]
+}
+
+# The DOI inside a link or a text, in lower case, or NA when there is none.
+doi_in_text <- function(x) {
+  doi <- stringr::str_extract(tolower(x), "10\\.\\d{4,9}/[^\\s\"<>]+")
+  sub("[.,;:)\\]]+$", "", doi)
+}
+
+# Whether the link of the button appears in the data availability
+# statement. A link with a DOI is compared as a DOI, so that
+# "https://doi.org/10.5281/zenodo.1" and "doi: 10.5281/zenodo.1" agree. A
+# link to an NCBI BioProject is compared by its accession (PRJNA871216),
+# because statements name the accession and seldom the link. Any other link
+# is compared without its scheme, "www." and a closing slash.
+# Missing when the article has no button; FALSE when it has a button and no
+# statement.
+accessible_data_in_das <- function(accessible_data_url, das) {
+  statement <- tolower(dplyr::coalesce(das, ""))
+  doi <- doi_in_text(accessible_data_url)
+  address <- tolower(accessible_data_url)
+  address <- sub("^https?://", "", address)
+  address <- sub("^www\\.", "", address)
+  address <- sub("/+$", "", address)
+  accession <- stringr::str_extract(address, "(?<=/bioproject/)prj[a-z]{2}\\d+$")
+  needle <- dplyr::coalesce(doi, accession, address)
+  found <- mapply(
+    function(n, s) if (is.na(n)) NA else grepl(n, s, fixed = TRUE),
+    needle, statement,
+    USE.NAMES = FALSE
+  )
+  as.logical(found)
+}
+
+# Add accessible_data_url and accessible_data_in_das after das_repo_name.
+add_accessible_data <- function(data, accessible_data_file) {
+  snapshot <- read_accessible_data(accessible_data_file, data)
+  data |>
+    dplyr::left_join(snapshot, by = "doi") |>
+    dplyr::mutate(
+      accessible_data_in_das = accessible_data_in_das(accessible_data_url, das)
+    ) |>
+    dplyr::relocate(
+      accessible_data_url, accessible_data_in_das, .after = das_repo_name
+    )
 }

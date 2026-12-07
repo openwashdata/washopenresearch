@@ -398,6 +398,13 @@ can: it is `TRUE` when the supplementary materials include a data file
 such as a spreadsheet, a CSV file or an archive, and `FALSE` when they
 hold documents or images only. It does not say what a file holds.
 
+`ploswater` has two variables on what the journal shows. Some article
+pages of PLOS Water carry a button "Accessible Data";
+`accessible_data_url` is the link behind it and `accessible_data_in_das`
+says whether the statement names that link. The button marks a link to a
+place online, a code repository included. It does not say that the data
+of the study are there.
+
 ## Data acquisition, legal basis and ethics
 
 **What is collected, from where.** For each article: bibliographic

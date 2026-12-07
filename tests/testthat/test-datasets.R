@@ -152,6 +152,16 @@ test_that("supp_has_data_file is logical and set for articles with supplements",
   }
 })
 
+test_that("the Accessible Data link of ploswater is consistent", {
+  expect_type(ploswater$accessible_data_url, "character")
+  expect_type(ploswater$accessible_data_in_das, "logical")
+  # The comparison with the statement exists exactly where a link exists.
+  expect_identical(
+    is.na(ploswater$accessible_data_url),
+    is.na(ploswater$accessible_data_in_das)
+  )
+})
+
 test_that("no dataset holds list columns", {
   # List columns break the flat-file exports (issue #8).
   for (data in list(washdev, ws, jwh, aqua, ploswater)) {

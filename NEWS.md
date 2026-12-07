@@ -164,6 +164,30 @@ What the update command added, from `data-raw/update-log.csv`:
   holds documents (docx, doc) and tables alike; `supp_has_data_file` is
   the variable to tell them apart.
 
+- `accessible_data_url` and `accessible_data_in_das` (in `ploswater`,
+  after `das_repo_name`) hold what the journal shows beside what the
+  authors state (#99). Some article pages of PLOS Water carry a button
+  "Accessible Data". `accessible_data_url` is the link behind it, read
+  from the article page of all 486 articles on 7 December 2026, and
+  missing when the page has no button. `accessible_data_in_das` says
+  whether that link appears in the data availability statement; a link
+  with a DOI is compared as a DOI and a link to an NCBI BioProject by its
+  accession.
+
+  83 of the 371 research articles have the button and no article of
+  another type has it. Every one of the 83 links is named in the
+  statement. The links lead to DOIs (28), GitHub (26), OSF (14), NCBI
+  BioProject (10), Dryad (4) and figshare (1). The button marks a link to
+  a place online. It does not say that the data of the study are there:
+  27 of the 83 articles have a `das_type` other than "available in online
+  repository". `ploswater` now has 33 variables.
+
+  `data-raw/ploswater_accessible_data.R` reads the pages, one every 30
+  seconds as the robots file of the journal sets, into
+  `data-raw/ploswater-accessible-data.csv`. The build stops while an
+  article has no row there, so a missing link means "no button" and never
+  "not read".
+
 ## Changes
 
 - `das_type`: every statement that no rule maps is now decided row by row

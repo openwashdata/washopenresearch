@@ -7,6 +7,7 @@ The monthly data update: fetch what the journals published since the last releas
 - [ ] Restore the pinned packages if `renv.lock` changed, or if `Rscript -e 'renv::load(); renv::status()'` reports packages that are not installed (a new clone, a moved clone, a new R version): `Rscript -e 'renv::load(); renv::restore()'`
 - [ ] Fetch what is new, with the machine kept awake: `caffeinate -i Rscript data-raw/update_sources.R ploswater`. The four IWA journals are on hold (see "IWA journals on hold" in `data-raw/README.md`). Do not run the command without a source name until that section says otherwise
 - [ ] Read the last rows of `data-raw/update-log.csv`. Run the command again for every journal with `finished` = `FALSE`, at most twice. If a site refuses the client, stop and do not retry
+- [ ] Read the article pages of the new `ploswater` articles for the "Accessible Data" link, with the machine kept awake: `caffeinate -i Rscript data-raw/ploswater_accessible_data.R`. One page every 30 seconds; the script reads only articles without a row in `data-raw/ploswater-accessible-data.csv`, and the build stops while an article has none
 - [ ] Rebuild the datasets: `Rscript data-raw/build.R`
 - [ ] Read the diff of the review sheets (`data-raw/*-das-review.csv`, `data-raw/*-country-review.csv`). To act on a row, add it to a decision sheet and rebuild. "Sheets" in `data-raw/README.md` lists the decision sheet of each dataset
 
