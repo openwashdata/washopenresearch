@@ -332,6 +332,14 @@ The `*-das-fixes.csv` sheets of the five datasets work the same way:
   because it keeps the built value.
 - `reason` says in a sentence why the statement was decided so. Every row
   needs one.
+- A statement that places data of the study in more than one place gets
+  the level of the most open place, in this order: "available in online
+  repository", "available online outside a repository", "in paper", "on
+  request", "not shareable". A place counts when the statement says that
+  data of the study are there. Code, model files, presentations, the
+  contact page of a review board and a form for access do not count.
+  Decide a second statement of the same kind the same way, or write into
+  `reason` why it differs.
 - A reason that starts with "Not confirmed by the maintainer." marks a
   level that was proposed and is built, and that the maintainer has not
   confirmed yet. To confirm or change such a row, edit its `das_type` and

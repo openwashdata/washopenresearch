@@ -79,16 +79,28 @@ What the update command added, from `data-raw/update-log.csv`:
   | `ws` | 25 | 43 | 0 | 0 | 0 | 1 | 2 |
   | `jwh` | 26 | 21 | 0 | 0 | 1 | 0 | 2 |
   | `aqua` | 7 | 11 | 0 | 0 | 0 | 0 | 1 |
-  | `ploswater` | 139 | 38 | 13 | 7 | 5 | 1 | 3 |
-  | Total | 216 | 137 | 13 | 7 | 6 | 2 | 9 |
+  | `ploswater` | 139 | 48 | 6 | 5 | 4 | 1 | 3 |
+  | Total | 216 | 147 | 6 | 5 | 5 | 2 | 9 |
 
   In `ploswater` a statement with a link no longer gets the repository
-  level for the link alone. Where it says in the first place that the data
-  are in the paper, on request or not shareable, it has that level. Three
-  statements moved the other way, from "in paper" to "available in online
-  repository": one in `jwh` and one in `aqua` (the standard sentence on
-  data in the paper, followed by a deposit under a DOI), and one in
-  `ploswater` (a submission to GenBank).
+  level for the link alone. Four statements moved the other way, to
+  "available in online repository". Three had "in paper": one in `jwh`
+  (the standard sentence on data in the paper, followed by a deposit
+  under a DOI), one in `aqua` (the same sentence, followed by sequence
+  files in the European Nucleotide Archive) and one in `ploswater` (a
+  submission to GenBank). One in `ws` had "on request" and names runoff
+  data on Zenodo.
+- A statement that places data of the study in more than one place has
+  the level of the most open place, in this order: "available in online
+  repository", "available online outside a repository", "in paper", "on
+  request", "not shareable". A place counts when the statement says that
+  data of the study are there. Code, model files, presentations, the
+  contact page of a review board and a form for access do not count. The
+  rules cannot tell a link to data from a link to code, so these
+  statements are decided in the decision sheets, each with its reason.
+  The maintainer set the rule on 7 December 2026, and 15 statements
+  changed their level for it: 12 to "available online outside a
+  repository", 2 to "available in online repository" and 1 to "in paper".
 - The standard sentence of IWA Publishing "Data cannot be made publicly
   available; readers should contact the corresponding author for details."
   is now "not shareable". It was "on request" up to version 0.6.0. The
@@ -104,13 +116,13 @@ What the update command added, from `data-raw/update-log.csv`:
   | `washdev` | before | 373 | 128 | 44 | 0 | 0 | 0 | 1 |
   | `washdev` | after | 373 | 6 | 19 | 24 | 122 | 0 | 2 |
   | `ws` | before | 1,239 | 311 | 71 | 0 | 0 | 1 | 1 |
-  | `ws` | after | 1,239 | 23 | 25 | 43 | 288 | 2 | 3 |
+  | `ws` | after | 1,238 | 21 | 26 | 45 | 288 | 2 | 3 |
   | `jwh` | before | 581 | 101 | 50 | 0 | 0 | 1 | 0 |
   | `jwh` | after | 580 | 2 | 27 | 21 | 100 | 1 | 2 |
   | `aqua` | before | 422 | 98 | 19 | 0 | 0 | 0 | 0 |
   | `aqua` | after | 421 | 7 | 8 | 11 | 91 | 0 | 1 |
   | `ploswater` | before | 143 | 4 | 206 | 0 | 11 | 4 | 3 |
-  | `ploswater` | after | 155 | 11 | 140 | 38 | 16 | 5 | 6 |
+  | `ploswater` | after | 148 | 9 | 140 | 48 | 15 | 5 | 6 |
 
 ## New data
 
@@ -143,10 +155,10 @@ What the update command added, from `data-raw/update-log.csv`:
   | Dataset | "in paper" | Supplement with a data file | Supplement without | No supplement |
   |---|---:|---:|---:|---:|
   | `washdev` | 373 | 22 | 136 | 215 |
-  | `ws` | 1,239 | 8 | 231 | 1,000 |
+  | `ws` | 1,238 | 8 | 230 | 1,000 |
   | `jwh` | 580 | 25 | 234 | 321 |
   | `aqua` | 421 | 8 | 86 | 327 |
-  | `ploswater` | 155 | 75 | 69 | 11 |
+  | `ploswater` | 148 | 70 | 68 | 10 |
 
 - `das_in_paper_support()` is unchanged. Its class "structured supplement"
   holds documents (docx, doc) and tables alike; `supp_has_data_file` is
