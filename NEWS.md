@@ -69,24 +69,26 @@ What the update command added, from `data-raw/update-log.csv`:
 - A statement that consists of the standard sentence of IWA Publishing
   "All relevant data are available from an online repository or
   repositories" and names no place keeps "available in online repository"
-  (28 statements). `das_type` records what the statement says.
-- Of the 390 statements that had "available in online repository", 218
-  keep it and 172 move:
+  (26 statements). `das_type` records what the statement says.
+- Of the 390 statements that had "available in online repository", 217
+  keep it and 173 move:
 
   | Dataset | Keep the level | To "available online outside a repository" | To "in paper" | To "on request" | To "not shareable" | To "no data generated" | To no level |
   |---|---:|---:|---:|---:|---:|---:|---:|
-  | `washdev` | 20 | 24 | 0 | 0 | 0 | 0 | 0 |
+  | `washdev` | 19 | 24 | 0 | 0 | 0 | 0 | 1 |
   | `ws` | 25 | 43 | 0 | 0 | 0 | 1 | 2 |
-  | `jwh` | 26 | 22 | 0 | 0 | 1 | 0 | 1 |
+  | `jwh` | 26 | 21 | 0 | 0 | 1 | 0 | 2 |
   | `aqua` | 7 | 11 | 0 | 0 | 0 | 0 | 1 |
-  | `ploswater` | 140 | 35 | 14 | 7 | 6 | 1 | 3 |
-  | Total | 218 | 135 | 14 | 7 | 7 | 2 | 7 |
+  | `ploswater` | 140 | 37 | 13 | 7 | 5 | 1 | 3 |
+  | Total | 217 | 136 | 13 | 7 | 6 | 2 | 9 |
 
   In `ploswater` a statement with a link no longer gets the repository
   level for the link alone. Where it says in the first place that the data
-  are in the paper, on request or not shareable, it has that level. One
-  `ploswater` statement moved the other way, from "in paper" to "available
-  in online repository" (a submission to GenBank).
+  are in the paper, on request or not shareable, it has that level. Three
+  statements moved the other way, from "in paper" to "available in online
+  repository": one in `jwh` and one in `aqua` (the standard sentence on
+  data in the paper, followed by a deposit under a DOI), and one in
+  `ploswater` (a submission to GenBank).
 - The standard sentence of IWA Publishing "Data cannot be made publicly
   available; readers should contact the corresponding author for details."
   is now "not shareable". It was "on request" up to version 0.6.0. The
@@ -100,15 +102,15 @@ What the update command added, from `data-raw/update-log.csv`:
   | Dataset | | in paper | on request | available in online repository | available online outside a repository | not shareable | no data generated | No level fits |
   |---|---|---:|---:|---:|---:|---:|---:|---:|
   | `washdev` | before | 373 | 128 | 44 | 0 | 0 | 0 | 1 |
-  | `washdev` | after | 373 | 6 | 20 | 24 | 122 | 0 | 1 |
+  | `washdev` | after | 373 | 6 | 19 | 24 | 122 | 0 | 2 |
   | `ws` | before | 1,239 | 311 | 71 | 0 | 0 | 1 | 1 |
   | `ws` | after | 1,239 | 23 | 25 | 43 | 288 | 2 | 3 |
   | `jwh` | before | 581 | 101 | 50 | 0 | 0 | 1 | 0 |
-  | `jwh` | after | 581 | 2 | 26 | 22 | 100 | 1 | 1 |
+  | `jwh` | after | 580 | 2 | 27 | 21 | 100 | 1 | 2 |
   | `aqua` | before | 422 | 98 | 19 | 0 | 0 | 0 | 0 |
-  | `aqua` | after | 422 | 7 | 7 | 11 | 91 | 0 | 1 |
+  | `aqua` | after | 421 | 7 | 8 | 11 | 91 | 0 | 1 |
   | `ploswater` | before | 143 | 4 | 206 | 0 | 11 | 4 | 3 |
-  | `ploswater` | after | 156 | 11 | 141 | 35 | 17 | 5 | 6 |
+  | `ploswater` | after | 155 | 11 | 141 | 37 | 16 | 5 | 6 |
 
 ## New data
 
@@ -142,14 +144,14 @@ What the update command added, from `data-raw/update-log.csv`:
 - The decision sheets accept the reserved value `none`. It sets the
   `das_type` of an article to missing where a rule gives a level and the
   statement fits none, for example a statement whose only link leads to an
-  earlier publication (8 rows). An empty cell keeps the built value, as
-  before. 12 statements have no level, each decided so in a sheet.
-- 50 rows of the decision sheets carry a level that the maintainer has not
-  confirmed yet. Their `reason` starts with "Not confirmed by the
-  maintainer.". 29 rows of `data-raw/data-repositories.csv` carry the same
-  mark in `evidence`: sequence archives, the Humanitarian Data Exchange,
-  data releases of the USGS, institutional repositories that were not
-  found by name at re3data, and six hosts with an unclear verdict.
+  earlier publication (10 rows). An empty cell keeps the built value, as
+  before. 14 statements have no level, each decided so in a sheet.
+- 2 rows of the decision sheets carry a level that the maintainer has not
+  confirmed yet (`ploswater` 10.1371/journal.pwat.0000104 and
+  10.1371/journal.pwat.0000373). Their `reason` starts with "Not confirmed
+  by the maintainer.". 1 row of `data-raw/data-repositories.csv` carries
+  the same mark in `evidence` (the data portal of the Dauphin Island Sea
+  Lab).
 - `das_repo_url` and `das_repo_name` are unchanged. Their descriptions now
   say that they hold the links and platform names found in the statement,
   whether or not the place counts as a data repository.
