@@ -70,8 +70,8 @@ What the update command added, from `data-raw/update-log.csv`:
   "All relevant data are available from an online repository or
   repositories" and names no place keeps "available in online repository"
   (26 statements). `das_type` records what the statement says.
-- Of the 390 statements that had "available in online repository", 217
-  keep it and 173 move:
+- Of the 390 statements that had "available in online repository", 216
+  keep it and 174 move:
 
   | Dataset | Keep the level | To "available online outside a repository" | To "in paper" | To "on request" | To "not shareable" | To "no data generated" | To no level |
   |---|---:|---:|---:|---:|---:|---:|---:|
@@ -79,8 +79,8 @@ What the update command added, from `data-raw/update-log.csv`:
   | `ws` | 25 | 43 | 0 | 0 | 0 | 1 | 2 |
   | `jwh` | 26 | 21 | 0 | 0 | 1 | 0 | 2 |
   | `aqua` | 7 | 11 | 0 | 0 | 0 | 0 | 1 |
-  | `ploswater` | 140 | 37 | 13 | 7 | 5 | 1 | 3 |
-  | Total | 217 | 136 | 13 | 7 | 6 | 2 | 9 |
+  | `ploswater` | 139 | 38 | 13 | 7 | 5 | 1 | 3 |
+  | Total | 216 | 137 | 13 | 7 | 6 | 2 | 9 |
 
   In `ploswater` a statement with a link no longer gets the repository
   level for the link alone. Where it says in the first place that the data
@@ -110,7 +110,7 @@ What the update command added, from `data-raw/update-log.csv`:
   | `aqua` | before | 422 | 98 | 19 | 0 | 0 | 0 | 0 |
   | `aqua` | after | 421 | 7 | 8 | 11 | 91 | 0 | 1 |
   | `ploswater` | before | 143 | 4 | 206 | 0 | 11 | 4 | 3 |
-  | `ploswater` | after | 155 | 11 | 141 | 37 | 16 | 5 | 6 |
+  | `ploswater` | after | 155 | 11 | 140 | 38 | 16 | 5 | 6 |
 
 ## New data
 
