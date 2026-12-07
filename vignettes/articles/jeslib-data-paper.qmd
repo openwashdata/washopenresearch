@@ -57,7 +57,7 @@ We started collecting these data to establish a baseline of data sharing practic
 
 We also teach an online course, data science for openwashdata [@ds4owd], on R, Git and GitHub, and Quarto, in which participants share a dataset following the FAIR principles [@wilkinson2016fair] as part of a capstone project. The baseline will let us track whether these courses leave a lasting mark on the research practices of participants.
 
-The work is partly funded by the Open Research Data Program of the ETH Board [@ethboard_ord], through two openwashdata Explore projects (2023 to 2026).
+The work is partly funded by the Open Research Data Program of the ETH Board, through two openwashdata Explore projects (2023 to 2026).
 
 # Value of the Data
 
