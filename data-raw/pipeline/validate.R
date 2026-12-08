@@ -80,6 +80,47 @@ gate_rules <- function() {
                paste(utils::head(repeated, 5), collapse = ", "))
       }
     },
+    # One article, one row: a DOI and an article address each name one
+    # article, also in a dataset whose key is another column. An article
+    # without a DOI is not counted.
+    unique_doi = function(data, context) {
+      if (!"doi" %in% names(data) || context$key == "doi") {
+        return(NULL)
+      }
+      doi <- tolower(data$doi[!is.na(data$doi)])
+      repeated <- unique(doi[duplicated(doi)])
+      if (length(repeated) > 0) {
+        paste0(length(repeated), " repeated doi values: ",
+               paste(utils::head(repeated, 5), collapse = ", "))
+      }
+    },
+    unique_paper_url = function(data, context) {
+      if (!"paper_url" %in% names(data)) {
+        return(NULL)
+      }
+      url <- data$paper_url[!is.na(data$paper_url)]
+      repeated <- unique(url[duplicated(url)])
+      if (length(repeated) > 0) {
+        paste0(length(repeated), " repeated paper_url values: ",
+               paste(utils::head(repeated, 5), collapse = ", "))
+      }
+    },
+    # The article addresses of iwaponline.com end in
+    # /<volume>/<issue>/<page>/<paperid>/<title>. A paperid that differs
+    # from the one in the address is a row that mixes two articles.
+    paperid_in_paper_url = function(data, context) {
+      if (!all(c("paperid", "paper_url") %in% names(data))) {
+        return(NULL)
+      }
+      in_url <- stringr::str_match(
+        data$paper_url, "iwaponline\\.com/[^/]+/article/[^/]+/[^/]+/[^/]+/(\\d+)(/|$)"
+      )[, 2]
+      differs <- !is.na(in_url) & in_url != as.character(data$paperid)
+      if (any(differs)) {
+        paste0(sum(differs), " rows whose paperid differs from the one in ",
+               "paper_url: ", paste(utils::head(data$paperid[differs], 5), collapse = ", "))
+      }
+    },
     no_list_columns = function(data, context) {
       lists <- names(data)[vapply(data, is.list, logical(1))]
       if (length(lists) > 0) paste("list columns:", paste(lists, collapse = ", "))

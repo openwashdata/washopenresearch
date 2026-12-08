@@ -108,6 +108,11 @@ list(
     washdev_supp_type_fixes_file, "data-raw/washdev-supp-type-fixes.csv",
     format = "file"
   ),
+  # Corrections of the record of an article the scraper read wrongly.
+  tar_target(
+    washdev_record_fixes_file, "data-raw/washdev-record-fixes.csv",
+    format = "file"
+  ),
   # One das_type decision sheet per dataset.
   tar_target(
     washdev_das_fixes_file, "data-raw/washdev-das-fixes.csv",
@@ -136,28 +141,37 @@ list(
       country_fixes_file = washdev_country_fixes_file,
       supp_type_fixes_file = washdev_supp_type_fixes_file,
       doi_backfill_file = washdev_doi_backfill_file,
-      das_fixes_file = washdev_das_fixes_file
+      das_fixes_file = washdev_das_fixes_file,
+      record_fixes_file = washdev_record_fixes_file,
+      removed_keys_file = removed_keys_file,
+      dataset = "washdev"
     )
   ),
   dataset_target(
     "ws",
     build_iwa(
       ws_raw_file, iwa_config("ws"), data_repositories_file,
-      das_fixes_file = ws_das_fixes_file
+      das_fixes_file = ws_das_fixes_file,
+      removed_keys_file = removed_keys_file,
+      dataset = "ws"
     )
   ),
   dataset_target(
     "jwh",
     build_iwa(
       jwh_raw_file, iwa_config("jwh"), data_repositories_file,
-      das_fixes_file = jwh_das_fixes_file
+      das_fixes_file = jwh_das_fixes_file,
+      removed_keys_file = removed_keys_file,
+      dataset = "jwh"
     )
   ),
   dataset_target(
     "aqua",
     build_iwa(
       aqua_raw_file, iwa_config("aqua"), data_repositories_file,
-      das_fixes_file = aqua_das_fixes_file
+      das_fixes_file = aqua_das_fixes_file,
+      removed_keys_file = removed_keys_file,
+      dataset = "aqua"
     )
   ),
   dataset_target(

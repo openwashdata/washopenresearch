@@ -93,12 +93,15 @@ test_that("a statement no rule maps gets no das_type, and so does no statement",
   )
 })
 
-test_that("the seven washdev rows of volume 13 issue 12 are in paper", {
+test_that("the washdev rows of volume 13 issue 12 with an empty raw das_type are in paper", {
+  # Seven rows of the raw snapshot. One of them, 99226, was a second copy
+  # of article 99266 and left the dataset through the removed-keys sheet.
   withr::local_dir("../../..")
   load("data/washdev.rda")
   rows <- washdev[washdev$paperid %in%
-                    c(98803, 98841, 99077, 99074, 98932, 99204, 99226), ]
-  expect_equal(nrow(rows), 7)
+                    c(98803, 98841, 99077, 99074, 98932, 99204), ]
+  expect_equal(nrow(rows), 6)
+  expect_false(99226 %in% washdev$paperid)
   expect_true(all(rows$das_type == "in paper"))
 })
 

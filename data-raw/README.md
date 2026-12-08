@@ -49,7 +49,7 @@ live in `data-raw/pipeline/`, one build function per dataset.
 
 | Dataset | Raw snapshot | Sheets it reads | Build function |
 |---|---|---|---|
-| `washdev` | `washdev.csv` | `washdev-country-fixes.csv`, `washdev-supp-type-fixes.csv`, `washdev-das-fixes.csv`, `washdev-doi-backfill.csv` | `build_iwa()` |
+| `washdev` | `washdev.csv` | `washdev-country-fixes.csv`, `washdev-supp-type-fixes.csv`, `washdev-das-fixes.csv`, `washdev-doi-backfill.csv`, `washdev-record-fixes.csv` | `build_iwa()` |
 | `ws` | `ws.csv` | `ws-das-fixes.csv` | `build_iwa()` |
 | `jwh` | `jwh.csv` | `jwh-das-fixes.csv` | `build_iwa()` |
 | `aqua` | `aqua.csv` | `aqua-das-fixes.csv` | `build_iwa()` |
@@ -66,6 +66,9 @@ written. The build stops, naming every broken rule, when a dataset
 
 - has columns that differ from `dictionary.csv`,
 - repeats a key (`paperid`, or `doi` for `ploswater`),
+- repeats a `doi` or a `paper_url`, or has a `paperid` that differs from
+  the one in its iwaponline.com address (one article, one row; an article
+  without a DOI is not counted),
 - holds a list column, an email column, an email address inside text, or
   an access token in a URL,
 - flags an article as having a data availability statement without the
@@ -76,7 +79,11 @@ written. The build stops, naming every broken rule, when a dataset
   `das_type_description()`,
 - has a country value that is not a UN country name, or
 - lost an article that was in the last release. An article may only leave a
-  dataset through a row in `removed-keys.csv` (dataset, key, reason).
+  dataset through a row in `removed-keys.csv` (dataset, key, reason). The
+  build of the four IWA datasets takes the listed articles out as its last
+  step, so the same row removes the article and lets the gate accept the
+  loss. The sheet holds one row: `washdev` 99226, a second copy of article
+  99266.
 
 The last release is the nearest version tag in the history of the current
 commit, so the build needs the tags: `git fetch origin --tags --force`. The
@@ -311,9 +318,15 @@ Which sheet takes which decision:
 
 | Dataset | Country of an affiliation | `das_type` of a statement | Other |
 |---|---|---|---|
-| `washdev` | `washdev-country-fixes.csv` | `washdev-das-fixes.csv` (`paperid`, `das_type`, `reason`) | `washdev-supp-type-fixes.csv` |
+| `washdev` | `washdev-country-fixes.csv` | `washdev-das-fixes.csv` (`paperid`, `das_type`, `reason`) | `washdev-supp-type-fixes.csv`, `washdev-record-fixes.csv` (`paperid`, `title`, `doi`, `reason`) |
 | `ws`, `jwh`, `aqua` | none | `<dataset>-das-fixes.csv` (`paperid`, `das_type`, `reason`) | none |
 | `ploswater` | none | `ploswater-das-fixes.csv` (`doi`, `das_type`, `reason`) | none |
+
+`washdev-record-fixes.csv` corrects the title and the DOI of an article
+that the scraper read wrongly into the raw snapshot, which cannot be
+fetched again while the IWA journals are on hold. It is applied before
+every other sheet, and a DOI it sets keeps the DOI backfill out. Every row
+needs a `reason` that names the source of the corrected values.
 
 Where the table says "none", a review row can only be settled by a rule in
 the pipeline code or by adding a sheet of that kind for the dataset.
@@ -493,6 +506,7 @@ a review sheet, the next build overwrites it.
 | `private/` | signed supplement links and other files that are not committed | scrapers |
 | `journalwash4d.xlsx`, `journalwash4d_cleaned.xlsx` | early manual collection for the washdev source; not referenced by any script, kept for provenance | frozen |
 | `washdev-country-fixes.csv`, `washdev-supp-type-fixes.csv` | decision sheets keyed on `paperid` | humans (curation) |
+| `washdev-record-fixes.csv` | decision sheet of the title and DOI of an article the scraper read wrongly, keyed on `paperid` | humans (curation) |
 | `washdev-das-fixes.csv`, `ws-das-fixes.csv`, `jwh-das-fixes.csv`, `aqua-das-fixes.csv` | decision sheets of `das_type`, keyed on `paperid` | humans (curation) |
 | `ploswater-das-fixes.csv` | decision sheet of `das_type`, keyed on `doi` | humans (curation) |
 | `ploswater-code-scan.csv` | proposed `code_type`, `code_url` and `code_source` per article with the sentences behind them (#103) | `ploswater_fulltext.R` |

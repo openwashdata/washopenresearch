@@ -188,3 +188,50 @@ test_that("every broken rule is named in one message", {
   expect_match(error, "unique_key")
   expect_match(error, "statement_text")
 })
+
+# One article, one row (#100) ---------------------------------------------
+
+iwa_keyed_dataset <- function() {
+  data <- clean_dataset()
+  data$paper_url <- sprintf(
+    "https://iwaponline.com/ws/article/1/1/%d/%d/A-title", c(1L, 9L, 17L), data$paperid
+  )
+  data$doi <- c("10.2166/ws.2001.0001", "10.2166/ws.2001.0002", NA)
+  data
+}
+
+validate_keyed <- function(data) {
+  validate(data, files = gate_files(data = data))
+}
+
+test_that("a dataset with one row per DOI and article address passes", {
+  data <- iwa_keyed_dataset()
+  expect_identical(validate_keyed(data), data)
+})
+
+test_that("a DOI on two rows is rejected, and missing DOIs are not counted", {
+  data <- iwa_keyed_dataset()
+  data$doi[3] <- NA
+  data$doi[2] <- toupper(data$doi[1])
+  expect_error(validate_keyed(data), "unique_doi.*10\\.2166/ws\\.2001\\.0001")
+  data$doi[1:2] <- NA
+  expect_no_error(validate_keyed(data))
+})
+
+test_that("an article address on two rows is rejected", {
+  data <- iwa_keyed_dataset()
+  data$paper_url[2] <- data$paper_url[1]
+  expect_error(validate_keyed(data), "unique_paper_url")
+})
+
+test_that("a paperid that differs from the one in the address is rejected", {
+  data <- iwa_keyed_dataset()
+  data$paper_url[2] <- "https://iwaponline.com/ws/article/1/1/9/99/A-title"
+  expect_error(validate_keyed(data), "paperid_in_paper_url.*2")
+})
+
+test_that("an address of another site is not read for a paperid", {
+  data <- iwa_keyed_dataset()
+  data$paper_url <- sprintf("https://example.org/article?id=%d", 7:9)
+  expect_no_error(validate_keyed(data))
+})

@@ -128,15 +128,29 @@ classify_iwa_das <- function(das, raw_das_type, rules,
   )
 }
 
-# Build one IWA dataset. The four sheet arguments are paths, or NULL for a
+# Build one IWA dataset. The sheet arguments are paths, or NULL for a
 # journal that has no such sheet. `repositories_file` is the host list
-# data-raw/data-repositories.csv.
+# data-raw/data-repositories.csv. `dataset` is the name of the dataset in
+# the removed-keys sheet; the articles listed there leave the dataset at
+# the end of the build, so every other sheet can still name them.
 build_iwa <- function(raw_file, config, repositories_file,
                       country_fixes_file = NULL,
                       supp_type_fixes_file = NULL,
                       doi_backfill_file = NULL,
-                      das_fixes_file = NULL) {
+                      das_fixes_file = NULL,
+                      record_fixes_file = NULL,
+                      removed_keys_file = NULL,
+                      dataset = NULL) {
   data <- process_iwa_journal(raw_file)
+
+  # Corrections of the record come first, so that everything below reads
+  # the corrected values. A corrected DOI also keeps the backfill out.
+  if (!is.null(record_fixes_file)) {
+    data <- apply_record_fixes(
+      data, read_paperid_sheet(record_fixes_file, data),
+      c("title", "doi"), record_fixes_file
+    )
+  }
 
   if (!is.null(country_fixes_file)) {
     data <- apply_decisions(
@@ -184,12 +198,19 @@ build_iwa <- function(raw_file, config, repositories_file,
 
   data <- drop_author_emails(data)
 
-  # The decisions of the das_type decision sheet come last, and das_type
-  # leaves the build as the shared factor with or without a sheet.
+  # The decisions of the das_type decision sheet come after every other
+  # sheet, and das_type leaves the build as the shared factor with or
+  # without a sheet.
   if (is.null(das_fixes_file)) {
-    return(dplyr::mutate(data, das_type = das_type_factor(das_type)))
+    data <- dplyr::mutate(data, das_type = das_type_factor(das_type))
+  } else {
+    data <- apply_das_fixes(
+      data, read_paperid_sheet(das_fixes_file, data), "paperid", das_fixes_file
+    )
   }
-  apply_das_fixes(
-    data, read_paperid_sheet(das_fixes_file, data), "paperid", das_fixes_file
-  )
+
+  if (is.null(removed_keys_file)) {
+    return(data)
+  }
+  drop_removed_keys(data, removed_keys_file, dataset)
 }

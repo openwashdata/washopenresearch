@@ -17,7 +17,7 @@ Water Supply volume 3, issue 4 stays missing from `ws`.
 
 | Dataset | Updates | Articles | Years | Latest issue |
 |---|---|---:|---|---|
-| `washdev` | on hold | 1,174 | 2011 to 2026 | Vol. 16 Issue 6 |
+| `washdev` | on hold | 1,173 | 2011 to 2026 | Vol. 16 Issue 6 |
 | `ws` | on hold | 4,884 | 2001 to 2026 | Vol. 26 Issue 6 |
 | `jwh` | on hold | 2,013 | 2003 to 2026 | Vol. 24 Issue 6 |
 | `aqua` | on hold | 1,819 | 1998 to 2026 | Vol. 75 Issue 6 |
@@ -113,8 +113,8 @@ What the update command added, from `data-raw/update-log.csv`:
 
   | Dataset | | in paper | on request | available in online repository | available online outside a repository | not shareable | no data generated | No level fits |
   |---|---|---:|---:|---:|---:|---:|---:|---:|
-  | `washdev` | before | 373 | 128 | 44 | 0 | 0 | 0 | 1 |
-  | `washdev` | after | 373 | 6 | 19 | 24 | 122 | 0 | 2 |
+  | `washdev` | before | 372 | 128 | 44 | 0 | 0 | 0 | 1 |
+  | `washdev` | after | 372 | 6 | 19 | 24 | 122 | 0 | 2 |
   | `ws` | before | 1,239 | 311 | 71 | 0 | 0 | 1 | 1 |
   | `ws` | after | 1,238 | 21 | 26 | 45 | 288 | 2 | 3 |
   | `jwh` | before | 581 | 101 | 50 | 0 | 0 | 1 | 0 |
@@ -154,7 +154,7 @@ What the update command added, from `data-raw/update-log.csv`:
 
   | Dataset | "in paper" | Supplement with a data file | Supplement without | No supplement |
   |---|---:|---:|---:|---:|
-  | `washdev` | 373 | 22 | 136 | 215 |
+  | `washdev` | 372 | 22 | 136 | 214 |
   | `ws` | 1,238 | 8 | 230 | 1,000 |
   | `jwh` | 580 | 25 | 234 | 321 |
   | `aqua` | 421 | 8 | 86 | 327 |
@@ -270,6 +270,25 @@ What the update command added, from `data-raw/update-log.csv`:
 
 ## Bug fixes
 
+- `washdev`: one article of volume 13, issue 12 was in the dataset twice,
+  and two rows held the title and the DOI of another article (#100). Row
+  99226 was a second copy of article 99266 and is removed, so `washdev`
+  has 1,173 articles instead of 1,174. Row 99204 held the title and the
+  DOI of article 98932. It now has its own title, "Healthcare facility
+  water, sanitation, and hygiene service status and barriers in Addis
+  Ababa, Ethiopia", and its own DOI, 10.2166/washdev.2023.217, as Crossref
+  lists them. The correction is a row in the new sheet
+  `data-raw/washdev-record-fixes.csv`, and the removal a row in
+  `data-raw/removed-keys.csv`, each with its reason. The tables above
+  count the dataset without row 99226. The count of 78 changed values
+  under "Changes" and the seven articles of the last item below still
+  include it.
+- The validation gate now stops a build in which a `doi` or a `paper_url`
+  appears on two rows, or in which a `paperid` differs from the one in its
+  iwaponline.com address (#100). Up to now only the key of a dataset had
+  to be unique (`paperid`, or `doi` for `ploswater`), and no two datasets
+  share a DOI. Three editorial items appear in more than one IWA journal,
+  each with a DOI of its own, and stay as they are.
 - `ploswater`: attachments of the published peer review history were
   counted as supplementary files (#102). The article XML lists reviewer
   comments and responses to reviewers as supplementary material of the

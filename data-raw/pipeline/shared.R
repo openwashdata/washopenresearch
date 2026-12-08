@@ -59,6 +59,52 @@ apply_decisions <- function(data, sheet, columns, key = "paperid") {
   data
 }
 
+# Apply a sheet of corrections to the record of an article (the key column,
+# the corrected columns, reason). It is for an article whose page was read
+# wrongly into the raw snapshot, where the snapshot cannot be fetched again.
+# A filled cell replaces the value of the snapshot and an empty cell keeps
+# it. `reason` says in a sentence what was wrong and where the corrected
+# value comes from; every row needs one.
+apply_record_fixes <- function(data, sheet, columns, path, key = "paperid") {
+  missing_columns <- setdiff(c(key, columns, "reason"), names(sheet))
+  if (length(missing_columns) > 0) {
+    stop(path, " lacks the columns: ",
+         paste(missing_columns, collapse = ", "), call. = FALSE)
+  }
+  without_reason <- sheet[[key]][is.na(sheet$reason)]
+  if (length(without_reason) > 0) {
+    stop(path, " has rows without a reason: ",
+         paste(without_reason, collapse = ", "), call. = FALSE)
+  }
+  apply_decisions(data, sheet, columns, key = key)
+}
+
+# Take out the articles that the removed-keys sheet lists for `dataset`
+# (dataset, key, reason). The sheet is the one way an article leaves a
+# dataset: the build drops the row here, and the validation gate accepts
+# the loss against the last release because of the same row. A row without
+# a reason, and a key the dataset does not have, stop the build.
+drop_removed_keys <- function(data, removed_keys_file, dataset, key = "paperid") {
+  removed <- read_strict_csv(
+    removed_keys_file, readr::cols(.default = readr::col_character())
+  )
+  removed <- removed[removed$dataset %in% dataset, ]
+  if (nrow(removed) == 0) {
+    return(data)
+  }
+  without_reason <- removed$key[is.na(removed$reason)]
+  if (length(without_reason) > 0) {
+    stop(removed_keys_file, " has rows without a reason: ",
+         paste(without_reason, collapse = ", "), call. = FALSE)
+  }
+  unknown <- setdiff(removed$key, as.character(data[[key]]))
+  if (length(unknown) > 0) {
+    stop(removed_keys_file, " lists a ", key, " that ", dataset,
+         " does not have: ", paste(unknown, collapse = ", "), call. = FALSE)
+  }
+  data[!as.character(data[[key]]) %in% removed$key, ]
+}
+
 # The six das_type levels and what each one means, in the order of the
 # factor. This is the one place that states them. The factor of every
 # dataset, the decision sheets, the validation gate and the description in
