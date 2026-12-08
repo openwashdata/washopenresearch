@@ -77,6 +77,14 @@ list(
     ploswater_accessible_data_file, "data-raw/ploswater-accessible-data.csv",
     format = "file"
   ),
+  tar_target(
+    ploswater_code_scan_file, "data-raw/ploswater-code-scan.csv",
+    format = "file"
+  ),
+  tar_target(
+    ploswater_code_fixes_file, "data-raw/ploswater-code-fixes.csv",
+    format = "file"
+  ),
 
   # Inputs of the validation gate --------------------------------------------
   tar_target(dictionary_file, "data-raw/dictionary.csv", format = "file"),
@@ -158,7 +166,9 @@ list(
       ploswater_raw_file,
       das_fixes_file = ploswater_das_fixes_file,
       repositories_file = data_repositories_file,
-      accessible_data_file = ploswater_accessible_data_file
+      accessible_data_file = ploswater_accessible_data_file,
+      code_scan_file = ploswater_code_scan_file,
+      code_fixes_file = ploswater_code_fixes_file
     )
   ),
 

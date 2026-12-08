@@ -162,6 +162,16 @@ test_that("the Accessible Data link of ploswater is consistent", {
   )
 })
 
+test_that("the code variables of ploswater are consistent", {
+  expect_s3_class(ploswater$code_type, "factor")
+  expect_false(anyNA(ploswater$code_type))
+  nothing <- ploswater$code_type == "nothing stated"
+  # A source exactly where a level is; a link only where a level is.
+  expect_identical(is.na(ploswater$code_source), nothing)
+  expect_true(all(is.na(ploswater$code_url[nothing])))
+  expect_true(all(ploswater$code_source %in% c(NA, "statement", "text", "both")))
+})
+
 test_that("no dataset holds list columns", {
   # List columns break the flat-file exports (issue #8).
   for (data in list(washdev, ws, jwh, aqua, ploswater)) {

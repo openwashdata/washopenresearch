@@ -36,6 +36,9 @@
 \item{das_repo_name}{Platforms recognized behind das_repo_url (e.g. zenodo, dryad, figshare, osf, github, dataverse), whether or not the platform counts as a data repository (see das_type), separated by "; " when there are multiple}
 \item{accessible_data_url}{Link behind the button "Accessible Data" on the article page of the journal, read from the page on the date in data-raw/ploswater-accessible-data.csv. Missing when the article page has no button. The button marks a link to a place online; it does not say that the data of the study are there}
 \item{accessible_data_in_das}{Whether accessible_data_url appears in the data availability statement (das). A link with a DOI is compared as a DOI and a link to an NCBI BioProject by its accession. Missing when the article page has no button}
+\item{code_type}{Whether and where the article shares analysis code, read from the data availability statement and the full text: in repository with DOI, on hosting platform, in supplement, on request, nothing stated. Where an article names several places, the most open one decides. "nothing stated" means that the article names no shared code; it does not say that no code exists}
+\item{code_url}{Link in the sentence that sets code_type. Missing when the sentence gives no link and when code_type is "nothing stated"}
+\item{code_source}{Where the article names the shared code: statement (the data availability statement), text (the full text or the supplementary files), or both. Missing when code_type is "nothing stated"}
 \item{keywords}{Subject terms of the paper from the PLOS search API, separated by "; ". PLOS Water articles carry no author keywords in their XML.}
 \item{url_source}{Publisher website of the paper}
 \item{doi}{DOI of the paper}

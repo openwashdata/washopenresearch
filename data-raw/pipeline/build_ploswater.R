@@ -57,7 +57,8 @@ apply_ploswater_das_fixes <- function(data, das_fixes_file) {
 # Build the dataset: the shared column layout, the das_type classification,
 # the decisions of the das_type decision sheet and standardised countries.
 build_ploswater <- function(raw_file, das_fixes_file, repositories_file,
-                            accessible_data_file) {
+                            accessible_data_file, code_scan_file,
+                            code_fixes_file) {
   repositories <- read_data_repositories(repositories_file)
   data <- read_strict_csv(raw_file, ploswater_raw_col_types()) |>
     # Same column layout as the other datasets; PLOS has no site-specific
@@ -86,7 +87,8 @@ build_ploswater <- function(raw_file, das_fixes_file, repositories_file,
         to_un_country_name(correspondence_author_affiliation_country)
     ) |>
     drop_author_emails() |>
-    add_accessible_data(accessible_data_file)
+    add_accessible_data(accessible_data_file) |>
+    add_code(code_scan_file, code_fixes_file)
   apply_ploswater_das_fixes(data, das_fixes_file)
 }
 
@@ -168,5 +170,82 @@ add_accessible_data <- function(data, accessible_data_file) {
     ) |>
     dplyr::relocate(
       accessible_data_url, accessible_data_in_das, .after = das_repo_name
+    )
+}
+
+# Shared code: level, link and source (man-owdlandscape#18) ------------------
+
+# The scan written by data-raw/ploswater_fulltext.R: one row per article
+# with the level, link and source that the rules propose. As for the
+# "Accessible Data" link, the build refuses a scan that lacks an article,
+# so that "nothing stated" never means "not scanned".
+read_code_scan <- function(path, data) {
+  scan <- read_strict_csv(path, readr::cols(
+    supp_code_files = readr::col_integer(),
+    .default = readr::col_character()
+  ))
+  repeated <- unique(scan$doi[duplicated(scan$doi)])
+  if (length(repeated) > 0) {
+    stop(path, " lists an article more than once: ",
+         paste(repeated, collapse = ", "), call. = FALSE)
+  }
+  not_scanned <- setdiff(data$doi, scan$doi)
+  if (length(not_scanned) > 0) {
+    stop(path, " has no row for ", length(not_scanned), " article(s), first: ",
+         not_scanned[[1]], ". Run data-raw/ploswater_fulltext.R.", call. = FALSE)
+  }
+  outside <- setdiff(scan$code_type, code_type_levels())
+  if (length(outside) > 0) {
+    stop(path, " has a code_type outside the levels: ",
+         paste(outside, collapse = ", "), call. = FALSE)
+  }
+  scan[c("doi", "code_type", "code_url", "code_source")]
+}
+
+# The decision sheet of code_type, keyed on doi: code_type, code_url,
+# code_source, reason. A decision replaces all three values of the article.
+# code_type and reason are required. code_url and code_source may be empty,
+# and are empty for "nothing stated".
+read_code_fixes <- function(path, data) {
+  sheet <- read_doi_sheet(path, data)
+  wanted <- c("doi", "code_type", "code_url", "code_source", "reason")
+  if (!identical(names(sheet), wanted)) {
+    stop(path, " must have the columns ", paste(wanted, collapse = ", "), call. = FALSE)
+  }
+  if (anyNA(sheet$code_type) || !all(sheet$code_type %in% code_type_levels())) {
+    stop(path, " has a code_type outside the levels: ",
+         paste(setdiff(sheet$code_type, code_type_levels()), collapse = ", "),
+         call. = FALSE)
+  }
+  if (anyNA(sheet$reason)) {
+    stop(path, " has a decision without a reason.", call. = FALSE)
+  }
+  if (!all(sheet$code_source %in% c(NA, "statement", "text", "both"))) {
+    stop(path, " has a code_source that is not statement, text or both.", call. = FALSE)
+  }
+  nothing <- sheet$code_type == "nothing stated"
+  if (any(nothing & (!is.na(sheet$code_url) | !is.na(sheet$code_source)))) {
+    stop(path, ' has a link or a source beside "nothing stated".', call. = FALSE)
+  }
+  if (any(!nothing & is.na(sheet$code_source))) {
+    stop(path, " has a level without a code_source.", call. = FALSE)
+  }
+  sheet
+}
+
+# Add code_type, code_url and code_source after accessible_data_in_das: the
+# proposal of the scan, replaced by the decision where the sheet has one.
+add_code <- function(data, code_scan_file, code_fixes_file) {
+  scan <- read_code_scan(code_scan_file, data)
+  fixes <- read_code_fixes(code_fixes_file, data)
+  rows <- match(fixes$doi, scan$doi)
+  for (column in c("code_type", "code_url", "code_source")) {
+    scan[[column]][rows] <- fixes[[column]]
+  }
+  data |>
+    dplyr::left_join(scan, by = "doi") |>
+    dplyr::mutate(code_type = factor(code_type, levels = code_type_levels())) |>
+    dplyr::relocate(
+      code_type, code_url, code_source, .after = accessible_data_in_das
     )
 }

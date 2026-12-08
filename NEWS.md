@@ -158,7 +158,7 @@ What the update command added, from `data-raw/update-log.csv`:
   | `ws` | 1,238 | 8 | 230 | 1,000 |
   | `jwh` | 580 | 25 | 234 | 321 |
   | `aqua` | 421 | 8 | 86 | 327 |
-  | `ploswater` | 148 | 70 | 68 | 10 |
+  | `ploswater` | 148 | 71 | 63 | 14 |
 
 - `das_in_paper_support()` is unchanged. Its class "structured supplement"
   holds documents (docx, doc) and tables alike; `supp_has_data_file` is
@@ -180,13 +180,32 @@ What the update command added, from `data-raw/update-log.csv`:
   BioProject (10), Dryad (4) and figshare (1). The button marks a link to
   a place online. It does not say that the data of the study are there:
   27 of the 83 articles have a `das_type` other than "available in online
-  repository". `ploswater` now has 33 variables.
+  repository".
 
   `data-raw/ploswater_accessible_data.R` reads the pages, one every 30
   seconds as the robots file of the journal sets, into
   `data-raw/ploswater-accessible-data.csv`. The build stops while an
   article has no row there, so a missing link means "no button" and never
   "not read".
+
+- `code_type`, `code_url` and `code_source` (in `ploswater`, after
+  `accessible_data_in_das`) say whether an article shares analysis code,
+  and where (#103). `code_type` has five levels: "in repository with DOI",
+  "on hosting platform", "in supplement", "on request" and "nothing
+  stated". Where an article names several places, the most open one
+  decides, as for `das_type`. `code_url` is the link in the sentence that
+  sets the level. `code_source` says where the article names the code:
+  in the data availability statement, in the text, or in both.
+
+  The values come from the full text. `data-raw/ploswater_fulltext.R`
+  reads the kept article XML and proposes level, link and source by rule,
+  from sentences that name code together with a place, and from
+  supplementary files that are code. `data-raw/ploswater-code-fixes.csv`
+  is the decision sheet; a decision replaces the proposal and carries a
+  reason. "nothing stated" means that the article names no shared code.
+  It does not say that no code exists. The variables are in `ploswater`
+  only, because only there the full text can be read. `ploswater` now has
+  36 variables.
 
 ## Changes
 
@@ -233,6 +252,20 @@ What the update command added, from `data-raw/update-log.csv`:
 
 ## Bug fixes
 
+- `ploswater`: attachments of the published peer review history were
+  counted as supplementary files (#102). The article XML lists reviewer
+  comments and responses to reviewers as supplementary material of the
+  review history, and the scraper took them for files of the article. 143
+  articles had too many files in `num_supp` and `supp_url`, and 18
+  articles marked as having supplementary materials have none. The number
+  of supplementary files falls from 1,888 to 1,562 and the number of
+  articles with supplementary materials from 350 to 332.
+- `ploswater`: `supp_file_type` held words that are no file type, such as
+  "blue" or "weeks" (#102). The type was read from the first bracket of a
+  file's caption. Now only the bracket that closes the caption counts.
+  Together with the fix above, `supp_file_type` changes for 182 articles
+  and `supp_has_data_file` for 20: 18 become missing because the article
+  has no supplementary materials, and two become `TRUE`.
 - `washdev`: seven articles of volume 13, issue 12 (paperid 98803, 98841,
   98932, 99074, 99077, 99204 and 99226) had a data availability statement
   and no `das_type`. Their rows in the raw snapshot have an empty raw

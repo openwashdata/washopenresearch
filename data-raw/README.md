@@ -495,6 +495,8 @@ a review sheet, the next build overwrites it.
 | `washdev-country-fixes.csv`, `washdev-supp-type-fixes.csv` | decision sheets keyed on `paperid` | humans (curation) |
 | `washdev-das-fixes.csv`, `ws-das-fixes.csv`, `jwh-das-fixes.csv`, `aqua-das-fixes.csv` | decision sheets of `das_type`, keyed on `paperid` | humans (curation) |
 | `ploswater-das-fixes.csv` | decision sheet of `das_type`, keyed on `doi` | humans (curation) |
+| `ploswater-code-scan.csv` | proposed `code_type`, `code_url` and `code_source` per article with the sentences behind them (#103) | `ploswater_fulltext.R` |
+| `ploswater-code-fixes.csv` | decision sheet of `code_type`, keyed on `doi` | humans (curation) |
 | `ploswater-accessible-data.csv` | link of the button "Accessible Data" per article page, with the time of the request (#99) | `ploswater_accessible_data.R` |
 | `data-repositories.csv` | host list: which hosts, DOI prefixes and repository names count as a data repository | humans (curation) |
 | `washdev-doi-backfill.csv`, `washdev-doi-review.csv` | Crossref DOI matches of `washdev` and the rows that did not match | frozen |

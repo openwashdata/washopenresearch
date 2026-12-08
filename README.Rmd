@@ -405,6 +405,13 @@ says whether the statement names that link. The button marks a link to a
 place online, a code repository included. It does not say that the data
 of the study are there.
 
+`ploswater` also says whether an article shares analysis code. `code_type`
+is the place ("in repository with DOI", "on hosting platform", "in
+supplement", "on request" or "nothing stated"), `code_url` the link and
+`code_source` whether the article names the code in its statement, in its
+text or in both. "nothing stated" means that the article names no shared
+code. It does not say that no code exists.
+
 ## Data acquisition, legal basis and ethics
 
 **What is collected, from where.** For each article: bibliographic
