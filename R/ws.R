@@ -36,4 +36,10 @@
 #'   \item{url_source}{Publisher website of the paper}
 #'   \item{doi}{DOI of the paper. Collected by the R scraper; populated for every row}
 #' }
+#'
+#' @examples
+#' head(ws)
+#'
+#' # Number of articles by type of data availability statement
+#' table(ws$das_type, useNA = "ifany")
 "ws"

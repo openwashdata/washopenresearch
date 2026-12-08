@@ -51,4 +51,10 @@
 #'   \item{article_type}{Article type, e.g. "Research Article", "Opinion", "Review"}
 #'   \item{publication_date}{Date of publication (ISO 8601)}
 #' }
+#'
+#' @examples
+#' head(ploswater)
+#'
+#' # Number of articles by type of data availability statement
+#' table(ploswater$das_type, useNA = "ifany")
 "ploswater"

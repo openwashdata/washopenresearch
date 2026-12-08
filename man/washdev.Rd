@@ -47,4 +47,10 @@ All articles of the Journal of Water, Sanitation and Hygiene for Development, an
 Updates are on hold since October 2026, until IWA Publishing permits the client of this project. The dataset holds the journal issues collected up to version 0.5.0.
 Scraped from iwaponline.com by data-raw/iwa_scraping.R.
 }
+\examples{
+head(washdev)
+
+# Number of articles by type of data availability statement
+table(washdev$das_type, useNA = "ifany")
+}
 \keyword{datasets}

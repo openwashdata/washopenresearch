@@ -36,4 +36,10 @@
 #'   \item{url_source}{Publisher website of the paper}
 #'   \item{doi}{DOI of the paper. Collected by the R scraper for recent articles and backfilled via Crossref for legacy rows (issue #20); NA where no Crossref match was found.}
 #' }
+#'
+#' @examples
+#' head(washdev)
+#'
+#' # Number of articles by type of data availability statement
+#' table(washdev$das_type, useNA = "ifany")
 "washdev"

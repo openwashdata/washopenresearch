@@ -47,4 +47,10 @@ AQUA - Water Infrastructure, Ecosystems and Society is an IWA journal. Coverage 
 Updates are on hold since October 2026, until IWA Publishing permits the client of this project. The dataset holds the journal issues collected up to version 0.5.0.
 Scraped from iwaponline.com by data-raw/iwa_scraping.R (#33).
 }
+\examples{
+head(aqua)
+
+# Number of articles by type of data availability statement
+table(aqua$das_type, useNA = "ifany")
+}
 \keyword{datasets}

@@ -63,4 +63,10 @@ to restrict to research articles.
 The dataset is updated monthly. Each data release adds the articles
 published since the last one.
 }
+\examples{
+head(ploswater)
+
+# Number of articles by type of data availability statement
+table(ploswater$das_type, useNA = "ifany")
+}
 \keyword{datasets}
