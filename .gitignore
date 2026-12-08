@@ -29,3 +29,4 @@ docs/
 # Article XML of PLOS Water kept by data-raw/ploswater_xml.R, listed in
 # its manifest.csv with sha256 checksums
 data-raw/ploswater-xml/
+CLAUDE.md.backup
