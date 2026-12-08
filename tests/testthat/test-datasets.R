@@ -59,6 +59,31 @@ test_that("no free-text field carries an email address", {
   }
 })
 
+test_that("no affiliation or statement carries a phone or fax number", {
+  # Older articles print a phone and a fax number after the affiliation,
+  # and some statements name one. remove_contact_details() in
+  # data-raw/helpers.R cuts or masks them; these are its number patterns.
+  number <- paste0(
+    "([(]?(\\+|\\b00)[0-9]{1,3}[)]?[ -]?[(]?[0-9][0-9 ()-]{6,}[0-9]",
+    "|\\b(0?1-)?[0-9]{3}-[0-9]{3}-[0-9]{4}\\b",
+    "|\\([0-9]{3}\\) ?[0-9]{3}-[0-9]{4})"
+  )
+  datasets <- list(
+    washdev = washdev, ws = ws, jwh = jwh, aqua = aqua,
+    ploswater = ploswater
+  )
+  columns <- c(
+    "first_author_affiliation", "correspondence_author_affiliation", "das"
+  )
+  for (name in names(datasets)) {
+    text <- unlist(datasets[[name]][columns], use.names = FALSE)
+    expect_false(
+      any(grepl(number, text, perl = TRUE)),
+      label = paste0(name, " has no phone or fax number")
+    )
+  }
+})
+
 test_that("no URL carries an access token", {
   # A pre-signed Zenodo link grants access to a restricted record, so the
   # token is stripped and the bare record URL kept. Same reasoning as the
