@@ -1,5 +1,5 @@
 Package: washopenresearch
-Title: How FAIR is WASH? Dataset on data sharing practices in the water sanitation and hygiene sector
+Title: Data and code sharing practices in WASH research journals
 Version: 1.0.0
 Authors@R: c(
     person("Lars", "Schöbitz", , "lschoebitz@ethz.ch", role = c("aut", "cre"),

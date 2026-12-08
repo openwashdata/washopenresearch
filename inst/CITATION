@@ -1,7 +1,7 @@
 
 bibentry(bibtype = "Misc",
          key = "schobitz_etall:2026",
-         title = "washopenresearch: How FAIR is WASH? Dataset on data sharing practices in the water sanitation and hygiene sector",
+         title = "washopenresearch: Data and code sharing practices in WASH research journals",
          author = c(person(given = "Lars",
                            family = "Schöbitz",
                            email = "lschoebitz@ethz.ch",

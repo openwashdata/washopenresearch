@@ -7,8 +7,7 @@ cff-version: 1.2.0
 message: 'To cite package "washopenresearch" in publications use:'
 type: dataset
 license: CC-BY-4.0
-title: 'washopenresearch: How FAIR is WASH? Dataset on data sharing practices in the
-  water sanitation and hygiene sector'
+title: 'washopenresearch: Data and code sharing practices in WASH research journals'
 version: 1.0.0
 doi: 10.5281/zenodo.11185699
 abstract: 'An R data package about data sharing in water, sanitation and hygiene (WASH)
