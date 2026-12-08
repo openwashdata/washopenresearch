@@ -227,13 +227,19 @@ What the update command added, from `data-raw/update-log.csv`:
 
 ## Changes
 
-- The title and the description of the package follow the data paper that
-  describes version 1.0.0 (#101). The title is "How FAIR is WASH? Dataset
-  on data sharing practices in the water sanitation and hygiene sector".
-  The keywords are those of the paper, and every author carries the
-  affiliation Global Health Engineering, ETH Zürich. `DESCRIPTION`,
-  `CITATION.cff`, `inst/CITATION`, `.zenodo.json`, the README and the
-  metadata of the package site say the same.
+- The description of the package follows the data paper that describes
+  version 1.0.0 (#101). The keywords are those of the paper, and every
+  author carries the affiliation Global Health Engineering, ETH Zürich.
+  `DESCRIPTION`, `CITATION.cff`, `inst/CITATION`, `.zenodo.json`, the
+  README and the metadata of the package site say the same.
+- Metadata review (#105): the title of the package is now "Data and code
+  sharing practices in WASH research journals". It names what the five
+  datasets hold, journal articles and, for `ploswater`, shared code. The
+  description says that the PLOS Water data also record whether and
+  where the authors shared their code. The package metadata gain a
+  spatial coverage (Global) and a temporal coverage (1998 to 2 December
+  2026), which the package site and the openwashdata data catalogue
+  read.
 - `das_type`: every statement that no rule maps is now decided row by row
   in a decision sheet per dataset, `data-raw/<dataset>-das-fixes.csv`
   (`paperid` or `doi`, `das_type`, `reason`). The sheets of `washdev`,
