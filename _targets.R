@@ -20,9 +20,7 @@ library(targets)
 # data-raw/ would execute the scrapers and the analysis scripts.
 tar_source(c("data-raw/helpers.R", "data-raw/pipeline"))
 
-datasets <- c(
-  "washdev", "ws", "jwh", "aqua", "ploswater", "uncnewsletter", "datapapers"
-)
+datasets <- c("washdev", "ws", "jwh", "aqua", "ploswater")
 iwa_journals <- c("washdev", "ws", "jwh", "aqua")
 
 # The two targets of a dataset: <dataset>_built holds what the build
@@ -59,7 +57,9 @@ dataset_files <- lapply(datasets, function(name) {
 iwa_review_files <- lapply(iwa_journals, function(name) {
   tar_target_raw(
     paste0(name, "_review_files"),
-    bquote(write_iwa_review_sheets(.(as.symbol(name)), .(name))),
+    bquote(write_iwa_review_sheets(
+      .(as.symbol(name)), .(name), .(as.symbol(paste0(name, "_das_fixes_file")))
+    )),
     format = "file"
   )
 })
@@ -74,14 +74,30 @@ list(
   tar_target(aqua_raw_file, "data-raw/aqua.csv", format = "file"),
   tar_target(ploswater_raw_file, "data-raw/ploswater.csv", format = "file"),
   tar_target(
-    uncnewsletter_raw_file, "data-raw/unc-article-url-manual-collection.csv",
+    ploswater_accessible_data_file, "data-raw/ploswater-accessible-data.csv",
     format = "file"
   ),
-  tar_target(datapapers_raw_file, "data-raw/datapapers_raw.csv", format = "file"),
+  tar_target(
+    ploswater_code_scan_file, "data-raw/ploswater-code-scan.csv",
+    format = "file"
+  ),
+  tar_target(
+    ploswater_code_fixes_file, "data-raw/ploswater-code-fixes.csv",
+    format = "file"
+  ),
 
   # Inputs of the validation gate --------------------------------------------
   tar_target(dictionary_file, "data-raw/dictionary.csv", format = "file"),
   tar_target(removed_keys_file, "data-raw/removed-keys.csv", format = "file"),
+
+  # The host list -----------------------------------------------------------
+  # Which hosts, DOI prefixes and repository names count as a data
+  # repository. It splits "available in online repository" from "available
+  # online outside a repository" in every dataset.
+  tar_target(
+    data_repositories_file, "data-raw/data-repositories.csv",
+    format = "file"
+  ),
 
   # Decision sheets ----------------------------------------------------------
   tar_target(
@@ -92,35 +108,28 @@ list(
     washdev_supp_type_fixes_file, "data-raw/washdev-supp-type-fixes.csv",
     format = "file"
   ),
+  # Corrections of the record of an article the scraper read wrongly.
+  tar_target(
+    washdev_record_fixes_file, "data-raw/washdev-record-fixes.csv",
+    format = "file"
+  ),
+  # One das_type decision sheet per dataset.
+  tar_target(
+    washdev_das_fixes_file, "data-raw/washdev-das-fixes.csv",
+    format = "file"
+  ),
+  tar_target(ws_das_fixes_file, "data-raw/ws-das-fixes.csv", format = "file"),
+  tar_target(jwh_das_fixes_file, "data-raw/jwh-das-fixes.csv", format = "file"),
+  tar_target(aqua_das_fixes_file, "data-raw/aqua-das-fixes.csv", format = "file"),
   tar_target(
     ploswater_das_fixes_file, "data-raw/ploswater-das-fixes.csv",
     format = "file"
   ),
-  tar_target(
-    uncnewsletter_supp_fixes_file, "data-raw/uncnewsletter-supp-fixes.csv",
-    format = "file"
-  ),
-  tar_target(
-    datapapers_screening_file, "data-raw/datapapers_screening.csv",
-    format = "file"
-  ),
-  tar_target(
-    datapapers_country_fixes_file, "data-raw/datapapers_country_fixes.csv",
-    format = "file"
-  ),
-  tar_target(
-    datapapers_repo_fixes_file, "data-raw/datapapers_repo_fixes.csv",
-    format = "file"
-  ),
 
-  # Frozen inputs ------------------------------------------------------------
+  # Frozen input -------------------------------------------------------------
   # Written once by data-raw/backfill_dois.R; not regenerated.
   tar_target(
     washdev_doi_backfill_file, "data-raw/washdev-doi-backfill.csv",
-    format = "file"
-  ),
-  tar_target(
-    uncnewsletter_doi_backfill_file, "data-raw/uncnewsletter-doi-backfill.csv",
     format = "file"
   ),
 
@@ -128,34 +137,52 @@ list(
   dataset_target(
     "washdev",
     build_iwa(
-      washdev_raw_file, iwa_config("washdev"),
+      washdev_raw_file, iwa_config("washdev"), data_repositories_file,
       country_fixes_file = washdev_country_fixes_file,
       supp_type_fixes_file = washdev_supp_type_fixes_file,
-      doi_backfill_file = washdev_doi_backfill_file
+      doi_backfill_file = washdev_doi_backfill_file,
+      das_fixes_file = washdev_das_fixes_file,
+      record_fixes_file = washdev_record_fixes_file,
+      removed_keys_file = removed_keys_file,
+      dataset = "washdev"
     )
   ),
-  dataset_target("ws", build_iwa(ws_raw_file, iwa_config("ws"))),
-  dataset_target("jwh", build_iwa(jwh_raw_file, iwa_config("jwh"))),
-  dataset_target("aqua", build_iwa(aqua_raw_file, iwa_config("aqua"))),
+  dataset_target(
+    "ws",
+    build_iwa(
+      ws_raw_file, iwa_config("ws"), data_repositories_file,
+      das_fixes_file = ws_das_fixes_file,
+      removed_keys_file = removed_keys_file,
+      dataset = "ws"
+    )
+  ),
+  dataset_target(
+    "jwh",
+    build_iwa(
+      jwh_raw_file, iwa_config("jwh"), data_repositories_file,
+      das_fixes_file = jwh_das_fixes_file,
+      removed_keys_file = removed_keys_file,
+      dataset = "jwh"
+    )
+  ),
+  dataset_target(
+    "aqua",
+    build_iwa(
+      aqua_raw_file, iwa_config("aqua"), data_repositories_file,
+      das_fixes_file = aqua_das_fixes_file,
+      removed_keys_file = removed_keys_file,
+      dataset = "aqua"
+    )
+  ),
   dataset_target(
     "ploswater",
-    build_ploswater(ploswater_raw_file, das_fixes_file = ploswater_das_fixes_file)
-  ),
-  dataset_target(
-    "uncnewsletter",
-    build_uncnewsletter(
-      uncnewsletter_raw_file,
-      supp_fixes_file = uncnewsletter_supp_fixes_file,
-      doi_backfill_file = uncnewsletter_doi_backfill_file
-    )
-  ),
-  dataset_target(
-    "datapapers",
-    build_datapapers(
-      datapapers_raw_file,
-      screening_file = datapapers_screening_file,
-      country_fixes_file = datapapers_country_fixes_file,
-      repo_fixes_file = datapapers_repo_fixes_file
+    build_ploswater(
+      ploswater_raw_file,
+      das_fixes_file = ploswater_das_fixes_file,
+      repositories_file = data_repositories_file,
+      accessible_data_file = ploswater_accessible_data_file,
+      code_scan_file = ploswater_code_scan_file,
+      code_fixes_file = ploswater_code_fixes_file
     )
   ),
 
@@ -163,7 +190,8 @@ list(
   dataset_files,
   iwa_review_files,
   tar_target(
-    ploswater_review_files, write_ploswater_review_sheets(ploswater),
+    ploswater_review_files,
+    write_ploswater_review_sheets(ploswater, ploswater_das_fixes_file),
     format = "file"
   )
 )

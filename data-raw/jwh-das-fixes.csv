@@ -1,0 +1,22 @@
+paperid,das_type,reason
+112026,not shareable,"The attendance data are under a data use agreement and not public. Public wastewater data are mentioned without a place, and GitHub holds the code. Kept as decided. Decided by the maintainer on 2026-12-07."
+111837,no data generated,The statement says no new data were generated or analysed in this review article. Decided by the maintainer on 2026-10-05.
+83542,none,"The statement says the data are available from the sources cited in the article and in its list of primary studies. Earlier publications are no place that holds the data, so the statement fits none of the levels. Decided by the maintainer on 2026-12-06."
+89200,available online outside a repository,"Code and links to the data are on GitHub, which is no data repository. Decided by the maintainer on 2026-12-06."
+96245,available in online repository,"The sequence data are in the DRA database of the DNA Data Bank of Japan, with accession numbers in the article. Decided by the maintainer on 2026-10-05."
+97397,available in online repository,The data are on Hydroshare. Decided by the maintainer on 2026-10-05.
+98218,in paper,The statement says all relevant data are included in the paper. Decided by the maintainer on 2026-10-05.
+98626,available online outside a repository,The statement points to public sources that the authors did not deposit to: the MICS survey datasets on the UNICEF website. Such sources are online outside a data repository. Decided by the maintainer on 2026-12-06.
+99877,available in online repository,The data are uploaded to Dryad with a DOI. Decided by the maintainer on 2026-10-05.
+100361,available in online repository,"The code is on GitHub, and the sequences are an NCBI BioProject with an accession number. Decided by the maintainer on 2026-10-05."
+103099,in paper,The statement says all relevant data are provided in this document. Decided by the maintainer on 2026-10-05.
+104779,in paper,"The standard sentence with ""article"" in place of ""paper"", which the rule does not match. Decided by the maintainer on 2026-10-05."
+106694,available online outside a repository,The statement points to public sources that the authors did not deposit to: the microdata portal of the national statistics institute of Peru (INEI). Such sources are online outside a data repository. Decided by the maintainer on 2026-12-06.
+107016,available in online repository,The raw sequences are in GenBank under a BioProject ID. Decided by the maintainer on 2026-10-05.
+107834,in paper,The data are provided in the paper and its supplementary information. Decided by the maintainer on 2026-10-05.
+109916,available in online repository,Baseline and endline data are available under two Harvard Dataverse DOIs. Decided by the maintainer on 2026-10-05.
+98029,none,"The statement is the standard sentence on online repositories followed by a masked email address written as a link, and names no repository, so it fits none of the levels. Decided by the maintainer on 2026-12-07."
+85933,available in online repository,"The link is a DOI with the prefix 10.23719, read as a deposit in US EPA ScienceHub. Prefix and repository are not checked against a source. Decided by the maintainer on 2026-12-07."
+106972,available in online repository,"The link leads to a dataset in the data portal of the Dauphin Island Sea Lab, which is counted as the data repository of the institution. Decided by the maintainer on 2026-12-07."
+99907,available in online repository,"The statement opens with the standard sentence on data in the paper and names Supplementary Files 1 to 4 under an OSF DOI. The files are a deposit on OSF, and the deposit decides the level. Decided by the maintainer on 2026-12-07."
+84979,on request,"The dataset can be licensed from a company, and the standard sentence on data that cannot be made public follows. The standard sentence alone is ""not shareable"" since 2026-12-06; the level built in is the one the statement had before. Decided by the maintainer on 2026-12-07."

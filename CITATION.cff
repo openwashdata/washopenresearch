@@ -5,174 +5,71 @@
  
 cff-version: 1.2.0
 message: 'To cite package "washopenresearch" in publications use:'
-type: software
+type: dataset
 license: CC-BY-4.0
-title: 'washopenresearch: Dataset about open research data information in Water, Sanitation,
-  and Hygiene'
-version: 0.6.0
+title: 'washopenresearch: How FAIR is WASH? Dataset on data sharing practices in the
+  water sanitation and hygiene sector'
+version: 1.0.0
 doi: 10.5281/zenodo.11185699
-abstract: 'The goal of washopenresearch is to provide an overview of open research
-  data related to Water Sanitation and Hygiene (WASH). The package provides access
-  to seven datasets: `washdev`, `ws`, `jwh`, `aqua`, `uncnewsletter`, `ploswater`,
-  and `datapapers`. Each dataset collects information on scientific articles about
-  (1) article metadata (e.g. title, first author, correspondence author), (2) supplementary
-  material information, (3) data availability statement, and (4) semantic information
-  (e.g. keywords).'
+abstract: 'An R data package about data sharing in water, sanitation and hygiene (WASH)
+  research. For each published article, it records whether and how the authors made
+  their data available. The package holds five datasets, `washdev`, `ws`, `jwh`, `aqua`
+  and `ploswater`, with articles published since 1998. Each dataset covers every article
+  of one journal: four journals of IWA Publishing and PLOS Water. For each article
+  the data record bibliographic metadata, the data availability statement and its
+  type, the supplementary files, author names, affiliations, countries and ORCID iDs,
+  and keywords. The four IWA journals are a snapshot of October 2026. PLOS Water is
+  collected through its public API and updated monthly. A pipeline rebuilds every
+  dataset from saved copies of the source pages and from tables that record each manual
+  correction, and checks it against written validation rules. The datasets are released
+  under CC BY 4.0 as CSV, Excel and R data files with a data dictionary.'
 authors:
-- family-names: Zhong
-  given-names: Mian
-  email: mzhong@ethz.ch
-  orcid: https://orcid.org/0009-0009-4546-7214
-- family-names: Luz
-  given-names: Ludwig
-  email: lluz@ethz.ch
-  orcid: https://orcid.org/0009-0007-9248-3204
 - family-names: Schöbitz
   given-names: Lars
   email: lschoebitz@ethz.ch
   orcid: https://orcid.org/0000-0003-2196-5015
+  affiliation: Global Health Engineering
+- family-names: Zhong
+  given-names: Mian
+  orcid: https://orcid.org/0009-0009-4546-7214
+  affiliation: Global Health Engineering
+- family-names: Luz
+  given-names: Ludwig
+  orcid: https://orcid.org/0009-0007-9248-3204
+  affiliation: Global Health Engineering
 - family-names: Dubey
   given-names: Yash
-  email: yash.dubey@gess.ethz.ch
   orcid: https://orcid.org/0009-0001-2849-970X
-preferred-citation:
-  type: generic
-  title: 'washopenresearch: Dataset about open research data information in Water,
-    Sanitation, and Hygiene'
-  authors:
-  - family-names: Zhong
-    given-names: Mian
-    email: mzhong@ethz.ch
-    orcid: https://orcid.org/0009-0009-4546-7214
-  - family-names: Luz
-    given-names: Ludwig
-    email: lluz@ethz.ch
-    orcid: https://orcid.org/0009-0007-9248-3204
-  - family-names: Schöbitz
-    given-names: Lars
-    email: lschoebitz@ethz.ch
-    orcid: https://orcid.org/0000-0003-2196-5015
-  - family-names: Dubey
-    given-names: Yash
-    email: yash.dubey@gess.ethz.ch
-    orcid: https://orcid.org/0009-0001-2849-970X
-  year: '2026'
-  doi: 10.5281/zenodo.11185699
-  url: https://github.com/openwashdata/washopenresearch
-  abstract: 'The goal of washopenresearch is to provide an overview of open research
-    data related to Water Sanitation and Hygiene (WASH). The package provides access
-    to seven datasets: `washdev`, `ws`, `jwh`, `aqua`, `uncnewsletter`, `ploswater`,
-    and `datapapers`. Each dataset collects information on scientific articles about
-    (1) article metadata (e.g. title, first author, correspondence author), (2) supplementary
-    material information, (3) data availability statement, and (4) semantic information
-    (e.g. keywords).'
-  keywords:
-  - open-data
-  - open-research-data
-  - open-science
-  - openwashdata
-  - sanitation
-  - wash
-  version: 0.6.0
+  affiliation: Global Health Engineering
+- family-names: Tilley
+  given-names: Elizabeth
+  orcid: https://orcid.org/0000-0002-2095-9724
+  affiliation: Global Health Engineering
 repository-code: https://github.com/openwashdata/washopenresearch
 url: https://github.com/openwashdata/washopenresearch
 date-released: '2026-11-11'
 contact:
-- family-names: Zhong
-  given-names: Mian
-  email: mzhong@ethz.ch
-  orcid: https://orcid.org/0009-0009-4546-7214
+- family-names: Schöbitz
+  given-names: Lars
+  email: lschoebitz@ethz.ch
+  orcid: https://orcid.org/0000-0003-2196-5015
+  affiliation: Global Health Engineering
 keywords:
+- data availability statements
+- data sharing
+- open research data
+- FAIR data
+- water sanitation and hygiene
+- metascience
+- research data management
+- R package
+- reproducible pipeline
+- open data
+- washdata
 - open-data
 - open-research-data
 - open-science
 - openwashdata
 - sanitation
 - wash
-references:
-- type: software
-  title: 'R: A Language and Environment for Statistical Computing'
-  notes: Depends
-  url: https://www.R-project.org/
-  authors:
-  - name: R Core Team
-    website: https://ror.org/02zz1nj61
-  institution:
-    name: R Foundation for Statistical Computing
-    website: https://ror.org/05qewa988
-    address: Vienna, Austria
-  year: '2026'
-  doi: 10.32614/R.manuals
-  version: '>= 3.5'
-- type: software
-  title: dplyr
-  abstract: 'dplyr: A Grammar of Data Manipulation'
-  notes: Imports
-  url: https://dplyr.tidyverse.org
-  repository: https://CRAN.R-project.org/package=dplyr
-  authors:
-  - family-names: Wickham
-    given-names: Hadley
-    email: hadley@posit.co
-    orcid: https://orcid.org/0000-0003-4757-117X
-  - family-names: François
-    given-names: Romain
-    orcid: https://orcid.org/0000-0002-2444-4226
-  - family-names: Henry
-    given-names: Lionel
-  - family-names: Müller
-    given-names: Kirill
-    orcid: https://orcid.org/0000-0002-1416-3412
-  - family-names: Vaughan
-    given-names: Davis
-    email: davis@posit.co
-    orcid: https://orcid.org/0000-0003-4777-038X
-  year: '2026'
-  doi: 10.32614/CRAN.package.dplyr
-- type: software
-  title: europepmc
-  abstract: 'europepmc: R Interface to the Europe PubMed Central RESTful Web Service'
-  notes: Suggests
-  url: https://docs.ropensci.org/europepmc/
-  repository: https://CRAN.R-project.org/package=europepmc
-  authors:
-  - family-names: Jahn
-    given-names: Najko
-    email: najko.jahn@gmail.com
-  year: '2026'
-  doi: 10.32614/CRAN.package.europepmc
-- type: software
-  title: rcrossref
-  abstract: 'rcrossref: Client for Various ''CrossRef'' ''APIs'''
-  notes: Suggests
-  url: https://docs.ropensci.org/rcrossref/
-  repository: https://CRAN.R-project.org/package=rcrossref
-  authors:
-  - family-names: Chamberlain
-    given-names: Scott
-  - family-names: Zhu
-    given-names: Hao
-  - family-names: Jahn
-    given-names: Najko
-    email: najko.jahn@gmail.com
-    orcid: https://orcid.org/0000-0001-5105-1463
-  - family-names: Boettiger
-    given-names: Carl
-  - family-names: Ram
-    given-names: Karthik
-  year: '2026'
-  doi: 10.32614/CRAN.package.rcrossref
-- type: software
-  title: testthat
-  abstract: 'testthat: Unit Testing for R'
-  notes: Suggests
-  url: https://testthat.r-lib.org
-  repository: https://CRAN.R-project.org/package=testthat
-  authors:
-  - family-names: Wickham
-    given-names: Hadley
-    email: hadley@posit.co
-  year: '2026'
-  doi: 10.32614/CRAN.package.testthat
-  version: '>= 3.0.0'
 

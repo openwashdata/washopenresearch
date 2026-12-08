@@ -9,9 +9,8 @@ das_in_paper_support(data)
 \arguments{
 \item{data}{A data frame with the columns \code{das_type} and \code{supp_file_type}.
 \code{is_supp}, \code{num_supp}, and \code{supp_url} are used when present to detect
-supplements with an unknown format. The washdev, uncnewsletter, and
-ploswater datasets and the IWA journal snapshots in \verb{data-raw/} all
-carry these.}
+supplements with an unknown format. The washdev and ploswater
+datasets and the IWA journal snapshots in \verb{data-raw/} all carry these.}
 }
 \value{
 \code{data} with one character column added: \code{das_in_paper_support}.
@@ -46,6 +45,10 @@ or images, or its format is unknown.
 \item \code{"no supplement"}: nothing is attached; the claim rests entirely
 on the printed tables and figures.
 }
+
+The class \code{"structured supplement"} holds documents (docx, doc) and
+tables (xlsx, xls) alike. The variable \code{supp_has_data_file} of every
+dataset tells them apart.
 
 The classification is structural: it says where the claimed data could
 be, not whether it is actually there. Verifying the content of printed

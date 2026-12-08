@@ -55,3 +55,10 @@ in the article tables and supplement, and none uses a WASH sector platform.
 The vignette's 1,782 count stays as written (it names the three DAS-carrying
 datasets; `datapapers` has no `das` column); the data-paper finding is added
 as its own sentence.
+
+## Removal of two datasets (2026-12-03)
+
+`uncnewsletter` and `datapapers` were removed from the package after version
+0.6.0. The counts above and `platform_mentions.csv` are from the data of
+version 0.3.0 and still include both. They were not computed again. The scan script now
+reads `washdev` and `ploswater` only.

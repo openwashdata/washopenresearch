@@ -57,8 +57,8 @@
 #' supplement is distinguishable from a fully open one.
 #'
 #' @param data A data frame with the columns `has_das`, `das_type`,
-#'   `das_repo_url`, `das_repo_name`, and `supp_file_type`. The washdev,
-#'   uncnewsletter, and ploswater datasets all carry these. `das_repo_name` is
+#'   `das_repo_url`, `das_repo_name`, and `supp_file_type`. The washdev and
+#'   ploswater datasets carry these. `das_repo_name` is
 #'   optional; when absent, the repository signal falls back to `das_repo_url`.
 #'
 #' @return `data` with five integer columns added: `fair_findable`,

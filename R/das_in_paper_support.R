@@ -29,15 +29,18 @@
 #'     on the printed tables and figures.
 #' }
 #'
+#' The class `"structured supplement"` holds documents (docx, doc) and
+#' tables (xlsx, xls) alike. The variable `supp_has_data_file` of every
+#' dataset tells them apart.
+#'
 #' The classification is structural: it says where the claimed data could
 #' be, not whether it is actually there. Verifying the content of printed
 #' tables and supplement files is the follow-up work in issue #47.
 #'
 #' @param data A data frame with the columns `das_type` and `supp_file_type`.
 #'   `is_supp`, `num_supp`, and `supp_url` are used when present to detect
-#'   supplements with an unknown format. The washdev, uncnewsletter, and
-#'   ploswater datasets and the IWA journal snapshots in `data-raw/` all
-#'   carry these.
+#'   supplements with an unknown format. The washdev and ploswater
+#'   datasets and the IWA journal snapshots in `data-raw/` all carry these.
 #'
 #' @return `data` with one character column added: `das_in_paper_support`.
 #'   `NA` for papers that do not make the in-paper claim.

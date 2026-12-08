@@ -4,12 +4,7 @@
 
 # The column that identifies an article in a dataset.
 dataset_key <- function(name) {
-  if (name %in% c("ploswater", "datapapers")) "doi" else "paperid"
-}
-
-# Datasets that no acquisition updates any more, with their row counts.
-frozen_row_counts <- function() {
-  c(uncnewsletter = 173L, datapapers = 8L)
+  if (name == "ploswater") "doi" else "paperid"
 }
 
 # The dataset as shipped in the last release, or NULL when that release did
@@ -85,6 +80,47 @@ gate_rules <- function() {
                paste(utils::head(repeated, 5), collapse = ", "))
       }
     },
+    # One article, one row: a DOI and an article address each name one
+    # article, also in a dataset whose key is another column. An article
+    # without a DOI is not counted.
+    unique_doi = function(data, context) {
+      if (!"doi" %in% names(data) || context$key == "doi") {
+        return(NULL)
+      }
+      doi <- tolower(data$doi[!is.na(data$doi)])
+      repeated <- unique(doi[duplicated(doi)])
+      if (length(repeated) > 0) {
+        paste0(length(repeated), " repeated doi values: ",
+               paste(utils::head(repeated, 5), collapse = ", "))
+      }
+    },
+    unique_paper_url = function(data, context) {
+      if (!"paper_url" %in% names(data)) {
+        return(NULL)
+      }
+      url <- data$paper_url[!is.na(data$paper_url)]
+      repeated <- unique(url[duplicated(url)])
+      if (length(repeated) > 0) {
+        paste0(length(repeated), " repeated paper_url values: ",
+               paste(utils::head(repeated, 5), collapse = ", "))
+      }
+    },
+    # The article addresses of iwaponline.com end in
+    # /<volume>/<issue>/<page>/<paperid>/<title>. A paperid that differs
+    # from the one in the address is a row that mixes two articles.
+    paperid_in_paper_url = function(data, context) {
+      if (!all(c("paperid", "paper_url") %in% names(data))) {
+        return(NULL)
+      }
+      in_url <- stringr::str_match(
+        data$paper_url, "iwaponline\\.com/[^/]+/article/[^/]+/[^/]+/[^/]+/(\\d+)(/|$)"
+      )[, 2]
+      differs <- !is.na(in_url) & in_url != as.character(data$paperid)
+      if (any(differs)) {
+        paste0(sum(differs), " rows whose paperid differs from the one in ",
+               "paper_url: ", paste(utils::head(data$paperid[differs], 5), collapse = ", "))
+      }
+    },
     no_list_columns = function(data, context) {
       lists <- names(data)[vapply(data, is.list, logical(1))]
       if (length(lists) > 0) paste("list columns:", paste(lists, collapse = ", "))
@@ -123,6 +159,31 @@ gate_rules <- function() {
               "statement have no statement text")
       }
     },
+    statement_type_levels = function(data, context) {
+      # A factor with exactly these levels cannot hold another value, so
+      # this rule also keeps free text out of das_type.
+      if (!"das_type" %in% names(data)) {
+        return(NULL)
+      }
+      if (!is.factor(data$das_type) ||
+            !identical(levels(data$das_type), das_type_levels())) {
+        paste0("das_type is not a factor with exactly the six levels, in ",
+               "this order: ", paste(das_type_levels(), collapse = ", "))
+      }
+    },
+    statement_type_description = function(data, context) {
+      if (!"das_type" %in% names(data)) {
+        return(NULL)
+      }
+      described <- context$dictionary$description[
+        context$dictionary$file_name == paste0(context$name, ".rda") &
+          context$dictionary$variable_name == "das_type"
+      ]
+      if (!identical(described, das_type_description())) {
+        paste("the data dictionary does not describe das_type in the words",
+              "of das_type_description()")
+      }
+    },
     un_country_names = function(data, context) {
       columns <- grep("affiliation_country$", names(data), value = TRUE)
       values <- unique(unlist(data[columns], use.names = FALSE))
@@ -130,12 +191,6 @@ gate_rules <- function() {
       if (length(unknown) > 0) {
         paste("country values that are not UN names:",
               paste(utils::head(unknown, 10), collapse = ", "))
-      }
-    },
-    frozen_row_count = function(data, context) {
-      expected <- frozen_row_counts()[context$name]
-      if (!is.na(expected) && nrow(data) != expected) {
-        paste0("frozen dataset has ", nrow(data), " rows, expected ", expected)
       }
     },
     no_lost_keys = function(data, context) {

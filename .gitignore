@@ -25,3 +25,7 @@ data-raw/suppfiles/files/
 # data-raw/iwa_scraping.R, and other files that hold contact addresses
 data-raw/private/
 docs/
+
+# Article XML of PLOS Water kept by data-raw/ploswater_xml.R, listed in
+# its manifest.csv with sha256 checksums
+data-raw/ploswater-xml/
