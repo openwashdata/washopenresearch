@@ -263,6 +263,81 @@ remove_credentials <- function(x) {
   redact_stated_passwords(strip_url_tokens(x))
 }
 
+# Cut the contact details an article page prints after an affiliation.
+# Older articles of the IWA journals end the affiliation with the phone and
+# fax number of the author and a label for the email address, for example
+# "..., South Africa Tel.: +27 ... Fax: +27 ... E-mail:". Everything from the
+# first such label to the end of the value goes, and so does a phone number
+# that stands without a label. The label needs its colon, so that a place
+# name such as Tel-Aviv stays. A value that held
+# nothing but contact details becomes NA.
+strip_affiliation_contact <- function(x) {
+  if (!is.character(x)) return(x)
+  label <- stringr::regex(
+    paste0(
+      "\\s*[(\\[]?\\s*(corresponding author[;:,]?\\s*)?[(]?",
+      "(\\b(tel(ephone)?|phone(/fax)?|fax|mobile)|e-?mails?)\\b\\.?\\s*:.*$"
+    ),
+    ignore_case = TRUE, dotall = TRUE
+  )
+  # a number without a label: international with a plus sign or 00, or North
+  # American, as 555-555-5555 or (555) 555-5555
+  number <- paste0(
+    "([(]?(\\+|\\b00)[0-9]{1,3}[)]?[ -]?[(]?[0-9][0-9 ()-]{6,}[0-9]",
+    "|\\b(0?1-)?[0-9]{3}-[0-9]{3}-[0-9]{4}\\b",
+    "|\\([0-9]{3}\\) ?[0-9]{3}-[0-9]{4})"
+  )
+  has_contact <- !is.na(x) &
+    (stringr::str_detect(x, label) | stringr::str_detect(x, number))
+  cleaned <- x[has_contact] |>
+    stringr::str_remove(label) |>
+    stringr::str_remove_all(paste0(",?\\s*", number)) |>
+    # what the cut leaves at the end: spaces, commas, an opening bracket
+    stringr::str_remove("[\\s,;(\\[\u2013-]+$")
+  x[has_contact] <- dplyr::na_if(cleaned, "")
+  x
+}
+
+# Mask phone and fax numbers inside a statement. A few data availability
+# statements give the number of an ethics committee or a data custodian. The
+# sentence stays and the number is replaced by a marker, as an email address
+# is. Three forms occur: an international number with a plus sign, a number
+# after a label (Tel, Phone, Fax), and a North American number with the
+# area code in brackets.
+redact_phone_numbers <- function(x) {
+  if (!is.character(x)) return(x)
+  marker <- "[phone removed]"
+  digits <- "[0-9(][0-9 ()-]{6,}[0-9]"
+  x |>
+    stringr::str_replace_all(
+      "[(]?\\+[0-9]{1,3}[)]?[ -]?[(]?[0-9][0-9 ()-]{5,}[0-9]", marker
+    ) |>
+    stringr::str_replace_all(
+      stringr::regex(
+        paste0("\\b((tel(ephone)?|phone|fax|mobile)\\b[a-z ./]*:\\s*)", digits,
+               "( \\(ext\\. [0-9]+\\))?"),
+        ignore_case = TRUE
+      ),
+      paste0("\\1", marker)
+    ) |>
+    stringr::str_replace_all("\\([0-9]{3}\\) ?[0-9]{3}-[0-9]{4}", marker)
+}
+
+# Keep phone and fax numbers out of a dataset: the tail of contact details
+# in the affiliation columns is cut, and numbers inside a statement are
+# masked. The scrapers apply the same two functions before a value enters a
+# raw snapshot, and the build applies them again.
+remove_contact_details <- function(data) {
+  data |>
+    dplyr::mutate(dplyr::across(
+      dplyr::any_of(c(
+        "first_author_affiliation", "correspondence_author_affiliation"
+      )),
+      strip_affiliation_contact
+    )) |>
+    dplyr::mutate(dplyr::across(dplyr::any_of("das"), redact_phone_numbers))
+}
+
 # Keep author email addresses and credentials out of a dataset before it is
 # exported. The addresses are personal data and earn nothing analytically: the
 # research questions use author country, das_type, keywords and supplementary

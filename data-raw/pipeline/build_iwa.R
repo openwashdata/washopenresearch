@@ -197,6 +197,7 @@ build_iwa <- function(raw_file, config, repositories_file,
   }
 
   data <- drop_author_emails(data)
+  data <- remove_contact_details(data)
 
   # The decisions of the das_type decision sheet come after every other
   # sheet, and das_type leaves the build as the shared factor with or
