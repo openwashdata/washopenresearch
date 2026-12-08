@@ -14,7 +14,8 @@ load_dataset <- function(name) {
   get(name, envir = env)
 }
 
-dataset_names <- c("washdev", "ws", "jwh", "aqua", "ploswater", "uncnewsletter", "datapapers")
+# The five datasets of version 1.0.0.
+dataset_names <- c("washdev", "ws", "jwh", "aqua", "ploswater")
 datasets <- setNames(lapply(dataset_names, load_dataset), dataset_names)
 
 # Version of the package this checkout holds, and the DOIs to cite.
