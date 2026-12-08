@@ -30,7 +30,7 @@
     }
   ],
   "license": "cc-by-4.0",
-  "keywords": ["data availability statements", "data sharing", "open research data", "FAIR data", "water sanitation and hygiene", "metascience", "research data management", "R package", "reproducible pipeline"],
+  "keywords": ["data availability statements", "data sharing", "open research data", "FAIR data", "water sanitation and hygiene", "metascience", "research data management", "R package", "reproducible pipeline", "open data", "washdata"],
   "version": "1.0.0",
   "communities": [
     {
