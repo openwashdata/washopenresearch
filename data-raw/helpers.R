@@ -152,7 +152,7 @@ iwa_raw_col_types <- function() {
   readr::cols(
     paperid = readr::col_integer(),
     volume = readr::col_integer(),
-    published_year = readr::col_double(),
+    published_year = readr::col_integer(),
     is_supp = readr::col_logical(),
     num_supp = readr::col_integer(),
     num_authors = readr::col_integer(),
