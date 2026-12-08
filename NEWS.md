@@ -207,13 +207,13 @@ What the update command added, from `data-raw/update-log.csv`:
   only, because only there the full text can be read. `ploswater` now has
   36 variables.
 
-  66 of the 486 articles name shared code: 32 in a repository with a
-  DOI, 26 on a hosting platform and 8 in the supplement; none offers
-  code on request. 65 of them are research articles (65 of 371). 38
+  65 of the 486 articles name shared code: 32 in a repository with a
+  DOI, 25 on a hosting platform and 8 in the supplement; none offers
+  code on request. 64 of them are research articles (64 of 371). 38
   articles name the code in the statement only, 13 in statement and
-  text, and 15 in the text only. The maintainer reviewed the 20
+  text, and 14 in the text only. The maintainer reviewed the 20
   proposals that rested on the text alone on 8 December 2026 and set
-  five of them to "nothing stated". The 51 proposals that rest on the
+  six of them to "nothing stated". The 51 proposals that rest on the
   statement stand as the rules set them.
 
 ## Changes
