@@ -281,6 +281,29 @@ What the update command added, from `data-raw/update-log.csv`:
   sheets of the IWA journals show the statement in a column `das`. All
   five sheets are empty after this change.
 
+## Personal data
+
+- Data review (#108): phone and fax numbers are no longer in the
+  datasets. Older articles of the IWA journals end the affiliation with
+  the phone and fax number of the author and a label for the email
+  address. That tail is cut from `first_author_affiliation` and
+  `correspondence_author_affiliation` in `ws`, `aqua`, `washdev` and `jwh`
+  (1,193 cells). Seven statements in the `das` column of `ploswater` named
+  the number of an ethics committee or a data custodian; the number now
+  reads `[phone removed]`. The raw snapshots are cleaned in the same way,
+  the scrapers no longer collect the numbers, and the validation gate
+  stops a build that holds one. The numbers remain in earlier commits and
+  in the releases up to 0.6.0.
+- A side effect of the same change: 475 values of
+  `first_author_affiliation_country` and
+  `correspondence_author_affiliation_country` that were missing now name a
+  country, 425 of them in `ws`. The contact tail had kept the country
+  lookup from reading them. No country that was already there changed.
+- `published_year` is an integer in all five datasets. It was numeric in
+  `washdev`, `ws`, `jwh` and `aqua`.
+- `data-raw/data_processing.R` is a second entry to the build pipeline,
+  under the file name the openwashdata review standard expects.
+
 ## Bug fixes
 
 - `washdev`: one article of volume 13, issue 12 was in the dataset twice,
