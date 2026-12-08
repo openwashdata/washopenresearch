@@ -3,59 +3,105 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "Dataset about open research data information in Water, Sanitation, and Hygiene",
+  "name": "How FAIR is WASH? Dataset on data sharing practices in the water sanitation and hygiene sector",
   "alternateName": "washopenresearch",
-  "description": "The goal of washopenresearch is to provide an overview of open research data related to Water Sanitation and Hygiene (WASH). The package provides access to seven datasets: `washdev`, `ws`, `jwh`, `aqua`, `uncnewsletter`, `ploswater`, and `datapapers`. Each dataset collects information on scientific articles about (1) article metadata (e.g. title, first author, correspondence author), (2) supplementary material information, (3) data availability statement, and (4) semantic information (e.g. keywords).",
-  "version": "0.5.0",
+  "description": "An R data package about data sharing in water, sanitation and hygiene (WASH) research. For each published article, it records whether and how the authors made their data available. The package holds five datasets, `washdev`, `ws`, `jwh`, `aqua` and `ploswater`, with articles published since 1998. Each dataset covers every article of one journal: four journals of IWA Publishing and PLOS Water. For each article the data record bibliographic metadata, the data availability statement and its type, the supplementary files, author names, affiliations, countries and ORCID iDs, and keywords. The four IWA journals are a snapshot of October 2026. PLOS Water is collected through its public API and updated monthly. A pipeline rebuilds every dataset from saved copies of the source pages and from tables that record each manual correction, and checks it against written validation rules. The datasets are released under CC BY 4.0 as CSV, Excel and R data files with a data dictionary.",
+  "version": "1.0.0",
   "url": "https://github.com/openwashdata/washopenresearch",
   "sameAs": "https://doi.org/10.5281/zenodo.11185699",
   "identifier": "10.5281/zenodo.11185699",
-  "datePublished": "2026-10-02",
+  "datePublished": "2026-11-11",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "isAccessibleForFree": true,
-  "keywords": ["open-data", "open-research-data", "open-science", "openwashdata", "sanitation", "wash"],
+  "keywords": ["data availability statements", "data sharing", "open research data", "FAIR data", "water sanitation and hygiene", "metascience", "research data management", "R package", "reproducible pipeline", "open data", "washdata"],
   "creator": [
+    {
+      "@type": "Person",
+      "givenName": "Lars",
+      "familyName": "Schöbitz",
+      "name": "Lars Schöbitz",
+      "sameAs": "https://orcid.org/0000-0003-2196-5015",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Global Health Engineering, ETH Zürich"
+      }
+    },
     {
       "@type": "Person",
       "givenName": "Mian",
       "familyName": "Zhong",
       "name": "Mian Zhong",
-      "sameAs": "https://orcid.org/0009-0009-4546-7214"
+      "sameAs": "https://orcid.org/0009-0009-4546-7214",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Global Health Engineering, ETH Zürich"
+      }
     },
     {
       "@type": "Person",
       "givenName": "Ludwig",
       "familyName": "Luz",
       "name": "Ludwig Luz",
-      "sameAs": "https://orcid.org/0009-0007-9248-3204"
-    },
-    {
-      "@type": "Person",
-      "givenName": "Lars",
-      "familyName": "Schöbitz",
-      "name": "Lars Schöbitz",
-      "sameAs": "https://orcid.org/0000-0003-2196-5015"
+      "sameAs": "https://orcid.org/0009-0007-9248-3204",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Global Health Engineering, ETH Zürich"
+      }
     },
     {
       "@type": "Person",
       "givenName": "Yash",
       "familyName": "Dubey",
       "name": "Yash Dubey",
-      "sameAs": "https://orcid.org/0009-0001-2849-970X"
+      "sameAs": "https://orcid.org/0009-0001-2849-970X",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Global Health Engineering, ETH Zürich"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Elizabeth",
+      "familyName": "Tilley",
+      "name": "Elizabeth Tilley",
+      "sameAs": "https://orcid.org/0000-0002-2095-9724",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Global Health Engineering, ETH Zürich"
+      }
     }
   ],
   "maintainer": {
     "@type": "Person",
-    "givenName": "Mian",
-    "familyName": "Zhong",
-    "name": "Mian Zhong",
-    "sameAs": "https://orcid.org/0009-0009-4546-7214",
-    "email": "mzhong@ethz.ch"
+    "givenName": "Lars",
+    "familyName": "Schöbitz",
+    "name": "Lars Schöbitz",
+    "sameAs": "https://orcid.org/0000-0003-2196-5015",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Global Health Engineering, ETH Zürich"
+    },
+    "email": "lschoebitz@ethz.ch"
   },
   "publisher": {
     "@type": "Organization",
     "name": "openwashdata",
-    "url": "https://openwashdata.org"
+    "url": "https://openwashdata.org",
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "Global Health Engineering",
+      "url": "https://ghe.ethz.ch/",
+      "parentOrganization": {
+        "@type": "Organization",
+        "@id": "https://ror.org/03zqk4w67",
+        "name": "Institute of Design, Materials and Fabrication",
+        "parentOrganization": {
+          "@type": "Organization",
+          "@id": "https://ror.org/05a28rw58",
+          "name": "ETH Zurich"
+        }
+      }
+    }
   },
   "includedInDataCatalog": {
     "@type": "DataCatalog",
@@ -120,6 +166,11 @@
     },
     {
       "@type": "PropertyValue",
+      "name": "washdev.supp_has_data_file",
+      "description": "Whether the supplementary materials include a data file, judged by file type (xlsx, xls, ods, csv, tsv, dta, sav, rds, rda, json, xml, txt, asc, dat, kml, shp, nc, zip, gz, rar, 7z): TRUE when at least one file has such a type, FALSE when the paper has supplementary materials and none has, missing when the paper has no supplementary materials. The variable does not say what a file holds"
+    },
+    {
+      "@type": "PropertyValue",
       "name": "washdev.num_authors",
       "description": "Number of the authors"
     },
@@ -176,12 +227,12 @@
     {
       "@type": "PropertyValue",
       "name": "washdev.das_type",
-      "description": "Type of the data availability statement including \"in paper\"(data in full paper scope like supplementary material or appendix or main content) \"on request\"(data available on request to the authors) \"available in online repository\"(data is shared in a public online repository) \"not shareable\"(data is not shareable). NA if it does not have a data availability statement."
+      "description": "Type of the data availability statement, one of six levels: \"in paper\" (data in full paper scope like supplementary material or appendix or main content), \"on request\" (data available on request to the authors), \"available in online repository\" (the authors deposited the data of the study in a data repository), \"available online outside a repository\" (data are online in a place that is no such deposit, which covers the authors' own data outside a data repository, like a code hosting platform or a file sharing link, and public third party sources the authors did not deposit to, like portals of governments, agencies and survey programmes), \"not shareable\" (data is not shareable), \"no data generated\" (the study produced no datasets). NA if the paper has no data availability statement, or if its statement fits none of the six levels."
     },
     {
       "@type": "PropertyValue",
       "name": "washdev.das_repo_url",
-      "description": "Website urls of the data if the relevant data of the paper is shared on a public repository separated by a semicolon when there are multiple"
+      "description": "Website urls of the data named in the data availability statement, whether or not the place counts as a data repository (see das_type), separated by a semicolon when there are multiple"
     },
     {
       "@type": "PropertyValue",
@@ -197,141 +248,6 @@
       "@type": "PropertyValue",
       "name": "washdev.doi",
       "description": "DOI of the paper. Collected by the R scraper for recent articles and backfilled via Crossref for legacy rows (issue #20); NA where no Crossref match was found (see data-raw/washdev-doi-review.csv)"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.paperid",
-      "description": "ID number of the paper on the journal website"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.issue_url",
-      "description": "URL of the newsletter issue that featured the paper"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.paper_url",
-      "description": "Official website url of the paper"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.url_source",
-      "description": "Publisher website of the paper"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.journal",
-      "description": "Full name of the journal"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.title",
-      "description": "Title of the paper"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.published_year",
-      "description": "Year of publication"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.is_supp",
-      "description": "Whether the paper has supplementary materials"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.num_supp",
-      "description": "Number of supplementary material files"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.supp_file_type",
-      "description": "File types of the supplementary materials separated by a semicolon when there are multiple"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.supp_url",
-      "description": "Website urls of the supplementary materials separated by a semicolon when there are multiple"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.num_authors",
-      "description": "Number of the authors"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.first_author_name",
-      "description": "Name of the first author"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.first_author_affiliation",
-      "description": "Academic affiliation of the first author"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.first_author_affiliation_country",
-      "description": "Country of the first author directly parsed from first_author_affiliation variable encoded with United Nation names"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.first_author_orcid",
-      "description": "ORCID of the first author"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.correspondence_author_name",
-      "description": "Name of the correspondence author"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.correspondence_author_affiliation",
-      "description": "Academic affiliation of the correspondence author"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.correspondence_author_affiliation_country",
-      "description": "Country or region of the correspondence author directly parsed from correspondence_author_affiliation variable encoded with United Nation names"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.correspondence_author_orcid",
-      "description": "ORCID of the correspondence author"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.has_das",
-      "description": "Whether the paper has a data availability statement"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.das",
-      "description": "Original data availability statement of the paper. NA if it does not have a data availability statement."
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.das_type",
-      "description": "Type of the data availability statement including \"in paper\"(data in full paper scope like supplementary material or appendix or main content) \"on request\"(data available on request to the authors) \"available in online repository\"(data is shared in a public online repository) \"not shareable\"(data is not shareable). NA if it does not have a data availability statement."
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.das_repo_url",
-      "description": "Website urls of the data if the relevant data of the paper is shared on a public repository separated by a semicolon when there are multiple"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.citations",
-      "description": "Number of citations of the paper as entered by the annotators during the manual collection in January 2024 or earlier; the source of the count is not documented. NA where no value was entered."
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.keywords",
-      "description": "Keywords of the paper separated by a semicolon"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "uncnewsletter.doi",
-      "description": "DOI of the paper backfilled via a Crossref title search (issue #20); NA where no match cleared the title-similarity threshold (see data-raw/uncnewsletter-doi-review.csv)"
     },
     {
       "@type": "PropertyValue",
@@ -387,6 +303,11 @@
       "@type": "PropertyValue",
       "name": "ploswater.supp_url",
       "description": "Website urls of the supplementary materials separated by a semicolon when there are multiple. Stable download endpoints that do not expire"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "ploswater.supp_has_data_file",
+      "description": "Whether the supplementary materials include a data file, judged by file type (xlsx, xls, ods, csv, tsv, dta, sav, rds, rda, json, xml, txt, asc, dat, kml, shp, nc, zip, gz, rar, 7z): TRUE when at least one file has such a type, FALSE when the paper has supplementary materials and none has, missing when the paper has no supplementary materials. The variable does not say what a file holds"
     },
     {
       "@type": "PropertyValue",
@@ -446,17 +367,42 @@
     {
       "@type": "PropertyValue",
       "name": "ploswater.das_type",
-      "description": "Type of the data availability statement including \"available in online repository\"(data is shared in a public online repository) \"in paper\"(data in full paper scope like supplementary material or appendix or main content) \"on request\"(data available on request to the authors) \"not shareable\"(data is not shareable) \"no data generated\"(the study produced no datasets). NA if it does not have a data availability statement or no classification rule matched"
+      "description": "Type of the data availability statement, one of six levels: \"in paper\" (data in full paper scope like supplementary material or appendix or main content), \"on request\" (data available on request to the authors), \"available in online repository\" (the authors deposited the data of the study in a data repository), \"available online outside a repository\" (data are online in a place that is no such deposit, which covers the authors' own data outside a data repository, like a code hosting platform or a file sharing link, and public third party sources the authors did not deposit to, like portals of governments, agencies and survey programmes), \"not shareable\" (data is not shareable), \"no data generated\" (the study produced no datasets). NA if the paper has no data availability statement, or if its statement fits none of the six levels."
     },
     {
       "@type": "PropertyValue",
       "name": "ploswater.das_repo_url",
-      "description": "Website urls and dataset DOIs mentioned in the data availability statement separated by a semicolon when there are multiple"
+      "description": "Website urls and dataset DOIs mentioned in the data availability statement, whether or not the place counts as a data repository (see das_type), separated by a semicolon when there are multiple"
     },
     {
       "@type": "PropertyValue",
       "name": "ploswater.das_repo_name",
-      "description": "Recognized data repositories behind das_repo_url (e.g. zenodo dryad figshare osf github dataverse) separated by a semicolon when there are multiple"
+      "description": "Platforms recognized behind das_repo_url (e.g. zenodo dryad figshare osf github dataverse), whether or not the platform counts as a data repository (see das_type), separated by a semicolon when there are multiple"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "ploswater.accessible_data_url",
+      "description": "Link behind the button \"Accessible Data\" on the article page of the journal, read from the page on the date in data-raw/ploswater-accessible-data.csv. Missing when the article page has no button. The button marks a link to a place online; it does not say that the data of the study are there"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "ploswater.accessible_data_in_das",
+      "description": "Whether accessible_data_url appears in the data availability statement (das). A link with a DOI is compared as a DOI and a link to an NCBI BioProject by its accession. Missing when the article page has no button"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "ploswater.code_type",
+      "description": "Whether and where the article shares analysis code, read from the data availability statement and the full text: in repository with DOI, on hosting platform, in supplement, on request, nothing stated. Where an article names several places, the most open one decides. \"nothing stated\" means that the article names no shared code; it does not say that no code exists"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "ploswater.code_url",
+      "description": "Link in the sentence that sets code_type. Missing when the sentence gives no link and when code_type is \"nothing stated\""
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "ploswater.code_source",
+      "description": "Where the article names the shared code: statement (the data availability statement), text (the full text or the supplementary files), or both. Missing when code_type is \"nothing stated\""
     },
     {
       "@type": "PropertyValue",
@@ -482,96 +428,6 @@
       "@type": "PropertyValue",
       "name": "ploswater.publication_date",
       "description": "Date of publication (ISO 8601)"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "datapapers.paperid",
-      "description": "ID number of the paper within this dataset"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "datapapers.doi",
-      "description": "DOI of the data paper"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "datapapers.paper_url",
-      "description": "Official url of the paper (DOI resolver link)"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "datapapers.url_source",
-      "description": "Publisher website of the paper"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "datapapers.journal",
-      "description": "Full name of the journal"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "datapapers.title",
-      "description": "Title of the paper"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "datapapers.published_year",
-      "description": "Year of publication"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "datapapers.num_authors",
-      "description": "Number of the authors"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "datapapers.first_author_name",
-      "description": "Name of the first author"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "datapapers.first_author_affiliation",
-      "description": "Academic affiliation of the first author"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "datapapers.first_author_affiliation_country",
-      "description": "Country of the first author parsed from first_author_affiliation variable encoded with United Nations names"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "datapapers.data_repo_url",
-      "description": "Website urls of the repository holding the dataset the paper describes separated by a semicolon when there are multiple"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "datapapers.data_repo",
-      "description": "Name of the data repository (e.g. Zenodo Dryad Figshare OSF Dataverse) parsed from data_repo_url"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "datapapers.license",
-      "description": "License url of the paper from Crossref metadata"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "datapapers.related_paper_doi",
-      "description": "DOI of a linked research article if any separated by a semicolon when there are multiple"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "datapapers.abstract",
-      "description": "Abstract of the paper as provided by the metadata source"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "datapapers.query_term",
-      "description": "WASH search term(s) that retrieved the paper separated by a semicolon"
-    },
-    {
-      "@type": "PropertyValue",
-      "name": "datapapers.retrieval_date",
-      "description": "Date the paper metadata was harvested from the API"
     },
     {
       "@type": "PropertyValue",
@@ -627,6 +483,11 @@
       "@type": "PropertyValue",
       "name": "ws.supp_url",
       "description": "Website urls of the supplementary materials separated by a semicolon when there are multiple"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "ws.supp_has_data_file",
+      "description": "Whether the supplementary materials include a data file, judged by file type (xlsx, xls, ods, csv, tsv, dta, sav, rds, rda, json, xml, txt, asc, dat, kml, shp, nc, zip, gz, rar, 7z): TRUE when at least one file has such a type, FALSE when the paper has supplementary materials and none has, missing when the paper has no supplementary materials. The variable does not say what a file holds"
     },
     {
       "@type": "PropertyValue",
@@ -686,12 +547,12 @@
     {
       "@type": "PropertyValue",
       "name": "ws.das_type",
-      "description": "Type of the data availability statement including \"in paper\"(data in full paper scope like supplementary material or appendix or main content) \"on request\"(data available on request to the authors) \"available in online repository\"(data is shared in a public online repository) \"not shareable\"(data is not shareable). NA if it does not have a data availability statement."
+      "description": "Type of the data availability statement, one of six levels: \"in paper\" (data in full paper scope like supplementary material or appendix or main content), \"on request\" (data available on request to the authors), \"available in online repository\" (the authors deposited the data of the study in a data repository), \"available online outside a repository\" (data are online in a place that is no such deposit, which covers the authors' own data outside a data repository, like a code hosting platform or a file sharing link, and public third party sources the authors did not deposit to, like portals of governments, agencies and survey programmes), \"not shareable\" (data is not shareable), \"no data generated\" (the study produced no datasets). NA if the paper has no data availability statement, or if its statement fits none of the six levels."
     },
     {
       "@type": "PropertyValue",
       "name": "ws.das_repo_url",
-      "description": "Website urls of the data if the relevant data of the paper is shared on a public repository separated by a semicolon when there are multiple"
+      "description": "Website urls of the data named in the data availability statement, whether or not the place counts as a data repository (see das_type), separated by a semicolon when there are multiple"
     },
     {
       "@type": "PropertyValue",
@@ -765,6 +626,11 @@
     },
     {
       "@type": "PropertyValue",
+      "name": "jwh.supp_has_data_file",
+      "description": "Whether the supplementary materials include a data file, judged by file type (xlsx, xls, ods, csv, tsv, dta, sav, rds, rda, json, xml, txt, asc, dat, kml, shp, nc, zip, gz, rar, 7z): TRUE when at least one file has such a type, FALSE when the paper has supplementary materials and none has, missing when the paper has no supplementary materials. The variable does not say what a file holds"
+    },
+    {
+      "@type": "PropertyValue",
       "name": "jwh.num_authors",
       "description": "Number of the authors"
     },
@@ -821,12 +687,12 @@
     {
       "@type": "PropertyValue",
       "name": "jwh.das_type",
-      "description": "Type of the data availability statement including \"in paper\"(data in full paper scope like supplementary material or appendix or main content) \"on request\"(data available on request to the authors) \"available in online repository\"(data is shared in a public online repository) \"not shareable\"(data is not shareable). NA if it does not have a data availability statement."
+      "description": "Type of the data availability statement, one of six levels: \"in paper\" (data in full paper scope like supplementary material or appendix or main content), \"on request\" (data available on request to the authors), \"available in online repository\" (the authors deposited the data of the study in a data repository), \"available online outside a repository\" (data are online in a place that is no such deposit, which covers the authors' own data outside a data repository, like a code hosting platform or a file sharing link, and public third party sources the authors did not deposit to, like portals of governments, agencies and survey programmes), \"not shareable\" (data is not shareable), \"no data generated\" (the study produced no datasets). NA if the paper has no data availability statement, or if its statement fits none of the six levels."
     },
     {
       "@type": "PropertyValue",
       "name": "jwh.das_repo_url",
-      "description": "Website urls of the data if the relevant data of the paper is shared on a public repository separated by a semicolon when there are multiple"
+      "description": "Website urls of the data named in the data availability statement, whether or not the place counts as a data repository (see das_type), separated by a semicolon when there are multiple"
     },
     {
       "@type": "PropertyValue",
@@ -900,6 +766,11 @@
     },
     {
       "@type": "PropertyValue",
+      "name": "aqua.supp_has_data_file",
+      "description": "Whether the supplementary materials include a data file, judged by file type (xlsx, xls, ods, csv, tsv, dta, sav, rds, rda, json, xml, txt, asc, dat, kml, shp, nc, zip, gz, rar, 7z): TRUE when at least one file has such a type, FALSE when the paper has supplementary materials and none has, missing when the paper has no supplementary materials. The variable does not say what a file holds"
+    },
+    {
+      "@type": "PropertyValue",
       "name": "aqua.num_authors",
       "description": "Number of the authors"
     },
@@ -956,12 +827,12 @@
     {
       "@type": "PropertyValue",
       "name": "aqua.das_type",
-      "description": "Type of the data availability statement including \"in paper\"(data in full paper scope like supplementary material or appendix or main content) \"on request\"(data available on request to the authors) \"available in online repository\"(data is shared in a public online repository) \"not shareable\"(data is not shareable). NA if it does not have a data availability statement."
+      "description": "Type of the data availability statement, one of six levels: \"in paper\" (data in full paper scope like supplementary material or appendix or main content), \"on request\" (data available on request to the authors), \"available in online repository\" (the authors deposited the data of the study in a data repository), \"available online outside a repository\" (data are online in a place that is no such deposit, which covers the authors' own data outside a data repository, like a code hosting platform or a file sharing link, and public third party sources the authors did not deposit to, like portals of governments, agencies and survey programmes), \"not shareable\" (data is not shareable), \"no data generated\" (the study produced no datasets). NA if the paper has no data availability statement, or if its statement fits none of the six levels."
     },
     {
       "@type": "PropertyValue",
       "name": "aqua.das_repo_url",
-      "description": "Website urls of the data if the relevant data of the paper is shared on a public repository separated by a semicolon when there are multiple"
+      "description": "Website urls of the data named in the data availability statement, whether or not the place counts as a data repository (see das_type), separated by a semicolon when there are multiple"
     },
     {
       "@type": "PropertyValue",
@@ -984,85 +855,61 @@
       "@type": "DataDownload",
       "name": "aqua.csv",
       "encodingFormat": "text/csv",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/main/inst/extdata/aqua.csv"
+      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/v1.0.0/inst/extdata/aqua.csv"
     },
     {
       "@type": "DataDownload",
       "name": "aqua.xlsx",
       "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/main/inst/extdata/aqua.xlsx"
-    },
-    {
-      "@type": "DataDownload",
-      "name": "datapapers.csv",
-      "encodingFormat": "text/csv",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/main/inst/extdata/datapapers.csv"
-    },
-    {
-      "@type": "DataDownload",
-      "name": "datapapers.xlsx",
-      "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/main/inst/extdata/datapapers.xlsx"
+      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/v1.0.0/inst/extdata/aqua.xlsx"
     },
     {
       "@type": "DataDownload",
       "name": "jwh.csv",
       "encodingFormat": "text/csv",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/main/inst/extdata/jwh.csv"
+      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/v1.0.0/inst/extdata/jwh.csv"
     },
     {
       "@type": "DataDownload",
       "name": "jwh.xlsx",
       "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/main/inst/extdata/jwh.xlsx"
+      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/v1.0.0/inst/extdata/jwh.xlsx"
     },
     {
       "@type": "DataDownload",
       "name": "ploswater.csv",
       "encodingFormat": "text/csv",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/main/inst/extdata/ploswater.csv"
+      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/v1.0.0/inst/extdata/ploswater.csv"
     },
     {
       "@type": "DataDownload",
       "name": "ploswater.xlsx",
       "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/main/inst/extdata/ploswater.xlsx"
-    },
-    {
-      "@type": "DataDownload",
-      "name": "uncnewsletter.csv",
-      "encodingFormat": "text/csv",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/main/inst/extdata/uncnewsletter.csv"
-    },
-    {
-      "@type": "DataDownload",
-      "name": "uncnewsletter.xlsx",
-      "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/main/inst/extdata/uncnewsletter.xlsx"
+      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/v1.0.0/inst/extdata/ploswater.xlsx"
     },
     {
       "@type": "DataDownload",
       "name": "washdev.csv",
       "encodingFormat": "text/csv",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/main/inst/extdata/washdev.csv"
+      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/v1.0.0/inst/extdata/washdev.csv"
     },
     {
       "@type": "DataDownload",
       "name": "washdev.xlsx",
       "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/main/inst/extdata/washdev.xlsx"
+      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/v1.0.0/inst/extdata/washdev.xlsx"
     },
     {
       "@type": "DataDownload",
       "name": "ws.csv",
       "encodingFormat": "text/csv",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/main/inst/extdata/ws.csv"
+      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/v1.0.0/inst/extdata/ws.csv"
     },
     {
       "@type": "DataDownload",
       "name": "ws.xlsx",
       "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/main/inst/extdata/ws.xlsx"
+      "contentUrl": "https://raw.githubusercontent.com/openwashdata/washopenresearch/v1.0.0/inst/extdata/ws.xlsx"
     }
   ]
 }
@@ -1074,7 +921,7 @@
 
     <a class="navbar-brand me-2" href="index.html">washopenresearch</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -1101,7 +948,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="logo.png" class="logo" alt=""><h1>NA</h1>
-      <small class="dont-index">Source: <a href="https://github.com/openwashdata/washopenresearch/blob/v0.6.0/LICENSE.md" class="external-link"><code>LICENSE.md</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/openwashdata/washopenresearch/blob/main/LICENSE.md" class="external-link"><code>LICENSE.md</code></a></small>
     </div>
 
 
@@ -1240,7 +1087,7 @@
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Crafted by Mian Zhong. Published by <a href="https://openwashdata.org" class="external-link">openwashdata</a>, a project of <a href="https://ghe.ethz.ch/" class="external-link">Global Health Engineering</a> at ETH Zurich.</p>
+  <p>Crafted by Lars Schöbitz. Published by <a href="https://openwashdata.org" class="external-link">openwashdata</a>, a project of <a href="https://ghe.ethz.ch/" class="external-link">Global Health Engineering</a> at ETH Zurich.</p>
 </div>
 
 <div class="pkgdown-footer-right">

@@ -65,6 +65,15 @@ ploswater
   there are multiple. These links are stable download endpoints, they do
   not expire.
 
+- supp_has_data_file:
+
+  Whether the supplementary materials include a data file, judged by
+  file type (xlsx, xls, ods, csv, tsv, dta, sav, rds, rda, json, xml,
+  txt, asc, dat, kml, shp, nc, zip, gz, rar, 7z): TRUE when at least one
+  file has such a type, FALSE when the paper has supplementary materials
+  and none has, missing when the paper has no supplementary materials.
+  The variable does not say what a file holds
+
 - num_authors:
 
   Number of the authors
@@ -114,24 +123,67 @@ ploswater
 
 - das_type:
 
-  Type of the data availability statement including available in online
-  repository(data is shared in a public online repository) in paper(data
-  in full paper scope like supplementary material or appendix or main
-  content) on request(data available on request to the authors) not
-  shareable(data is not shareable) no data generated(the study produced
-  no datasets). NA if it does not have a data availability statement or
-  no classification rule matched.
+  Type of the data availability statement, one of six levels: "in paper"
+  (data in full paper scope like supplementary material or appendix or
+  main content), "on request" (data available on request to the
+  authors), "available in online repository" (the authors deposited the
+  data of the study in a data repository), "available online outside a
+  repository" (data are online in a place that is no such deposit, which
+  covers the authors' own data outside a data repository, like a code
+  hosting platform or a file sharing link, and public third party
+  sources the authors did not deposit to, like portals of governments,
+  agencies and survey programmes), "not shareable" (data is not
+  shareable), "no data generated" (the study produced no datasets). NA
+  if the paper has no data availability statement, or if its statement
+  fits none of the six levels.
 
 - das_repo_url:
 
   Website urls and dataset DOIs mentioned in the data availability
-  statement, separated by "; " when there are multiple
+  statement, whether or not the place counts as a data repository (see
+  das_type), separated by "; " when there are multiple
 
 - das_repo_name:
 
-  Recognized data repositories behind das_repo_url (e.g. zenodo, dryad,
-  figshare, osf, github, dataverse), separated by "; " when there are
+  Platforms recognized behind das_repo_url (e.g. zenodo, dryad,
+  figshare, osf, github, dataverse), whether or not the platform counts
+  as a data repository (see das_type), separated by "; " when there are
   multiple
+
+- accessible_data_url:
+
+  Link behind the button "Accessible Data" on the article page of the
+  journal, read from the page on the date in
+  data-raw/ploswater-accessible-data.csv. Missing when the article page
+  has no button. The button marks a link to a place online; it does not
+  say that the data of the study are there
+
+- accessible_data_in_das:
+
+  Whether accessible_data_url appears in the data availability statement
+  (das). A link with a DOI is compared as a DOI and a link to an NCBI
+  BioProject by its accession. Missing when the article page has no
+  button
+
+- code_type:
+
+  Whether and where the article shares analysis code, read from the data
+  availability statement and the full text: in repository with DOI, on
+  hosting platform, in supplement, on request, nothing stated. Where an
+  article names several places, the most open one decides. "nothing
+  stated" means that the article names no shared code; it does not say
+  that no code exists
+
+- code_url:
+
+  Link in the sentence that sets code_type. Missing when the sentence
+  gives no link and when code_type is "nothing stated"
+
+- code_source:
+
+  Where the article names the shared code: statement (the data
+  availability statement), text (the full text or the supplementary
+  files), or both. Missing when code_type is "nothing stated"
 
 - keywords:
 

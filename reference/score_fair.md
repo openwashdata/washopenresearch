@@ -18,9 +18,9 @@ score_fair(data)
 - data:
 
   A data frame with the columns `has_das`, `das_type`, `das_repo_url`,
-  `das_repo_name`, and `supp_file_type`. The washdev, uncnewsletter, and
-  ploswater datasets all carry these. `das_repo_name` is optional; when
-  absent, the repository signal falls back to `das_repo_url`.
+  `das_repo_name`, and `supp_file_type`. The washdev and ploswater
+  datasets carry these. `das_repo_name` is optional; when absent, the
+  repository signal falls back to `das_repo_url`.
 
 ## Value
 
@@ -90,5 +90,5 @@ scored <- score_fair(ploswater)
 table(scored$fair_total)
 #> 
 #>   0   2   3   4   5   6   7   8 
-#> 105  12  30  49 147  54  81   3 
+#> 108  10  35  40 152  48  90   3 
 ```

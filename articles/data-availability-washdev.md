@@ -37,7 +37,7 @@ washdev_2023 <- washdev |>
 ```
 
 Using the dataset `washdev` from the `washopenresearch` data package,
-this example investigates the “Data Availability Statement” from 933
+this example investigates the “Data Availability Statement” from 932
 articles published in the Journal of Water, Sanitation and Hygiene for
 Development from 2011 to 2023.
 
@@ -66,22 +66,26 @@ grant only personal, non-commercial use and set no open license on the
 datasets it indexes.
 
 The platforms exist, but WASH authors rarely point to them. We searched
-the data availability statements of 1,782 papers in this package (the
-`washdev`, `uncnewsletter`, and `ploswater` datasets) for mentions of
-thirteen WASH data platforms. Neither mWater nor Project W appears once.
-The platforms that do appear are the large household-survey programmes
-and general repositories that are not WASH-specific: the Demographic and
-Health Surveys (twelve papers), the Humanitarian Data Exchange (three
-papers), and the Multiple Indicator Cluster Surveys (two papers). So
-when WASH authors do share data through a platform, they reach for a
-general one rather than a sector platform. The eight standalone WASH
-data papers in the `datapapers` dataset tell the same story: seven
-deposit their datasets in general repositories (GBIF, IEEE DataPort,
-Figshare, Dryad, NCBI, Zenodo), one shares its data only in the article
-tables, and none uses a sector platform, even though these papers exist
-for no other reason than to publish a dataset. The sector built mWater
-and Project W to hold WASH data, and the published record so far routes
-around both. That gap is the missed opportunity this article is about.
+the data availability statements of 1,782 papers in version 0.3.0 of
+this package (the `washdev`, `uncnewsletter`, and `ploswater` datasets)
+for mentions of thirteen WASH data platforms. Neither mWater nor Project
+W appears once. The platforms that do appear are the large
+household-survey programmes and general repositories that are not
+WASH-specific: the Demographic and Health Surveys (twelve papers), the
+Humanitarian Data Exchange (three papers), and the Multiple Indicator
+Cluster Surveys (two papers). So when WASH authors do share data through
+a platform, they reach for a general one rather than a sector platform.
+The eight standalone WASH data papers in the `datapapers` dataset of
+that version tell the same story: seven deposit their datasets in
+general repositories (GBIF, IEEE DataPort, Figshare, Dryad, NCBI,
+Zenodo), one shares its data only in the article tables, and none uses a
+sector platform, even though these papers exist for no other reason than
+to publish a dataset. The sector built mWater and Project W to hold WASH
+data, and the published record so far routes around both. That gap is
+the missed opportunity this article is about. The `uncnewsletter` and
+`datapapers` datasets are no longer part of the package; [version
+0.6.0](https://github.com/openwashdata/washopenresearch/releases/tag/v0.6.0)
+is the last one that holds them.
 
 ## How is WASH research data available in the journal?
 
@@ -99,8 +103,8 @@ analysis.
 ``` r
 
 glimpse(washdev_2023)
-#> Rows: 933
-#> Columns: 27
+#> Rows: 932
+#> Columns: 28
 #> $ paperid                                   <int> 28742, 28745, 28743, 28744, …
 #> $ volume                                    <int> 1, 1, 1, 1, 1, 1, 1, 1, 1, 1…
 #> $ issue                                     <int> 1, 1, 1, 1, 1, 1, 1, 2, 2, 2…
@@ -112,6 +116,7 @@ glimpse(washdev_2023)
 #> $ num_supp                                  <int> 0, 0, 0, 1, 0, 0, 0, 0, 0, 0…
 #> $ supp_file_type                            <chr> NA, NA, NA, "pdf", NA, NA, N…
 #> $ supp_url                                  <chr> NA, NA, NA, "https://doi.org…
+#> $ supp_has_data_file                        <lgl> NA, NA, NA, FALSE, NA, NA, N…
 #> $ num_authors                               <int> 6, 5, 6, 2, 2, 2, 3, 2, 3, 8…
 #> $ first_author_name                         <chr> "Jamie Bartram", "E. Kvarnst…
 #> $ first_author_affiliation                  <chr> "Journal of Water, Sanitatio…
@@ -163,14 +168,16 @@ policy year.
 washdev_das_type_n <- washdev_das_type |> 
     count(das_policy, das_type) 
 washdev_das_type_n
-#> # A tibble: 5 × 3
-#>   das_policy    das_type                           n
-#>   <chr>         <chr>                          <int>
-#> 1 2020 or later available in online repository    27
-#> 2 2020 or later available in paper               219
-#> 3 2020 or later available on request              64
-#> 4 2020 or later missing                           60
-#> 5 pre-2020      missing                          563
+#> # A tibble: 7 × 3
+#>   das_policy    das_type                                  n
+#>   <chr>         <chr>                                 <int>
+#> 1 2020 or later available in online repository           13
+#> 2 2020 or later available in paper                      225
+#> 3 2020 or later available on request                      2
+#> 4 2020 or later available online outside a repository    14
+#> 5 2020 or later missing                                  53
+#> 6 2020 or later not shareable                            62
+#> 7 pre-2020      missing                                 563
 ```
 
 ### 2. Visualization on Data Availability Statement Types
@@ -235,8 +242,8 @@ fig_das_type
   or later, when a policy was introduced that requires authors to select
   one of the three data availability statements
 
-- After that policy was introduced, we still found 16% of papers without
-  a data availability statement, while 59% of articles stated that data
+- After that policy was introduced, we still found 14% of papers without
+  a data availability statement, while 61% of articles stated that data
   was available in the paper, which could also be as supplementary
   material
 
@@ -273,26 +280,20 @@ washdev_supp_file_type_n <- washdev_das_type |>
     )) |>
     count(das_type, supp_file_type) 
 washdev_supp_file_type_n
-#> # A tibble: 17 × 3
+#> # A tibble: 22 × 3
 #>    das_type                       supp_file_type     n
 #>    <chr>                          <chr>          <int>
-#>  1 available in online repository docx              21
-#>  2 available in online repository missing            8
+#>  1 available in online repository docx              13
+#>  2 available in online repository missing            2
 #>  3 available in online repository pdf                2
-#>  4 available in online repository xlsx               2
+#>  4 available in online repository xlsx               1
 #>  5 available in paper             docx              84
-#>  6 available in paper             missing          126
-#>  7 available in paper             pdf                7
-#>  8 available in paper             png                1
-#>  9 available in paper             pptx               4
-#> 10 available in paper             xlsx              22
-#> 11 available on request           docx              33
-#> 12 available on request           missing           29
-#> 13 available on request           pdf                2
-#> 14 missing                        docx              12
-#> 15 missing                        docx, xlsx         4
-#> 16 missing                        missing           42
-#> 17 missing                        pdf                3
+#>  6 available in paper             docx, xlsx         4
+#>  7 available in paper             missing          127
+#>  8 available in paper             pdf                8
+#>  9 available in paper             png                1
+#> 10 available in paper             pptx               4
+#> # ℹ 12 more rows
 ```
 
 ### 2. Summary on Supplementary Material File Types
@@ -330,8 +331,8 @@ tbl_supp_type |>
 |----------------------------------------|-----|------|
 | Articles published 2020 or later       |     |      |
 | file type                              | n¹  | %    |
-| missing                                | 205 | 51.0 |
-| docx                                   | 150 | 37.3 |
+| missing                                | 204 | 50.9 |
+| docx                                   | 150 | 37.4 |
 | xlsx                                   | 24  | 6.0  |
 | pdf                                    | 14  | 3.5  |
 | docx, xlsx                             | 4   | 1.0  |

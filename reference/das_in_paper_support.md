@@ -21,9 +21,8 @@ das_in_paper_support(data)
 
   A data frame with the columns `das_type` and `supp_file_type`.
   `is_supp`, `num_supp`, and `supp_url` are used when present to detect
-  supplements with an unknown format. The washdev, uncnewsletter, and
-  ploswater datasets and the IWA journal snapshots in `data-raw/` all
-  carry these.
+  supplements with an unknown format. The washdev and ploswater datasets
+  and the IWA journal snapshots in `data-raw/` all carry these.
 
 ## Value
 
@@ -53,6 +52,10 @@ data, using the same format tiers as
 - `"no supplement"`: nothing is attached; the claim rests entirely on
   the printed tables and figures.
 
+The class `"structured supplement"` holds documents (docx, doc) and
+tables (xlsx, xls) alike. The variable `supp_has_data_file` of every
+dataset tells them apart.
+
 The classification is structural: it says where the claimed data could
 be, not whether it is actually there. Verifying the content of printed
 tables and supplement files is the follow-up work in issue \#47.
@@ -63,8 +66,8 @@ tables and supplement files is the follow-up work in issue \#47.
 classified <- das_in_paper_support(washdev)
 table(classified$das_in_paper_support, useNA = "ifany")
 #> 
-#>           no supplement   structured supplement unstructured supplement 
-#>                     213                     140                      12 
-#>                    <NA> 
-#>                     809 
+#>           no supplement         open supplement   structured supplement 
+#>                     214                       1                     144 
+#> unstructured supplement                    <NA> 
+#>                      13                     801 
 ```

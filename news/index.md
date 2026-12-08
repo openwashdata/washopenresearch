@@ -1,5 +1,360 @@
 # Changelog
 
+## washopenresearch 1.0.0
+
+Version 1.0.0 holds five datasets, each a whole journal: `washdev`,
+`ws`, `jwh`, `aqua` and `ploswater`. The two small datasets
+`uncnewsletter` and `datapapers` were removed, and version 0.6.0 is the
+last version that holds them. `das_type` has one set of six levels in
+every dataset, and “available in online repository” now means a deposit
+by the authors in a data repository. The monthly update of December 2026
+adds 5 articles to `ploswater`. Access to the four IWA journals
+(`washdev`, `ws`, `jwh`, `aqua`) is still open. iwaponline.com refuses
+the client of this project since it identifies itself, the project does
+not fetch with a false user agent, and a request to IWA Publishing for
+access is in preparation. Until access is settled, these four datasets
+hold the journal issues of version 0.5.0, and Water Supply volume 3,
+issue 4 stays missing from `ws`.
+
+### Coverage
+
+| Dataset | Updates | Articles | Years | Latest issue |
+|----|----|---:|----|----|
+| `washdev` | on hold | 1,173 | 2011 to 2026 | Vol. 16 Issue 6 |
+| `ws` | on hold | 4,884 | 2001 to 2026 | Vol. 26 Issue 6 |
+| `jwh` | on hold | 2,013 | 2003 to 2026 | Vol. 24 Issue 6 |
+| `aqua` | on hold | 1,819 | 1998 to 2026 | Vol. 75 Issue 6 |
+| `ploswater` | monthly | 486 | 2022 to 2026 | Vol. 5 Issue 12, published up to 2026-12-02 |
+
+What the update command added, from `data-raw/update-log.csv`:
+
+| Date       | Journal     | Issues added | Articles added | Finished |
+|------------|-------------|-------------:|---------------:|----------|
+| 2026-12-03 | `ploswater` |            1 |              5 | yes      |
+
+### Breaking changes
+
+- The datasets `uncnewsletter` (173 articles) and `datapapers` (8
+  articles) were removed from the package. Version 0.6.0 is the last
+  version that holds them:
+  <https://github.com/openwashdata/washopenresearch/releases/tag/v0.6.0>.
+  That release keeps both datasets, their CSV and XLSX exports, their
+  raw inputs and the code that built them. The package now holds the
+  five whole journal datasets `washdev`, `ws`, `jwh`, `aqua` and
+  `ploswater`. These five did not change with the removal.
+
+- Removed with the two datasets: their help pages, their rows in the
+  data dictionary, their sections and examples in the README, their raw
+  inputs, sheets and scripts in `data-raw/`, and the rule of the
+  validation gate that fixed their row counts.
+
+- `das_type` has the same six levels in every dataset, in the same
+  order: “in paper”, “on request”, “available in online repository”,
+  “available online outside a repository”, “not shareable” and “no data
+  generated”. Up to version 0.6.0 the four IWA datasets declared only
+  the levels that occurred, and a statement that no rule mapped kept its
+  full text as a level of its own (`levels(ws$das_type)` had 30 values).
+  A statement that fits none of the six levels now has a missing
+  `das_type`, and its text is in `das`. No row count and no other column
+  changed.
+
+- “available in online repository” has a strict meaning from this
+  version on: the authors deposited the data of the study in a data
+  repository (for example Zenodo, figshare, Dryad, OSF, a Dataverse,
+  HydroShare, a sequence archive or an institutional data repository).
+  The hosts, DOI prefixes and repository names that count are listed in
+  `data-raw/data-repositories.csv`. A registration at
+  <https://www.re3data.org> is evidence for a row of that list and is
+  not the rule, because re3data also lists GitHub and portals of
+  agencies.
+
+- The new level “available online outside a repository” takes two kinds
+  of statements: the authors’ own data outside a data repository (GitHub
+  or a similar platform alone, a file sharing link), and public third
+  party sources the authors did not deposit to (portals of governments,
+  agencies and survey programmes). Up to version 0.6.0 such statements
+  had “available in online repository”.
+
+- A statement that consists of the standard sentence of IWA Publishing
+  “All relevant data are available from an online repository or
+  repositories” and names no place keeps “available in online
+  repository” (26 statements). `das_type` records what the statement
+  says.
+
+- Of the 390 statements that had “available in online repository”, 216
+  keep it and 174 move:
+
+  | Dataset | Keep the level | To “available online outside a repository” | To “in paper” | To “on request” | To “not shareable” | To “no data generated” | To no level |
+  |----|---:|---:|---:|---:|---:|---:|---:|
+  | `washdev` | 19 | 24 | 0 | 0 | 0 | 0 | 1 |
+  | `ws` | 25 | 43 | 0 | 0 | 0 | 1 | 2 |
+  | `jwh` | 26 | 21 | 0 | 0 | 1 | 0 | 2 |
+  | `aqua` | 7 | 11 | 0 | 0 | 0 | 0 | 1 |
+  | `ploswater` | 139 | 48 | 6 | 5 | 4 | 1 | 3 |
+  | Total | 216 | 147 | 6 | 5 | 5 | 2 | 9 |
+
+  In `ploswater` a statement with a link no longer gets the repository
+  level for the link alone. Four statements moved the other way, to
+  “available in online repository”. Three had “in paper”: one in `jwh`
+  (the standard sentence on data in the paper, followed by a deposit
+  under a DOI), one in `aqua` (the same sentence, followed by sequence
+  files in the European Nucleotide Archive) and one in `ploswater` (a
+  submission to GenBank). One in `ws` had “on request” and names runoff
+  data on Zenodo.
+
+- A statement that places data of the study in more than one place has
+  the level of the most open place, in this order: “available in online
+  repository”, “available online outside a repository”, “in paper”, “on
+  request”, “not shareable”. A place counts when the statement says that
+  data of the study are there. Code, model files, presentations, the
+  contact page of a review board and a form for access do not count. The
+  rules cannot tell a link to data from a link to code, so these
+  statements are decided in the decision sheets, each with its reason.
+  The maintainer set the rule on 7 December 2026, and 15 statements
+  changed their level for it: 12 to “available online outside a
+  repository”, 2 to “available in online repository” and 1 to “in
+  paper”.
+
+- The standard sentence of IWA Publishing “Data cannot be made publicly
+  available; readers should contact the corresponding author for
+  details.” is now “not shareable”. It was “on request” up to version
+  0.6.0. The sentence says the data cannot be shared and offers none.
+  600 statements change: 122 in `washdev`, 288 in `ws`, 99 in `jwh` and
+  91 in `aqua`. A statement that adds an offer of data to the sentence
+  stays “on request”.
+
+- `das_type` before and after these three changes, for the articles with
+  a statement. “Before” is the dataset with every statement decided and
+  the meanings of version 0.6.0:
+
+  | Dataset |  | in paper | on request | available in online repository | available online outside a repository | not shareable | no data generated | No level fits |
+  |----|----|---:|---:|---:|---:|---:|---:|---:|
+  | `washdev` | before | 372 | 128 | 44 | 0 | 0 | 0 | 1 |
+  | `washdev` | after | 372 | 6 | 19 | 24 | 122 | 0 | 2 |
+  | `ws` | before | 1,239 | 311 | 71 | 0 | 0 | 1 | 1 |
+  | `ws` | after | 1,238 | 21 | 26 | 45 | 288 | 2 | 3 |
+  | `jwh` | before | 581 | 101 | 50 | 0 | 0 | 1 | 0 |
+  | `jwh` | after | 580 | 2 | 27 | 21 | 100 | 1 | 2 |
+  | `aqua` | before | 422 | 98 | 19 | 0 | 0 | 0 | 0 |
+  | `aqua` | after | 421 | 7 | 8 | 11 | 91 | 0 | 1 |
+  | `ploswater` | before | 143 | 4 | 206 | 0 | 11 | 4 | 3 |
+  | `ploswater` | after | 148 | 9 | 140 | 48 | 15 | 5 | 6 |
+
+### New data
+
+- `ploswater`: the monthly update of December 2026 adds 5 articles, 481
+  become 486. They were published between 11 November and 2 December
+  2026 in volume 5, issues 11 and 12 (4 research articles and 1
+  opinion). The update changed none of the 481 articles of version
+  0.6.0.
+- The four IWA journals (`washdev`, `ws`, `jwh`, `aqua`) were not
+  updated. They stay on hold, and their datasets hold the same articles
+  as in version 0.6.0.
+
+### New variable
+
+- `supp_has_data_file` (logical, in all five datasets, after `supp_url`)
+  says whether the supplementary materials of an article include a data
+  file. It is `TRUE` when at least one file type in `supp_file_type` is
+  a table (xlsx, xls, ods, csv, tsv), a format of statistics software
+  (dta, sav, rds, rda), structured text (json, xml, txt, asc, dat),
+  geodata (kml, shp, nc) or an archive (zip, gz, rar, 7z). It is `FALSE`
+  when the article has supplementary materials and none has such a type,
+  and missing when the article has no supplementary materials. The list
+  is stated once, in `supp_data_file_types()` in
+  `data-raw/pipeline/shared.R`.
+
+- The variable separates two cases that share the level “in paper”: a
+  statement backed by a data file in the supplement, and a statement
+  that rests on the manuscript or on documents alone. `das_type` still
+  says what the authors state. The variable reads file types only and
+  does not say what a file holds.
+
+  | Dataset | “in paper” | Supplement with a data file | Supplement without | No supplement |
+  |----|---:|---:|---:|---:|
+  | `washdev` | 372 | 22 | 136 | 214 |
+  | `ws` | 1,238 | 8 | 230 | 1,000 |
+  | `jwh` | 580 | 25 | 234 | 321 |
+  | `aqua` | 421 | 8 | 86 | 327 |
+  | `ploswater` | 148 | 71 | 63 | 14 |
+
+- [`das_in_paper_support()`](https://openwashdata.github.io/washopenresearch/reference/das_in_paper_support.md)
+  is unchanged. Its class “structured supplement” holds documents (docx,
+  doc) and tables alike; `supp_has_data_file` is the variable to tell
+  them apart.
+
+- `accessible_data_url` and `accessible_data_in_das` (in `ploswater`,
+  after `das_repo_name`) hold what the journal shows beside what the
+  authors state
+  ([\#99](https://github.com/openwashdata/washopenresearch/issues/99)).
+  Some article pages of PLOS Water carry a button “Accessible Data”.
+  `accessible_data_url` is the link behind it, read from the article
+  page of all 486 articles on 7 December 2026, and missing when the page
+  has no button. `accessible_data_in_das` says whether that link appears
+  in the data availability statement; a link with a DOI is compared as a
+  DOI and a link to an NCBI BioProject by its accession.
+
+  83 of the 371 research articles have the button and no article of
+  another type has it. Every one of the 83 links is named in the
+  statement. The links lead to DOIs (28), GitHub (26), OSF (14), NCBI
+  BioProject (10), Dryad (4) and figshare (1). The button marks a link
+  to a place online. It does not say that the data of the study are
+  there: 27 of the 83 articles have a `das_type` other than “available
+  in online repository”.
+
+  `data-raw/ploswater_accessible_data.R` reads the pages, one every 30
+  seconds as the robots file of the journal sets, into
+  `data-raw/ploswater-accessible-data.csv`. The build stops while an
+  article has no row there, so a missing link means “no button” and
+  never “not read”.
+
+- `code_type`, `code_url` and `code_source` (in `ploswater`, after
+  `accessible_data_in_das`) say whether an article shares analysis code,
+  and where
+  ([\#103](https://github.com/openwashdata/washopenresearch/issues/103)).
+  `code_type` has five levels: “in repository with DOI”, “on hosting
+  platform”, “in supplement”, “on request” and “nothing stated”. Where
+  an article names several places, the most open one decides, as for
+  `das_type`. `code_url` is the link in the sentence that sets the
+  level. `code_source` says where the article names the code: in the
+  data availability statement, in the text, or in both.
+
+  The values come from the full text. `data-raw/ploswater_fulltext.R`
+  reads the kept article XML and proposes level, link and source by
+  rule, from sentences that name code together with a place, and from
+  supplementary files that are code. `data-raw/ploswater-code-fixes.csv`
+  is the decision sheet; a decision replaces the proposal and carries a
+  reason. “nothing stated” means that the article names no shared code.
+  It does not say that no code exists. The variables are in `ploswater`
+  only, because only there the full text can be read. `ploswater` now
+  has 36 variables.
+
+  66 of the 486 articles name shared code: 33 in a repository with a
+  DOI, 25 on a hosting platform and 8 in the supplement; none offers
+  code on request. 65 of them are research articles (65 of 371). 38
+  articles name the code in the statement only, 13 in statement and
+  text, and 15 in the text only. The maintainer reviewed the 20
+  proposals that rested on the text alone on 8 December 2026 and set six
+  of them to “nothing stated”. The 51 proposals that rest on the
+  statement stand as the rules set them.
+
+  What the rules miss was checked on a random sample of 30 research
+  articles with “nothing stated”: every sentence that mentions code,
+  scripts, software or reproducibility was read. 28 name no shared code.
+  One names code in a data release that it cites without a link in the
+  sentence, and is now “in repository with DOI” by decision. One says
+  that its code is in a GitHub repository and gives no address, and
+  stays “nothing stated”. The check went by words; an article that
+  shares code without any of these words would escape it.
+
+### Changes
+
+- The title and the description of the package follow the data paper
+  that describes version 1.0.0
+  ([\#101](https://github.com/openwashdata/washopenresearch/issues/101)).
+  The title is “How FAIR is WASH? Dataset on data sharing practices in
+  the water sanitation and hygiene sector”. The keywords are those of
+  the paper, and every author carries the affiliation Global Health
+  Engineering, ETH Zürich. `DESCRIPTION`, `CITATION.cff`,
+  `inst/CITATION`, `.zenodo.json`, the README and the metadata of the
+  package site say the same.
+
+- `das_type`: every statement that no rule maps is now decided row by
+  row in a decision sheet per dataset,
+  `data-raw/<dataset>-das-fixes.csv` (`paperid` or `doi`, `das_type`,
+  `reason`). The sheets of `washdev`, `ws`, `jwh` and `aqua` are new,
+  and the sheet of `ploswater` gains 15 rows. 78 values of `das_type`
+  changed:
+
+  | Dataset | Values changed | Statement text to a level | Statement text to missing | Missing to a level |
+  |----|---:|---:|---:|---:|
+  | `washdev` | 14 | 6 | 1 | 7 |
+  | `ws` | 27 | 26 | 1 | 0 |
+  | `jwh` | 16 | 16 | 0 | 0 |
+  | `aqua` | 10 | 10 | 0 | 0 |
+  | `ploswater` | 11 | 0 | 0 | 11 |
+
+  These 78 values are the step from statement texts to levels. The
+  tables under “Breaking changes” show `das_type` after it (“before”)
+  and after the change of the levels (“after”).
+
+- The decision sheets accept the reserved value `none`. It sets the
+  `das_type` of an article to missing where a rule gives a level and the
+  statement fits none, for example a statement whose only link leads to
+  an earlier publication (10 rows). An empty cell keeps the built value,
+  as before. 14 statements have no level, each decided so in a sheet.
+
+- Every row of the decision sheets and every verdict of
+  `data-raw/data-repositories.csv` that the build of 6 December set
+  without confirmation was read and decided by the maintainer on 7
+  December 2026. No row carries the mark “Not confirmed by the
+  maintainer.” any more.
+
+- `das_repo_url` and `das_repo_name` are unchanged. Their descriptions
+  now say that they hold the links and platform names found in the
+  statement, whether or not the place counts as a data repository.
+
+- The data dictionary and the help pages describe `das_type` with one
+  text for all five datasets. The validation gate stops a build in which
+  `das_type` is not a factor with exactly the six levels, or in which
+  the dictionary describes it in other words. The levels and their
+  meanings are stated once, in `das_type_meanings()` in
+  `data-raw/pipeline/shared.R`.
+
+- The review sheets `data-raw/<dataset>-das-review.csv` list a statement
+  only while it has no `das_type` and no row in the decision sheet. The
+  sheets of the IWA journals show the statement in a column `das`. All
+  five sheets are empty after this change.
+
+### Bug fixes
+
+- `washdev`: one article of volume 13, issue 12 was in the dataset
+  twice, and two rows held the title and the DOI of another article
+  ([\#100](https://github.com/openwashdata/washopenresearch/issues/100)).
+  Row 99226 was a second copy of article 99266 and is removed, so
+  `washdev` has 1,173 articles instead of 1,174. Row 99204 held the
+  title and the DOI of article 98932. It now has its own title,
+  “Healthcare facility water, sanitation, and hygiene service status and
+  barriers in Addis Ababa, Ethiopia”, and its own DOI,
+  10.2166/washdev.2023.217, as Crossref lists them. The correction is a
+  row in the new sheet `data-raw/washdev-record-fixes.csv`, and the
+  removal a row in `data-raw/removed-keys.csv`, each with its reason.
+  The tables above count the dataset without row 99226. The count of 78
+  changed values under “Changes” and the seven articles of the last item
+  below still include it.
+- The validation gate now stops a build in which a `doi` or a
+  `paper_url` appears on two rows, or in which a `paperid` differs from
+  the one in its iwaponline.com address
+  ([\#100](https://github.com/openwashdata/washopenresearch/issues/100)).
+  Up to now only the key of a dataset had to be unique (`paperid`, or
+  `doi` for `ploswater`), and no two datasets share a DOI. Three
+  editorial items appear in more than one IWA journal, each with a DOI
+  of its own, and stay as they are.
+- `ploswater`: attachments of the published peer review history were
+  counted as supplementary files
+  ([\#102](https://github.com/openwashdata/washopenresearch/issues/102)).
+  The article XML lists reviewer comments and responses to reviewers as
+  supplementary material of the review history, and the scraper took
+  them for files of the article. 143 articles had too many files in
+  `num_supp` and `supp_url`, and 18 articles marked as having
+  supplementary materials have none. The number of supplementary files
+  falls from 1,888 to 1,562 and the number of articles with
+  supplementary materials from 350 to 332.
+- `ploswater`: `supp_file_type` held words that are no file type, such
+  as “blue” or “weeks”
+  ([\#102](https://github.com/openwashdata/washopenresearch/issues/102)).
+  The type was read from the first bracket of a file’s caption. Now only
+  the bracket that closes the caption counts. Together with the fix
+  above, `supp_file_type` changes for 182 articles and
+  `supp_has_data_file` for 20: 18 become missing because the article has
+  no supplementary materials, and two become `TRUE`.
+- `washdev`: seven articles of volume 13, issue 12 (paperid 98803,
+  98841, 98932, 99074, 99077, 99204 and 99226) had a data availability
+  statement and no `das_type`. Their rows in the raw snapshot have an
+  empty raw `das_type`, and the build read that column only. The build
+  now reads the statement where the raw value is empty, and the seven
+  articles are “in paper”.
+
 ## washopenresearch 0.6.0
 
 The first monthly data update. It adds 47 articles to `ploswater`. The

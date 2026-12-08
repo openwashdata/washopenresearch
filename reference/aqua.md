@@ -65,6 +65,15 @@ aqua
   Website urls of the supplementary materials, separated by "; " when
   there are multiple
 
+- supp_has_data_file:
+
+  Whether the supplementary materials include a data file, judged by
+  file type (xlsx, xls, ods, csv, tsv, dta, sav, rds, rda, json, xml,
+  txt, asc, dat, kml, shp, nc, zip, gz, rar, 7z): TRUE when at least one
+  file has such a type, FALSE when the paper has supplementary materials
+  and none has, missing when the paper has no supplementary materials.
+  The variable does not say what a file holds
+
 - num_authors:
 
   Number of the authors
@@ -114,17 +123,25 @@ aqua
 
 - das_type:
 
-  Type of the data availability statement including in paper(data in
-  full paper scope like supplementary material or appendix or main
-  content) on request(data available on request to the authors)
-  available in online repository(data is shared in a public online
-  repository) not shareable(data is not shareable). NA if it does not
-  have a data availability statement.
+  Type of the data availability statement, one of six levels: "in paper"
+  (data in full paper scope like supplementary material or appendix or
+  main content), "on request" (data available on request to the
+  authors), "available in online repository" (the authors deposited the
+  data of the study in a data repository), "available online outside a
+  repository" (data are online in a place that is no such deposit, which
+  covers the authors' own data outside a data repository, like a code
+  hosting platform or a file sharing link, and public third party
+  sources the authors did not deposit to, like portals of governments,
+  agencies and survey programmes), "not shareable" (data is not
+  shareable), "no data generated" (the study produced no datasets). NA
+  if the paper has no data availability statement, or if its statement
+  fits none of the six levels.
 
 - das_repo_url:
 
-  Website urls of the data if the relevant data of the paper is shared
-  on a public repository, separated by "; " when there are multiple
+  Website urls of the data named in the data availability statement,
+  whether or not the place counts as a data repository (see das_type),
+  separated by "; " when there are multiple
 
 - keywords:
 
