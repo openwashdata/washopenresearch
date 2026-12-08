@@ -47,6 +47,12 @@
 }
 }
 }
+\source{
+PLOS, \url{https://journals.plos.org/water/}. Collected through the
+PLOS search API (\url{https://api.plos.org}) and the JATS XML of each
+article by \code{data-raw/ploswater.R}. \code{data-raw/update-log.csv} records the
+date of each update.
+}
 \usage{
 ploswater
 }

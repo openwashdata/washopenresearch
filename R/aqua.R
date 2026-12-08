@@ -37,6 +37,10 @@
 #'   \item{doi}{DOI of the paper. Collected by the R scraper; populated for every row}
 #' }
 #'
+#' @source IWA Publishing, <https://iwaponline.com/aqua>. Collected from the
+#'   article pages by `data-raw/iwa_scraping.R`. The site was last accessed
+#'   before 5 October 2026.
+#'
 #' @examples
 #' head(aqua)
 #'

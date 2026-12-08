@@ -39,6 +39,11 @@
 }
 }
 }
+\source{
+IWA Publishing, \url{https://iwaponline.com/jwh}. Collected from the
+article pages by \code{data-raw/iwa_scraping.R}. The site was last accessed
+before 5 October 2026.
+}
 \usage{
 jwh
 }

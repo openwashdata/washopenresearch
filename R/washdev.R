@@ -37,6 +37,10 @@
 #'   \item{doi}{DOI of the paper. Collected by the R scraper for recent articles and backfilled via Crossref for legacy rows (issue #20); NA where no Crossref match was found.}
 #' }
 #'
+#' @source IWA Publishing, <https://iwaponline.com/washdev>. Collected from the
+#'   article pages by `data-raw/iwa_scraping.R`. The site was last accessed
+#'   before 5 October 2026.
+#'
 #' @examples
 #' head(washdev)
 #'
