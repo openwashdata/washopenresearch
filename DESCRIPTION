@@ -45,3 +45,5 @@ Config/washr/community: This package is part of [openwashdata](https://openwashd
 Config/washr/version: 1.3.0
 Config/washr/brand: v1.1.0
 Config/washr/parent-organizations: Global Health Engineering <https://ghe.ethz.ch/>; Institute of Design, Materials and Fabrication <https://ror.org/03zqk4w67>; ETH Zurich <https://ror.org/05a28rw58>
+X-schema.org-spatialCoverage: Global
+X-schema.org-temporalCoverage: 1998-01-01/2026-12-02
