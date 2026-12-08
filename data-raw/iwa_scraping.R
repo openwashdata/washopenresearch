@@ -258,7 +258,8 @@ parse_author_card <- function(card) {
     } else {
       html_text(aff_node)
     }
-    aff <- redact_inline_emails(str_trim(aff))
+    # Phone and fax numbers after the affiliation never reach the snapshot
+    aff <- strip_affiliation_contact(redact_inline_emails(str_trim(aff)))
     country <- last(str_split_1(aff, ", "))
     country <- str_split_1(country, " Email")[1]
   } else {
@@ -332,8 +333,11 @@ parse_das <- function(page) {
       page, sprintf("div[data-section-parent-id='%s']", section_id)
     )
     if (node_exists(body)) {
-      # Credentials and addresses inside the statement never reach the snapshot
-      das_text <- redact_inline_emails(remove_credentials(str_trim(html_text(body))))
+      # Credentials, addresses and phone numbers inside the statement never
+      # reach the snapshot
+      das_text <- redact_phone_numbers(
+        redact_inline_emails(remove_credentials(str_trim(html_text(body))))
+      )
     }
   }
   das_type <- if (!is.na(das_text) && startsWith(das_text, DAS_ONLINE_BOILERPLATE)) {

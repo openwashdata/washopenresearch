@@ -69,7 +69,7 @@ data,ws.rda,issue,character,"Issue number of the journal, as text because combin
 data,ws.rda,paper_url,character,Official website url of the paper
 data,ws.rda,journal,character,Full name of the journal
 data,ws.rda,title,character,Title of the paper
-data,ws.rda,published_year,numeric,Year of publication
+data,ws.rda,published_year,integer,Year of publication
 data,ws.rda,is_supp,logical,Whether the paper has supplementary materials
 data,ws.rda,num_supp,integer,Number of supplementary material files
 data,ws.rda,supp_file_type,character,File types of the supplementary materials separated by a semicolon when there are multiple
@@ -97,7 +97,7 @@ data,jwh.rda,issue,character,"Issue number of the journal, as text because combi
 data,jwh.rda,paper_url,character,Official website url of the paper
 data,jwh.rda,journal,character,Full name of the journal
 data,jwh.rda,title,character,Title of the paper
-data,jwh.rda,published_year,numeric,Year of publication
+data,jwh.rda,published_year,integer,Year of publication
 data,jwh.rda,is_supp,logical,Whether the paper has supplementary materials
 data,jwh.rda,num_supp,integer,Number of supplementary material files
 data,jwh.rda,supp_file_type,character,File types of the supplementary materials separated by a semicolon when there are multiple
@@ -125,7 +125,7 @@ data,aqua.rda,issue,character,"Issue number of the journal, as text because comb
 data,aqua.rda,paper_url,character,Official website url of the paper
 data,aqua.rda,journal,character,Full name of the journal
 data,aqua.rda,title,character,Title of the paper
-data,aqua.rda,published_year,numeric,Year of publication
+data,aqua.rda,published_year,integer,Year of publication
 data,aqua.rda,is_supp,logical,Whether the paper has supplementary materials
 data,aqua.rda,num_supp,integer,Number of supplementary material files
 data,aqua.rda,supp_file_type,character,File types of the supplementary materials separated by a semicolon when there are multiple

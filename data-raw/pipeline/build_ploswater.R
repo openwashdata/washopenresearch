@@ -87,6 +87,7 @@ build_ploswater <- function(raw_file, das_fixes_file, repositories_file,
         to_un_country_name(correspondence_author_affiliation_country)
     ) |>
     drop_author_emails() |>
+    remove_contact_details() |>
     add_accessible_data(accessible_data_file) |>
     add_code(code_scan_file, code_fixes_file)
   apply_ploswater_das_fixes(data, das_fixes_file)
