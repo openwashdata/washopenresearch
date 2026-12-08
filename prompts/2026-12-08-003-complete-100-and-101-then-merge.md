@@ -17,6 +17,14 @@ files_touched:
   - inst/extdata/washdev.csv
   - inst/extdata/washdev.xlsx
   - NEWS.md
+  - DESCRIPTION
+  - CITATION.cff
+  - inst/CITATION
+  - .zenodo.json
+  - README.Rmd
+  - README.md
+  - pkgdown/templates/in-header.html
+  - pkgdown/assets/metadata.jsonld
 ---
 
 this is fine, i approve. complete 100 and 101, then prepare for the merge to dev, and push, then merge to main, then prepare for pkgreview

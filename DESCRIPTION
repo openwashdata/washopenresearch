@@ -1,19 +1,19 @@
 Package: washopenresearch
-Title: Dataset about open research data information in Water, Sanitation, and Hygiene
+Title: How FAIR is WASH? Dataset on data sharing practices in the water sanitation and hygiene sector
 Version: 1.0.0
 Authors@R: c(
     person("Lars", "Schöbitz", , "lschoebitz@ethz.ch", role = c("aut", "cre"),
-           comment = c(ORCID = "0000-0003-2196-5015")),
+           comment = c(ORCID = "0000-0003-2196-5015", affiliation = "Global Health Engineering, ETH Zürich")),
     person("Mian", "Zhong", role = "aut",
-           comment = c(ORCID = "0009-0009-4546-7214")),
+           comment = c(ORCID = "0009-0009-4546-7214", affiliation = "Global Health Engineering, ETH Zürich")),
     person("Ludwig", "Luz", role = "aut",
-           comment = c(ORCID = "0009-0007-9248-3204")),
+           comment = c(ORCID = "0009-0007-9248-3204", affiliation = "Global Health Engineering, ETH Zürich")),
     person("Yash", "Dubey", role = "aut",
-           comment = c(ORCID = "0009-0001-2849-970X")),
+           comment = c(ORCID = "0009-0001-2849-970X", affiliation = "Global Health Engineering, ETH Zürich")),
     person("Elizabeth", "Tilley", role = "aut",
-           comment = c(ORCID = "0000-0002-2095-9724"))
+           comment = c(ORCID = "0000-0002-2095-9724", affiliation = "Global Health Engineering, ETH Zürich"))
   )
-Description: The goal of washopenresearch is to provide an overview of open research data related to Water Sanitation and Hygiene (WASH). The package provides access to five datasets: `washdev`, `ws`, `jwh`, `aqua`, and `ploswater`. Each dataset collects information on scientific articles about (1) article metadata (e.g. title, first author, correspondence author), (2) supplementary material information, (3) data availability statement, and (4) semantic information (e.g. keywords).
+Description: An R data package about data sharing in water, sanitation and hygiene (WASH) research. For each published article, it records whether and how the authors made their data available. The package holds five datasets, `washdev`, `ws`, `jwh`, `aqua` and `ploswater`, with articles published since 1998. Each dataset covers every article of one journal: four journals of IWA Publishing and PLOS Water. For each article the data record bibliographic metadata, the data availability statement and its type, the supplementary files, author names, affiliations, countries and ORCID iDs, and keywords. The four IWA journals are a snapshot of October 2026. PLOS Water is collected through its public API and updated monthly. A pipeline rebuilds every dataset from saved copies of the source pages and from tables that record each manual correction, and checks it against written validation rules. The datasets are released under CC BY 4.0 as CSV, Excel and R data files with a data dictionary.
 License: CC BY 4.0
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
@@ -31,7 +31,7 @@ Date: 2026-11-11
 URL: https://github.com/openwashdata/washopenresearch
 BugReports: https://github.com/openwashdata/washopenresearch/issues
 Config/roxygen2/version: 8.0.0
-X-schema.org-keywords: open-data, open-research-data, open-science, openwashdata, sanitation, wash
+X-schema.org-keywords: data availability statements, data sharing, open research data, FAIR data, water sanitation and hygiene, metascience, research data management, R package, reproducible pipeline
 Language: en-GB
 Config/washr/funding: This project was funded by the [Open Research Data Program of the ETH Board](https://ethrat.ch/en/eth-domain/open-research-data/).
 Config/washr/analytics-domain: openwashdata.github.io

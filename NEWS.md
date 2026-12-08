@@ -227,6 +227,13 @@ What the update command added, from `data-raw/update-log.csv`:
 
 ## Changes
 
+- The title and the description of the package follow the data paper that
+  describes version 1.0.0 (#101). The title is "How FAIR is WASH? Dataset
+  on data sharing practices in the water sanitation and hygiene sector".
+  The keywords are those of the paper, and every author carries the
+  affiliation Global Health Engineering, ETH Zürich. `DESCRIPTION`,
+  `CITATION.cff`, `inst/CITATION`, `.zenodo.json`, the README and the
+  metadata of the package site say the same.
 - `das_type`: every statement that no rule maps is now decided row by row
   in a decision sheet per dataset, `data-raw/<dataset>-das-fixes.csv`
   (`paperid` or `doi`, `das_type`, `reason`). The sheets of `washdev`,

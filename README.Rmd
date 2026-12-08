@@ -32,13 +32,14 @@ library(wordcloud2)
 [![License: CC BY
 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![R-CMD-check](https://github.com/openwashdata/washopenresearch/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/openwashdata/washopenresearch/actions/workflows/R-CMD-check.yaml)
-[![DOI](https://zenodo.org/badge/734215029.svg)](https://zenodo.org/doi/10.5281/zenodo.11185699)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.11185699.svg)](https://zenodo.org/doi/10.5281/zenodo.11185699)
 
 <!-- badges: end -->
 
-The goal of washopenresearch is to provide an overview of open research
-data related to Water Sanitation and Hygiene (WASH). The current version
-contains five datasets from the following sources:
+washopenresearch is an R data package about data sharing in water,
+sanitation and hygiene (WASH) research. For each published article, it
+records whether and how the authors made their data available. The
+current version contains five datasets from the following sources:
 
 -   `washdev`: Open access journal [*Journal of Water, Sanitation and
     Hygiene for Development*](https://iwaponline.com/washdev)
