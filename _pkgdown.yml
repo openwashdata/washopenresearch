@@ -53,3 +53,18 @@ footer:
   components:
     publisher: Published by [openwashdata](https://openwashdata.org), a project of [Global Health Engineering](https://ghe.ethz.ch/) at ETH Zurich.
     washr: Package built with [washr](https://openwashdata.github.io/washr/) 1.3.0.
+
+reference:
+- title: "Data"
+  desc: "Access the washopenresearch datasets"
+  contents:
+  - washdev
+  - ws
+  - jwh
+  - aqua
+  - ploswater
+- title: "Functions"
+  desc: "Assess data sharing practices in the datasets"
+  contents:
+  - score_fair
+  - das_in_paper_support
