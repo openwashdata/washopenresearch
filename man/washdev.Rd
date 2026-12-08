@@ -7,6 +7,9 @@
 \format{
 \subsection{\code{washdev}}{
 
+A tibble with 1173 rows and
+28 columns:
+
 \describe{
 \item{paperid}{ID number of the paper on the journal website}
 \item{volume}{Volume number of the journal}

@@ -7,6 +7,9 @@
 \format{
 \subsection{\code{ploswater}}{
 
+A tibble with 486 rows and
+36 columns:
+
 \describe{
 \item{paperid}{DOI of the paper, identical to the doi variable}
 \item{volume}{Volume number of the journal; volume 1 is 2022}

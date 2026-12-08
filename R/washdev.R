@@ -6,6 +6,9 @@
 #'
 #' @format ## `washdev`
 #'
+#' A tibble with `r nrow(washopenresearch::washdev)` rows and
+#' `r ncol(washopenresearch::washdev)` columns:
+#'
 #' \describe{
 #'   \item{paperid}{ID number of the paper on the journal website}
 #'   \item{volume}{Volume number of the journal}

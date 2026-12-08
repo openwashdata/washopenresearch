@@ -13,6 +13,9 @@
 #'
 #' @format ## `ploswater`
 #'
+#' A tibble with `r nrow(washopenresearch::ploswater)` rows and
+#' `r ncol(washopenresearch::ploswater)` columns:
+#'
 #' \describe{
 #'   \item{paperid}{DOI of the paper, identical to the doi variable}
 #'   \item{volume}{Volume number of the journal; volume 1 is 2022}
