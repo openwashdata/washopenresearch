@@ -491,6 +491,8 @@ a review sheet, the next build overwrites it.
 | File | Role | Maintained by |
 |---|---|---|
 | `build.R` | entry point of the build | code review |
+| `data_processing.R` | the same entry under the file name the openwashdata review standard expects, with an overview of the processing steps | code review |
+| `remove_contact_details.R` | removed phone and fax numbers from the raw snapshots; kept as the record of that change | code review |
 | `check_reproducible.R` | compares a rebuild with the committed datasets | code review |
 | `run_tests.R`, `tests/` | tests of the pipeline code | code review |
 | `removed-keys.csv` | articles deliberately removed from a dataset, with the reason | humans (curation) |
