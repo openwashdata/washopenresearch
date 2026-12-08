@@ -7,6 +7,9 @@
 \format{
 \subsection{\code{ws}}{
 
+A tibble with 4884 rows and
+28 columns:
+
 \describe{
 \item{paperid}{ID number of the paper on the journal website}
 \item{volume}{Volume number of the journal}
@@ -39,6 +42,11 @@
 }
 }
 }
+\source{
+IWA Publishing, \url{https://iwaponline.com/ws}. Collected from the
+article pages by \code{data-raw/iwa_scraping.R}. The site was last accessed
+before 5 October 2026.
+}
 \usage{
 ws
 }
@@ -46,5 +54,11 @@ ws
 Water Supply is an IWA journal covering drinking water supply, treatment and distribution. Coverage starts in 2001.
 Updates are on hold since October 2026, until IWA Publishing permits the client of this project. The dataset holds the journal issues collected up to version 0.5.0.
 Scraped from iwaponline.com by data-raw/iwa_scraping.R (#32-#34).
+}
+\examples{
+head(ws)
+
+# Number of articles by type of data availability statement
+table(ws$das_type, useNA = "ifany")
 }
 \keyword{datasets}

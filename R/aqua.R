@@ -6,6 +6,9 @@
 #'
 #' @format ## `aqua`
 #'
+#' A tibble with `r nrow(washopenresearch::aqua)` rows and
+#' `r ncol(washopenresearch::aqua)` columns:
+#'
 #' \describe{
 #'   \item{paperid}{ID number of the paper on the journal website}
 #'   \item{volume}{Volume number of the journal}
@@ -36,4 +39,14 @@
 #'   \item{url_source}{Publisher website of the paper}
 #'   \item{doi}{DOI of the paper. Collected by the R scraper; populated for every row}
 #' }
+#'
+#' @source IWA Publishing, <https://iwaponline.com/aqua>. Collected from the
+#'   article pages by `data-raw/iwa_scraping.R`. The site was last accessed
+#'   before 5 October 2026.
+#'
+#' @examples
+#' head(aqua)
+#'
+#' # Number of articles by type of data availability statement
+#' table(aqua$das_type, useNA = "ifany")
 "aqua"

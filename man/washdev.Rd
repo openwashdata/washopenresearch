@@ -7,6 +7,9 @@
 \format{
 \subsection{\code{washdev}}{
 
+A tibble with 1173 rows and
+28 columns:
+
 \describe{
 \item{paperid}{ID number of the paper on the journal website}
 \item{volume}{Volume number of the journal}
@@ -39,6 +42,11 @@
 }
 }
 }
+\source{
+IWA Publishing, \url{https://iwaponline.com/washdev}. Collected from the
+article pages by \code{data-raw/iwa_scraping.R}. The site was last accessed
+before 5 October 2026.
+}
 \usage{
 washdev
 }
@@ -46,5 +54,11 @@ washdev
 All articles of the Journal of Water, Sanitation and Hygiene for Development, an IWA journal, from its first volume in 2011.
 Updates are on hold since October 2026, until IWA Publishing permits the client of this project. The dataset holds the journal issues collected up to version 0.5.0.
 Scraped from iwaponline.com by data-raw/iwa_scraping.R.
+}
+\examples{
+head(washdev)
+
+# Number of articles by type of data availability statement
+table(washdev$das_type, useNA = "ifany")
 }
 \keyword{datasets}

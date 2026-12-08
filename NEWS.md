@@ -240,6 +240,13 @@ What the update command added, from `data-raw/update-log.csv`:
   spatial coverage (Global) and a temporal coverage (1998 to 2 December
   2026), which the package site and the openwashdata data catalogue
   read.
+- Documentation review (#110): the help page of each dataset now has an
+  example, names its source and states its number of rows and columns,
+  which follow the data at every release. The package site lists the
+  five datasets and the two functions in a reference index. The README
+  says that phone and fax numbers left the datasets, that the git
+  history was rewritten on 5 October 2026 and that `ploswater` records
+  shared code.
 - `das_type`: every statement that no rule maps is now decided row by row
   in a decision sheet per dataset, `data-raw/<dataset>-das-fixes.csv`
   (`paperid` or `doi`, `das_type`, `reason`). The sheets of `washdev`,

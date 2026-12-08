@@ -6,6 +6,9 @@
 #'
 #' @format ## `washdev`
 #'
+#' A tibble with `r nrow(washopenresearch::washdev)` rows and
+#' `r ncol(washopenresearch::washdev)` columns:
+#'
 #' \describe{
 #'   \item{paperid}{ID number of the paper on the journal website}
 #'   \item{volume}{Volume number of the journal}
@@ -36,4 +39,14 @@
 #'   \item{url_source}{Publisher website of the paper}
 #'   \item{doi}{DOI of the paper. Collected by the R scraper for recent articles and backfilled via Crossref for legacy rows (issue #20); NA where no Crossref match was found.}
 #' }
+#'
+#' @source IWA Publishing, <https://iwaponline.com/washdev>. Collected from the
+#'   article pages by `data-raw/iwa_scraping.R`. The site was last accessed
+#'   before 5 October 2026.
+#'
+#' @examples
+#' head(washdev)
+#'
+#' # Number of articles by type of data availability statement
+#' table(washdev$das_type, useNA = "ifany")
 "washdev"
