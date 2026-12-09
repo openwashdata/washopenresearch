@@ -50,19 +50,23 @@ current version contains five datasets from the following sources:
 -   `ploswater`: Open access journal [*PLOS
     Water*](https://journals.plos.org/water/)
 
-```{r das_repository_share, echo=FALSE, fig.width=8, fig.height=5.6, fig.alt="Stacked bar chart, one bar per journal, of the types of data availability statement in articles published since 2021. In PLOS Water 38 percent of the statements name data in an online repository; in the four IWA journals it is 2 to 4 percent, and two thirds or more say that the data are in the paper."}
+```{r das_repository_share, echo=FALSE, dev="ragg_png", fig.width=8, fig.height=5, fig.alt="Horizontal stacked bar chart, one bar per journal, of the types of data availability statement in articles published since 2021. In PLOS Water 38 percent of the statements name data in an online repository; in the four IWA journals it is 2 to 4 percent, and two thirds or more say that the data are in the paper."}
 statement_groups <- c(
   "available in online repository" = "in an online repository",
   "available online outside a repository" = "online outside a repository",
   "in paper" = "in the paper",
   "not shareable" = "not shareable"
 )
+# Colours and font of the openwashdata brand, read from _brand.yml.
+brand <- brand.yml::read_brand_yml("_brand.yml")
+brand_colour <- \(name) brand$color$palette[[name]]
+brand_font <- brand$typography$base$family
 group_colours <- c(
-  "in an online repository" = "#8a3a8a",
-  "online outside a repository" = "#b04208",
-  "in the paper" = "#CF9E40",
-  "not shareable" = "#006840",
-  "other" = "#5c5c5c"
+  "in an online repository" = brand_colour("chart_1"),
+  "online outside a repository" = brand_colour("chart_2"),
+  "in the paper" = brand_colour("chart_3"),
+  "not shareable" = brand_colour("chart_4"),
+  "other" = brand_colour("owd_grey")
 )
 
 statement_shares <- list(
@@ -85,8 +89,7 @@ statement_shares <- list(
   mutate(total = sum(articles), share = articles / total) |>
   ungroup() |>
   mutate(journal = fct_reorder(
-    journal, share * (group == "in an online repository"), .fun = max,
-    .desc = TRUE
+    journal, share * (group == "in an online repository"), .fun = max
   )) |>
   arrange(journal, group) |>
   group_by(journal) |>
@@ -95,11 +98,11 @@ statement_shares <- list(
     bottom = top - share,
     middle = (top + bottom) / 2,
     small = share < 0.045,
-    # Labels of small segments stand beside the bar, kept apart.
+    # Labels of small segments stand under the bar, kept apart.
     beside = purrr::accumulate(
       if_else(small, middle, -Inf),
-      \(previous, current) max(current, previous + 0.036),
-      .init = -0.02
+      \(previous, current) max(current, previous + 0.045),
+      .init = -0.035
     )[-1]
   ) |>
   ungroup() |>
@@ -111,35 +114,36 @@ statement_shares <- list(
 ggplot(statement_shares) +
   geom_rect(
     aes(
-      xmin = position - 0.3, xmax = position + 0.3,
-      ymin = bottom, ymax = top, fill = group
+      ymin = position - 0.3, ymax = position + 0.3,
+      xmin = bottom, xmax = top, fill = group
     )
   ) +
   geom_text(
     data = \(data) filter(data, !small),
-    aes(x = position, y = middle, label = label),
-    colour = "white", fontface = "bold", size = 3.8
+    aes(x = middle, y = position, label = label),
+    colour = "white", fontface = "bold", size = 3.8, family = brand_font
   ) +
   geom_text(
     data = \(data) filter(data, small),
-    aes(x = position + 0.32, y = beside, label = label, colour = group),
-    hjust = 0, fontface = "bold", size = 3.3, show.legend = FALSE
+    aes(x = beside, y = position - 0.42, label = label, colour = group),
+    fontface = "bold", size = 3.3, family = brand_font, show.legend = FALSE
   ) +
   geom_text(
     data = \(data) distinct(data, position, total),
     aes(
-      x = position, y = 1.035,
+      x = 1.015, y = position,
       label = paste(scales::comma(total), "articles")
     ),
-    size = 3.6
+    hjust = 0, size = 3.6, family = brand_font,
+    colour = brand_colour("ink")
   ) +
-  scale_x_continuous(
+  scale_y_continuous(
     breaks = seq_along(levels(statement_shares$journal)),
     labels = levels(statement_shares$journal)
   ) +
-  scale_y_continuous(
+  scale_x_continuous(
     labels = scales::percent, breaks = seq(0, 1, 0.25),
-    expand = expansion(mult = c(0, 0.02))
+    limits = c(-0.04, 1.2), expand = expansion(mult = 0)
   ) +
   scale_fill_manual(values = group_colours) +
   scale_colour_manual(values = group_colours) +
@@ -149,17 +153,22 @@ ggplot(statement_shares) +
       "Where the data are, by the data availability statement.",
       "Articles with a statement,\npublished since 2021"
     ),
-    x = NULL,
-    y = "Share of articles",
+    x = "Share of articles",
+    y = NULL,
     fill = "The data are"
   ) +
-  theme_minimal(base_size = 12) +
+  theme_minimal(base_size = 12, base_family = brand_font) +
   theme(
-    plot.title = element_text(face = "bold"),
+    text = element_text(colour = brand_colour("ink")),
+    axis.text = element_text(colour = brand_colour("ink")),
+    plot.title = element_text(
+      face = "bold", colour = brand_colour("owd_purple")
+    ),
     plot.title.position = "plot",
     legend.position = "top",
     legend.justification = "left",
-    panel.grid.major.x = element_blank(),
+    legend.location = "plot",
+    panel.grid.major.y = element_blank(),
     panel.grid.minor = element_blank()
   ) +
   guides(fill = guide_legend(nrow = 2))
