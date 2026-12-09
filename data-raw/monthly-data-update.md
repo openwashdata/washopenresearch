@@ -16,7 +16,7 @@ The monthly data update: fetch what the journals published since the last releas
 
 - [ ] Bump the minor version and set the date in `DESCRIPTION`, and the version in `inst/CITATION`
 - [ ] Set the end of the temporal coverage in `DESCRIPTION` to the newest publication date in `ploswater`, and refresh the site metadata: `Rscript -e 'load("data/ploswater.rda"); desc::desc_set("X-schema.org-temporalCoverage", paste0("1998-01-01/", max(ploswater$publication_date)))'`, then `washr::update_metadata()`
-- [ ] Regenerate the documentation and the README: `devtools::document()`, `devtools::build_readme()`
+- [ ] Regenerate the documentation, the README and the site home: `devtools::document()`, `Rscript data-raw/build_pages.R` (it builds `README.md` and `index.md` and writes the charts and the BibTeX file)
 - [ ] Write the changelog entry in `NEWS.md`, with the coverage table from the new README and the rows this run added from `data-raw/update-log.csv`
 - [ ] Regenerate the citation metadata: `washr::update_zenodo_json()`, `cffr::cff_write()`
 - [ ] Put the package name back in front of the title in `.zenodo.json`, which the step above writes without it: the line reads `"title": "washopenresearch: Data and code sharing practices in WASH research journals",`. The step goes when washr writes the title this way (https://github.com/openwashdata/washr/issues/182)

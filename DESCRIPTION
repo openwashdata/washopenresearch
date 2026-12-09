@@ -26,7 +26,7 @@ Suggests:
     testthat (>= 3.0.0)
 LazyData: true
 Config/testthat/edition: 3
-Config/Needs/website: rmarkdown, tidyverse, ggthemes, gt, scales, brand.yml, kableExtra, ragg
+Config/Needs/website: rmarkdown, tidyverse, ggthemes, gt, scales, brand.yml, kableExtra, ragg, ggiraph, htmlwidgets, quarto
 Date: 2026-12-09
 URL: https://openwashdata.github.io/washopenresearch/,
     https://github.com/openwashdata/washopenresearch
