@@ -37,11 +37,29 @@ washopenresearch: how FAIR is WASH? Dataset on data and code sharing practices i
 
 ## Authors
 
-- Lars Schöbitz (corresponding author). Global Health Engineering, ETH Zürich, Clausiusstrasse 37, CLD D 10.1, 8092 Zürich, Switzerland. lschoebitz\@ethz.ch. ORCID 0000-0003-2196-5015.
-- Mian Zhong. Global Health Engineering, ETH Zürich, Clausiusstrasse 37, CLD D 10.1, 8092 Zürich, Switzerland. mzhong8\@jh.edu. ORCID 0009-0009-4546-7214.
-- Ludwig Luz. Global Health Engineering, ETH Zürich, Clausiusstrasse 37, CLD D 10.1, 8092 Zürich, Switzerland. Email \[to follow: confirmation\]. ORCID 0009-0007-9248-3204.
-- Yash Dubey. Global Health Engineering, ETH Zürich, Clausiusstrasse 37, CLD D 10.1, 8092 Zürich, Switzerland. yash.dubey\@gess.ethz.ch. ORCID 0009-0001-2849-970X.
-- Elizabeth Tilley. Global Health Engineering, ETH Zürich, Clausiusstrasse 37, CLD D 10.1, 8092 Zürich, Switzerland. Email \[to follow\]. ORCID 0000-0002-2095-9724.
+```{r authors}
+#| results: asis
+# The author block of the Word file for the journal carries email addresses.
+# They are read from data-raw/private/author-emails.csv (columns orcid and
+# email), which is not tracked. The HTML version for the package website
+# never shows them.
+authors <- list(
+  c("Lars Schöbitz (corresponding author)", "0000-0003-2196-5015"),
+  c("Mian Zhong", "0009-0009-4546-7214"),
+  c("Ludwig Luz", "0009-0007-9248-3204"),
+  c("Yash Dubey", "0009-0001-2849-970X"),
+  c("Elizabeth Tilley", "0000-0002-2095-9724")
+)
+affiliation <- "Global Health Engineering, ETH Zürich, Clausiusstrasse 37, CLD D 10.1, 8092 Zürich, Switzerland"
+emails_file <- rprojroot::find_package_root_file("data-raw", "private", "author-emails.csv")
+emails <- if (file.exists(emails_file)) read.csv(emails_file) else data.frame(orcid = character(), email = character())
+for_journal <- isTRUE(knitr::pandoc_to("docx"))
+for (a in authors) {
+  email <- emails$email[emails$orcid == a[2]]
+  contact <- if (!for_journal) "" else if (length(email) == 1) paste0(" ", gsub("@", "\\\\@", email), ".") else " Email \\[to follow\\]."
+  cat("- ", a[1], ". ", affiliation, ".", contact, " ORCID ", a[2], ".\n", sep = "")
+}
+```
 
 ## Abstract
 
