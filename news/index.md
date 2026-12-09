@@ -1,5 +1,13 @@
 # Changelog
 
+## washopenresearch (development version)
+
+- `.zenodo.json` names the language of the dataset (English), so the
+  Zenodo record of each release carries it. The funding has no grant
+  number and cannot be written in `.zenodo.json`; it is set on the
+  Zenodo record after each release
+  ([\#101](https://github.com/openwashdata/washopenresearch/issues/101)).
+
 ## washopenresearch 1.0.0
 
 Version 1.0.0 holds five datasets, each a whole journal: `washdev`,
