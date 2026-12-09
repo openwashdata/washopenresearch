@@ -52,6 +52,14 @@ What the update command added, from `data-raw/update-log.csv`:
   values). A statement that fits none of the six levels now has a missing
   `das_type`, and its text is in `das`. No row count and no other column
   changed.
+- `issue` is an integer in every dataset. In `ws`, `jwh` and `aqua` it was
+  text up to version 0.6.0. A combined issue now has its first number
+  ("1-2" is 1, "5-6" is 5; 352 articles in `ws`, 53 in `aqua`). A
+  supplement issue ("S1", "S2"; 49 articles in `jwh`, volumes 4 to 7) has
+  no number and is missing, because 1 would place it in the regular issue
+  1 of the same volume. The label of the journal site stays in `paper_url`
+  and in the raw snapshots. The four IWA datasets now have the same type
+  in every column and can be stacked with `dplyr::bind_rows()`.
 - "available in online repository" has a strict meaning from this version
   on: the authors deposited the data of the study in a data repository
   (for example Zenodo, figshare, Dryad, OSF, a Dataverse, HydroShare, a
