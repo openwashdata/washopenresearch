@@ -25,3 +25,7 @@
 ^logos$
 ^adr$
 ^CLAUDE\.md\.backup$
+^README\.qmd$
+^index\.qmd$
+^index\.md$
+^man/fragments$

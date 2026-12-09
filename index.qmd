@@ -1,0 +1,137 @@
+---
+format: gfm
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.path: "man/figures/home-"
+    out.width: "100%"
+    message: false
+    warning: false
+    fig.retina: 2
+    fig.align: center
+---
+
+<!-- index.md is the home page of the package site. It is generated from
+     index.qmd and the files in man/fragments/. Edit those and run:
+     Rscript data-raw/build_pages.R -->
+
+```{r}
+#| label: setup
+#| include: false
+pkgload::load_all(".", quiet = TRUE)
+library(tidyverse)
+```
+
+# washopenresearch <a href="https://openwashdata.org"><img src="man/figures/logo.png" align="right" width="120" alt="openwashdata" /></a>
+
+<!-- badges: start -->
+
+[![License: CC BY
+4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![R-CMD-check](https://github.com/openwashdata/washopenresearch/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/openwashdata/washopenresearch/actions/workflows/R-CMD-check.yaml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.11185699.svg)](https://zenodo.org/doi/10.5281/zenodo.11185699)
+
+<!-- badges: end -->
+
+{{< include man/fragments/_intro.qmd >}}
+
+{{< include man/fragments/_chart.qmd >}}
+
+```{r}
+#| label: das-chart
+#| echo: false
+#| results: asis
+# The interactive chart, one page per theme in pkgdown/assets/, shown in a
+# frame. The site stylesheet shows the frame that fits the theme. Without
+# JavaScript the static chart of the README stands in.
+save_das_chart("light", "man/figures/README-das-light.png")
+save_das_widget("light", "pkgdown/assets/das-chart-light.html")
+save_das_widget("dark", "pkgdown/assets/das-chart-dark.html")
+frame <- function(theme) {
+  paste0(
+    '<iframe class="chart-frame chart-', theme, '" src="das-chart-', theme,
+    '.html" title="', das_chart_alt, '" loading="lazy"></iframe>'
+  )
+}
+cat(
+  frame("light"), frame("dark"),
+  paste0(
+    '<noscript><img src="man/figures/README-das-light.png" width="100%" alt="',
+    das_chart_alt, '"></noscript>'
+  ),
+  sep = "\n"
+)
+```
+
+Point at a bar to see the number of articles behind it.
+
+{{< include man/fragments/_chart-note.qmd >}}
+
+{{< include man/fragments/_install.qmd >}}
+
+{{< include man/fragments/_data.qmd >}}
+
+{{< include man/fragments/_coverage.qmd >}}
+
+{{< include man/fragments/_datasets.qmd >}}
+
+### Variables
+
+```{r}
+#| label: variables
+#| include: false
+# One table per schema: variable and type, an example value and the
+# description from data-raw/dictionary.csv, unchanged.
+dictionary <- readr::read_csv("data-raw/dictionary.csv", show_col_types = FALSE)
+example_value <- function(column) {
+  value <- as.character(column[!is.na(column)][1])
+  if (is.na(value)) return("")
+  value <- stringr::str_replace_all(value, "[`|\\s]+", " ")
+  paste0("`", stringr::str_trunc(value, 40, ellipsis = "..."), "`")
+}
+variable_table <- function(dataset, data, variables = names(data)) {
+  dictionary |>
+    filter(file_name == paste0(dataset, ".rda"), variable_name %in% variables) |>
+    transmute(
+      Variable = paste0("`", variable_name, "`<br>", variable_type),
+      Example = vapply(variable_name, \(name) example_value(data[[name]]), ""),
+      Description = description
+    ) |>
+    knitr::kable()
+}
+```
+
+The four datasets of the IWA journals, `washdev`, `ws`, `jwh` and `aqua`,
+have the same `r ncol(washdev)` variables. The example is the first value
+in `washdev`.
+
+::: variables
+```{r}
+#| echo: false
+variable_table("washdev", washdev)
+```
+:::
+
+`ploswater` has these `r ncol(washdev)` variables too, with the DOI of the
+article as `paperid`, and `r ncol(ploswater) - ncol(washdev)` more.
+
+::: variables
+```{r}
+#| echo: false
+variable_table("ploswater", ploswater, setdiff(names(ploswater), names(washdev)))
+```
+:::
+
+The help page of each dataset lists its variables as well:
+[reference](https://openwashdata.github.io/washopenresearch/reference/).
+
+{{< include man/fragments/_example.qmd >}}
+
+{{< include man/fragments/_method.qmd >}}
+
+{{< include man/fragments/_ethics.qmd >}}
+
+{{< include man/fragments/_license.qmd >}}
+
+{{< include man/fragments/_citation.qmd >}}

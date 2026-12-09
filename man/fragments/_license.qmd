@@ -1,0 +1,4 @@
+## License
+
+Data are available as
+[CC-BY](https://github.com/openwashdata/washopenresearch/blob/main/LICENSE.md).

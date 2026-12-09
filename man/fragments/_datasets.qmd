@@ -1,0 +1,49 @@
+### washdev
+
+The dataset `washdev` contains data on open access articles of the
+*Journal of Water, Sanitation & Hygiene for Development* (Vol. 1
+Issue 1 to Vol. `r max(washdev$volume)` Issue
+`r max(washdev$issue[washdev$volume == max(washdev$volume)])`). It has
+`r nrow(washdev)` observations from March 2011 to
+`r max(washdev$published_year)`.
+
+### ws
+
+The dataset `ws` contains data on all articles of the journal [*Water
+Supply*](https://iwaponline.com/ws), collected with the same R scraper
+as `washdev` and sharing its schema. It has `r nrow(ws)` observations
+from `r min(ws$published_year)` to `r max(ws$published_year)`, the
+longest run in the package. Water Supply does not enforce a data
+availability policy, so most articles carry no statement at all; where
+one exists, `das_type` records what it claims.
+
+### jwh
+
+The dataset `jwh` contains data on all articles of the [*Journal of
+Water and Health*](https://iwaponline.com/jwh), collected with the same
+R scraper as `washdev` and sharing its schema. It has `r nrow(jwh)`
+observations from `r min(jwh$published_year)` to
+`r max(jwh$published_year)`. Like Water Supply, it does not enforce a
+data availability policy.
+
+### aqua
+
+The dataset `aqua` contains data on all articles of the journal [*AQUA -
+Water Infrastructure, Ecosystems and
+Society*](https://iwaponline.com/aqua) in the journal's online archive,
+collected with the same R scraper as `washdev` and sharing its schema. It
+has `r nrow(aqua)` observations from `r min(aqua$published_year)` to
+`r max(aqua$published_year)`, of which `r sum(aqua$has_das)` carry a data
+availability statement. The journal changed its title during this period;
+the dataset uses the current title for every year.
+
+### ploswater
+
+The dataset `ploswater` contains data on all articles of the journal
+[*PLOS Water*](https://journals.plos.org/water/) from its first volume
+(2022) onward, collected through the public PLOS API rather than web
+scraping. It has `r nrow(ploswater)` observations. Data availability
+statements are mandatory at PLOS, so the interesting variation lies in
+`das_type`, `das_repo_url`, and `das_repo_name`, which describe how and
+where the data behind each article is stored. All article types are
+included; use `article_type` to restrict to research articles.

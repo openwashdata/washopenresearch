@@ -1,0 +1,18 @@
+## Data
+
+The package provides access to five datasets `washdev`, `ws`, `jwh`,
+`aqua`, and `ploswater`. Each dataset collects
+information on scientific articles about (1) article metadata (e.g.
+title, first author, correspondence author), (2) supplementary material
+information, (3) data availability statement, and (4) semantic
+information (e.g. keywords). `ploswater` also records (5) whether and
+where the authors shared their code (`code_type`, `code_url`,
+`code_source`).
+
+Author email addresses were removed in version 0.4.0, and the phone and
+fax numbers that older articles print after an affiliation in version
+1.0.0. They are personal data, and the research questions this package
+serves use author country, data availability statement type, keywords
+and supplementary counts rather than contact details. Author names,
+affiliations and ORCIDs are kept, since ORCIDs are persistent public
+identifiers built for attribution.
