@@ -1413,59 +1413,15 @@
 </div>
 </div>
 <div class="section level2">
-<h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
+<h2 id="examples">Examples<a class="anchor" aria-label="anchor" href="#examples"></a>
 </h2>
-<div class="section level3">
-<h3 id="washdev-1">washdev<a class="anchor" aria-label="anchor" href="#washdev-1"></a>
-</h3>
-<ol style="list-style-type: decimal">
-<li>What are the top 10 countries(or regions) the first authors from in the <em>Journal of Water, Sanitation and Hygiene for Development</em>?</li>
-</ol>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://openwashdata.github.io/washopenresearch/">washopenresearch</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">washdev</span> <span class="op">|&gt;</span> </span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/stats/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">first_author_affiliation_country</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">group_by</span><span class="op">(</span><span class="va">first_author_affiliation_country</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">summarise</span><span class="op">(</span>count<span class="op">=</span><span class="fu">n</span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">arrange</span><span class="op">(</span><span class="fu">desc</span><span class="op">(</span><span class="va">count</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fl">10</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">ggplot</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>    <span class="fu">geom_col</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/reorder.factor.html" class="external-link">reorder</a></span><span class="op">(</span><span class="va">first_author_affiliation_country</span>, <span class="va">count</span><span class="op">)</span>, </span>
-<span>                 y <span class="op">=</span> <span class="va">count</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>    <span class="fu">labs</span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Top 10 countries of first author"</span>,</span>
-<span>        subtitle <span class="op">=</span> <span class="st">"in the Journal of Water, Sanitation and Hygiene for Development"</span>,</span>
-<span>        x <span class="op">=</span> <span class="st">"Country of the first author"</span>, y <span class="op">=</span> <span class="st">"Number of articles"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>    <span class="fu">scale_x_discrete</span><span class="op">(</span>labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/label_wrap.html" class="external-link">label_wrap</a></span><span class="op">(</span><span class="fl">15</span><span class="op">)</span><span class="op">)</span><span class="op">+</span></span>
-<span>    <span class="fu">coord_flip</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>    <span class="fu">theme_classic</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/home-washdev_first_author_countries-1.png" style="width:100.0%" data-fig-align="center"></p>
-<ol start="2" style="list-style-type: decimal">
-<li>What are the top choices of keywords in WASHDEV?</li>
-</ol>
-<p>Each publication may provide a list of keywords, typically 5-7, to summarize the topics of the article. Here we compile all keywords and calculate their frequency to be used.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">keywords_freq</span> <span class="op">&lt;-</span> <span class="va">washdev</span><span class="op">$</span><span class="va">keywords</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu">str_split</span><span class="op">(</span><span class="st">"; "</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu">str_to_lower</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">as_tibble</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">arrange</span><span class="op">(</span><span class="fu">desc</span><span class="op">(</span><span class="va">Freq</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Top 20 keywords</span></span>
-<span><span class="fu">ggplot</span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">keywords_freq</span>, <span class="fl">20</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_bar</span><span class="op">(</span><span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/reorder.factor.html" class="external-link">reorder</a></span><span class="op">(</span><span class="va">Var1</span>, <span class="va">Freq</span><span class="op">)</span>, y<span class="op">=</span><span class="va">Freq</span><span class="op">)</span>, stat <span class="op">=</span> <span class="st">"identity"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">coord_flip</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">labs</span><span class="op">(</span></span>
-<span>    title <span class="op">=</span> <span class="st">"Top 20 keywords"</span>,</span>
-<span>    subtitle <span class="op">=</span> <span class="st">"in the Journal of Water, Sanitation and Hygiene for Development"</span>,</span>
-<span>    x <span class="op">=</span> <span class="st">"Keyword"</span>, y <span class="op">=</span> <span class="st">"Number of articles"</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">theme_bw</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/home-washdev_keyword_frequency-1.png" style="width:100.0%" data-fig-align="center"></p>
-</div>
+<p>Two articles show the data in use:</p>
+<ul>
+<li>
+<a href="https://openwashdata.github.io/washopenresearch/articles/data-availability-washdev.html">Missed Opportunity: where is WASH research data gone?</a> looks at the data availability statements and the supplementary files of the five journals.</li>
+<li>
+<a href="https://openwashdata.github.io/washopenresearch/articles/examples.html">Case study: authors in WASHDEV</a> looks at the authors and the keywords of the articles in the <em>Journal of Water, Sanitation and Hygiene for Development</em>.</li>
+</ul>
 </div>
 <div class="section level2">
 <h2 id="method">Method<a class="anchor" aria-label="anchor" href="#method"></a>
@@ -1502,7 +1458,7 @@
 </h2>
 <p>Published by openwashdata, <a href="https://openwashdata.org" class="external-link uri">https://openwashdata.org</a>.</p>
 <p>Please cite this package using:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>Schöbitz L, Zhong M, Luz L, Dubey Y, Tilley E (2026). washopenresearch: Data and code sharing practices in WASH research journals. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.11185699. https://openwashdata.github.io/washopenresearch/</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>Schöbitz L, Zhong M, Luz L, Dubey Y, Tilley E (2026). washopenresearch: Data and code sharing practices in WASH research journals. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.11185699. https://openwashdata.github.io/washopenresearch/</span></code></pre></div>
 <p>The same reference as a file for a reference manager: <a href="https://openwashdata.github.io/washopenresearch/washopenresearch.bib">BibTeX</a>. On GitHub, “Cite this repository” in the sidebar gives it in APA style. The DOI above always leads to the newest version; the DOI of one version is on its page on Zenodo.</p>
 </div>
 </div>

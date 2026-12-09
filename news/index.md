@@ -311,7 +311,9 @@ What the update command added, from `data-raw/update-log.csv`:
   with the statement types of this version, and its search for thirteen
   WASH data platforms was run again on the statements of this version
   (`data-raw/platforms/platform_mentions.csv`). The article on authors
-  is now titled “Case study: authors in WASHDEV”.
+  is now titled “Case study: authors in WASHDEV” and holds the keyword
+  plot. The home of the site links to both articles in place of the two
+  example plots, so the chart at the top is its only figure.
 
 - After the review: the word cloud left the README, the plots of the
   README and of the article on authors have clearer labels, and the

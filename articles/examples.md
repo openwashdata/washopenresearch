@@ -102,3 +102,35 @@ washdev |>
 ```
 
 ![](examples_files/figure-html/corr_author-1.png)
+
+What are the top choices of keywords in WASHDEV?
+
+Each publication may provide a list of keywords, typically 5-7, to
+summarize the topics of the article. Here we compile all keywords and
+calculate their frequency to be used.
+
+``` r
+
+keywords_freq <- washdev$keywords |>
+    str_split("; ") |>
+    unlist() |>
+    str_to_lower() |>
+  table() |>
+  as.data.frame() |>
+  as_tibble() |>
+  arrange(desc(Freq))
+
+# Top 20 keywords
+ggplot(data = head(keywords_freq, 20)) +
+  geom_col(aes(x = fct_reorder(Var1, Freq), y = Freq)) +
+  coord_flip() +
+  labs(x = "Keyword", y = "Number of articles",
+       title = "Top 20 keywords",
+       subtitle = paste0(
+         "Journal of Water, Sanitation and Hygiene for Development, ",
+         min(washdev$published_year), " to ", max(washdev$published_year)
+       )) +
+  theme_light()
+```
+
+![](examples_files/figure-html/keyword_frequency-1.png)
