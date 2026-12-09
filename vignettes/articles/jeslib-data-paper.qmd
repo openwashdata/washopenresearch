@@ -41,7 +41,7 @@ washopenresearch: how FAIR is WASH? Dataset on data and code sharing practices i
 - Mian Zhong. Global Health Engineering, ETH Zürich, Clausiusstrasse 37, CLD D 10.1, 8092 Zürich, Switzerland. mzhong8\@jh.edu. ORCID 0009-0009-4546-7214.
 - Ludwig Luz. Global Health Engineering, ETH Zürich, Clausiusstrasse 37, CLD D 10.1, 8092 Zürich, Switzerland. Email \[to follow: confirmation\]. ORCID 0009-0007-9248-3204.
 - Yash Dubey. Global Health Engineering, ETH Zürich, Clausiusstrasse 37, CLD D 10.1, 8092 Zürich, Switzerland. yash.dubey\@gess.ethz.ch. ORCID 0009-0001-2849-970X.
-- Elizabeth Tilley. Global Health Engineering, ETH Zürich, Clausiusstrasse 37, CLD D 10.1, 8092 Zürich, Switzerland. Email \[to follow\]. ORCID 0000-0002-2095-9724 \[to follow: confirmation\].
+- Elizabeth Tilley. Global Health Engineering, ETH Zürich, Clausiusstrasse 37, CLD D 10.1, 8092 Zürich, Switzerland. Email \[to follow\]. ORCID 0000-0002-2095-9724.
 
 ## Abstract
 
@@ -84,7 +84,7 @@ Each row is one article. The IWA datasets share `r n_vars_iwa` variables on arti
 
 The IWA journals were collected by one scraper written in R [@rcore2026] that drives a headless browser through the tables of contents and reads each open access article page. The `r n_iwa` IWA datasets are a snapshot of October 2026, because the publisher's website has refused the scraper since then and the project does not collect under a false client name. PLOS Water comes from the public PLOS search API and the article XML and is updated monthly. Every client identifies the project, checks robots.txt and paces its requests.
 
-A monthly command adds new issues of PLOS Water to the raw snapshots and logs what each run added. A pipeline built with the R package targets [@landau2021targets] then builds the datasets from the committed snapshots. The versions of all R packages are pinned with renv [@renv]. Manual corrections live in decision sheets keyed on the article identifier. When no rule can classify a data availability statement or match an affiliation to a country, the record goes to a review sheet, and a person decides. A validation gate stops the build when a dataset differs from the dictionary, repeats a key, holds an email address or access token, uses a country name outside the United Nations list, or loses an article without a listed reason. On every push, continuous integration rebuilds the datasets and fails when they differ from the committed data.
+A monthly command adds new issues of PLOS Water to the raw snapshots and logs what each run added. A targets pipeline [@landau2021targets] then builds the datasets from the committed snapshots. The versions of all R packages are pinned with renv [@renv]. Manual corrections live in decision sheets keyed on the article identifier. When no rule can classify a data availability statement or match an affiliation to a country, the record goes to a review sheet, and a person decides. A validation gate stops the build when a dataset differs from the dictionary, repeats a key, holds an email address, phone number or access token, uses a country name outside the United Nations list, or loses an article without a listed reason. On every push, continuous integration rebuilds the datasets and fails when they differ from the committed data.
 
 The dataset began as version 0.0.1 in May 2024 with `washdev` as its first journal, collected with a Python scraper and spreadsheets [@zhong2024washopenresearch]. From July 2026 the lead author reworked it into its current state. The scraper moved to R, the other datasets were added, author email addresses were removed, and the build became the pipeline described above. Most commits of this rework were written with the AI assistant Claude (Anthropic) under the lead author's direction, and each such commit carries a trailer that says so [@washopenresearch_1_0_0].
 
@@ -101,7 +101,7 @@ From version 1.0.0 on, the schema stays stable. New data appear monthly as minor
 
 ## Acknowledgements
 
-Ethics approval and consent to participate: not applicable. The data describe published articles and involve no human participants. Author names, affiliations and ORCID iDs are kept. Author email addresses were removed from the datasets, the raw snapshots and the git history. They remain in the files of version 0.0.1 on Zenodo, which are restricted because Zenodo does not remove files. The README section "Data acquisition, legal basis and ethics" sets out the legal basis and how to request a correction or removal.
+Ethics approval and consent to participate: not applicable. The data describe published articles and involve no human participants. Author names, affiliations and ORCID iDs are kept. Author email addresses were removed from the datasets, the raw snapshots and the git history. Ten addresses that authors wrote inside a data availability statement remain in earlier commits. Email addresses also remain in the files of version 0.0.1 on Zenodo, which are restricted because Zenodo does not remove files. Phone and fax numbers printed after an affiliation were removed in version 1.0.0 and remain in the releases up to 0.6.0. The README section "Data acquisition, legal basis and ethics" sets out the legal basis and how to request a correction or removal.
 
 Funding: Open Research Data Program of the ETH Board, no grant number (E.T., L.S.).
 
