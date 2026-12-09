@@ -153,6 +153,21 @@ test_that("the IWA datasets share one schema", {
   expect_setequal(names(ws), names(washdev))
   expect_setequal(names(jwh), names(washdev))
   expect_setequal(names(aqua), names(washdev))
+  # The same column has the same type in all four, so the datasets stack.
+  types <- function(data) vapply(data[names(washdev)], \(x) class(x)[1], "")
+  expect_identical(types(ws), types(washdev))
+  expect_identical(types(jwh), types(washdev))
+  expect_identical(types(aqua), types(washdev))
+})
+
+test_that("issue is text in every dataset", {
+  # Combined issues ("1-2") and supplements ("S1") occur in ws, jwh and
+  # aqua, so issue is text everywhere. Types are fixed from 1.0.0 on.
+  expect_type(washdev$issue, "character")
+  expect_type(ws$issue, "character")
+  expect_type(jwh$issue, "character")
+  expect_type(aqua$issue, "character")
+  expect_type(ploswater$issue, "character")
 })
 
 test_that("das_type has the same six levels in every dataset", {
