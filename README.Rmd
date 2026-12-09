@@ -284,7 +284,7 @@ dplyr::bind_rows(
 The dataset `washdev` contains data on open access articles of the
 *Journal of Water, Sanitation & Hygiene for Development* (Vol. 1
 Issue 1 to Vol. `r max(washdev$volume)` Issue
-`r max(washdev$issue[washdev$volume == max(washdev$volume)])`). It has
+`r max(as.integer(washdev$issue[washdev$volume == max(washdev$volume)]))`). It has
 `r nrow(washdev)` observations from March 2011 to
 `r max(washdev$published_year)`.
 
