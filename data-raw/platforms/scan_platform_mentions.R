@@ -3,20 +3,20 @@
 # availability statement, do they point to the sector's data platforms?
 #
 # Scans the data availability statement text (`das`) and the parsed repository
-# links (`das_repo_url`) of washdev and ploswater for each platform's domain
-# and name, and writes a hit-count table.
+# links (`das_repo_url`) of the five datasets for each platform's domain and
+# name, and writes a hit-count table.
 #
 # Run from the package root:
 #   Rscript data-raw/platforms/scan_platform_mentions.R
 #
 # Output: data-raw/platforms/platform_mentions.csv (one row per platform x
-# dataset, with das-text hits and repo-url hits). This is descriptive evidence
-# for the vignette, not a package dataset.
+# dataset, with das-text hits, repo-url hits and the number of articles with
+# either). This is descriptive evidence for the vignette, not a package
+# dataset.
 #
-# The committed output was written on 2026-08-20 with the data of version
-# 0.3.0 and has not been written again since. It still holds the rows of
-# uncnewsletter and datapapers, two datasets that were removed after version
-# 0.6.0, so this script no longer scans them.
+# The committed output holds the data of version 1.0.0. Up to version 0.6.0
+# it held the scan of version 0.3.0 (washdev, ploswater and the two datasets
+# that were removed since).
 
 library(dplyr)
 library(stringr)
@@ -45,7 +45,7 @@ platform_patterns <- tribble(
   "KoboToolbox",                  "kobotoolbox\\.org",  "kobotoolbox|\\bkobo\\b"
 )
 
-datasets <- c("washdev", "ploswater")
+datasets <- c("washdev", "ws", "jwh", "aqua", "ploswater")
 
 load_dataset <- function(name) {
   e <- new.env()
@@ -72,7 +72,8 @@ scan_dataset <- function(name) {
       dataset = name,
       n_rows = nrow(x),
       das_text_hits = sum(str_detect(das, name_regex)),
-      repo_url_hits = sum(str_detect(links, domain))
+      repo_url_hits = sum(str_detect(links, domain)),
+      articles = sum(str_detect(das, name_regex) | str_detect(links, domain))
     )
   })
 }
