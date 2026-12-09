@@ -1,5 +1,5 @@
 ---
-title: "Case Study I: Authors in WASH for Development"
+title: "Case study: authors in WASHDEV"
 author: "Mian Zhong"
 
 ---

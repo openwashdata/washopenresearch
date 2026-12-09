@@ -16,6 +16,16 @@ Only the `ready-for-agent` role is in use, under its default label name.
 
 Single-context: one `CONTEXT.md` at the repo root and ADRs in `adr/`. `docs/` is the build folder of the package site and is not committed, so nothing is kept there.
 
+## README and site home
+
+This package pilots a Quarto README and deviates from the standard structure below in that point. The GitHub page and the home of the package site are two pages written from one set of sources:
+
+- `README.qmd` gives `README.md`, the short page GitHub shows.
+- `index.qmd` gives `index.md`, the home of the package site, with the interactive chart and the variable tables. pkgdown takes `index.md` before `README.md`.
+- Both include the text and the chart code in `man/fragments/`. Edit there, never in the two `.md` files.
+- Build both with `Rscript data-raw/build_pages.R`, not with `devtools::build_readme()` alone. The run also writes the charts and `pkgdown/assets/washopenresearch.bib`.
+- There is no `README.Rmd`, so `washr::update_citation()` does not maintain the DOI badge. The badge lines in `README.qmd` and `index.qmd` are kept by hand until washr supports the file.
+
 # --- pkgreview standards (from openwashdata/pkgreview) ---
 
 # openwashdata package standards

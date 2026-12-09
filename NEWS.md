@@ -260,6 +260,21 @@ What the update command added, from `data-raw/update-log.csv`:
   a phone or fax number. The README opens with a chart: where the
   data are, by the data availability statement, for the articles of
   each journal published since 2021.
+- The README is short, and the home of the package site is a page of its
+  own (#118). Both show the chart in a narrower shape that reads on a
+  phone, in a light and a dark version. On the site the chart is
+  interactive: pointing at a bar gives the number of articles. The site
+  lists the variables once per schema with an example value, in place of
+  a data preview and a table per dataset. The reference to cite is one
+  line to copy, and
+  <https://openwashdata.github.io/washopenresearch/washopenresearch.bib>
+  holds it as a BibTeX file. On a phone the logo, the headings and the
+  tables of the site fit the page.
+- The article "Missed Opportunity" covers all five journals up to 2026
+  with the statement types of this version, and its search for thirteen
+  WASH data platforms was run again on the statements of this version
+  (`data-raw/platforms/platform_mentions.csv`). The article on authors is
+  now titled "Case study: authors in WASHDEV".
 - After the review: the word cloud left the README, the plots of the
   README and of the article on authors have clearer labels, and the
   citation metadata name the package site

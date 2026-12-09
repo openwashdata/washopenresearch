@@ -1,0 +1,270 @@
+```{r}
+#| label: das-chart-code
+#| include: false
+# The chart at the top of README.qmd and index.qmd (included in both): where the data are, by
+# the data availability statement, per journal. One definition for the
+# static pair (light and dark) of the README and the interactive version of
+# the site home. Colours and font come from _brand.yml.
+
+library(dplyr)
+library(ggplot2)
+
+das_chart_alt <- paste(
+  "Horizontal stacked bar chart, one bar per journal, of the types of data",
+  "availability statement in articles published since 2021. In PLOS Water",
+  "38 percent of the statements name data in an online repository; in the",
+  "four IWA journals it is 1 to 4 percent, and two thirds or more say that",
+  "the data are in the paper."
+)
+
+das_chart_data <- function() {
+  statement_groups <- c(
+    "available in online repository" = "in an online repository",
+    "available online outside a repository" = "online outside a repository",
+    "in paper" = "in the paper",
+    "not shareable" = "not shareable"
+  )
+  group_levels <- c(unname(statement_groups), "other")
+
+  list(
+    "Journal of Water, Sanitation and Hygiene for Development" =
+      washopenresearch::washdev,
+    "Water Supply" = washopenresearch::ws,
+    "Journal of Water and Health" = washopenresearch::jwh,
+    "AQUA" = washopenresearch::aqua,
+    "PLOS Water" = washopenresearch::ploswater
+  ) |>
+    lapply(\(data) select(data, published_year, has_das, das_type)) |>
+    bind_rows(.id = "journal") |>
+    filter(published_year >= 2021, has_das) |>
+    mutate(
+      group = coalesce(statement_groups[as.character(das_type)], "other"),
+      group = factor(group, levels = group_levels)
+    ) |>
+    count(journal, group, name = "articles") |>
+    group_by(journal) |>
+    mutate(total = sum(articles), share = articles / total) |>
+    ungroup() |>
+    mutate(journal = forcats::fct_reorder(
+      journal, share * (group == "in an online repository"),
+      .fun = max
+    )) |>
+    arrange(journal, group) |>
+    group_by(journal) |>
+    mutate(
+      top = cumsum(share),
+      bottom = top - share,
+      middle = (top + bottom) / 2,
+      small = share < 0.06,
+      # Labels of small segments stand under the bar, kept apart.
+      beside = purrr::accumulate(
+        if_else(small, middle, -Inf),
+        \(previous, current) max(current, previous + 0.065),
+        .init = -0.05
+      )[-1]
+    ) |>
+    ungroup() |>
+    mutate(
+      position = as.numeric(journal),
+      label = scales::percent(share, accuracy = 1),
+      tooltip = paste0(
+        journal, "\n", label, " ", group, "\n",
+        scales::comma(articles), " of ", scales::comma(total), " articles"
+      )
+    )
+}
+
+# theme: "light" for a light page, "dark" for a dark one. The background is
+# transparent, so the chart takes the colour of the page it stands on.
+das_chart <- function(theme = c("light", "dark"), base_size = 14) {
+  theme <- match.arg(theme)
+  brand <- brand.yml::read_brand_yml("_brand.yml")
+  colour <- \(name) brand$color$palette[[name]]
+  font <- brand$typography$base$family
+  dark <- theme == "dark"
+
+  text_colour <- if (dark) colour("paper") else colour("ink")
+  title_colour <- if (dark) colour("owd_purple_light") else colour("owd_purple")
+  grid_colour <- if (dark) "#4a4a4a" else "#d9d9d9"
+  fills <- c(
+    "in an online repository" = colour("chart_1"),
+    "online outside a repository" = colour("chart_2"),
+    "in the paper" = colour("chart_3"),
+    "not shareable" = colour("chart_4"),
+    "other" = colour("owd_grey")
+  )
+  # Labels under the bar are text on the page, so on a dark page they take
+  # the light counterpart of each series colour.
+  label_colours <- if (dark) {
+    c(
+      "in an online repository" = colour("chart_1_light"),
+      "online outside a repository" = colour("chart_2_light"),
+      "in the paper" = colour("chart_3"),
+      "not shareable" = colour("chart_4_light"),
+      "other" = colour("owd_grey_light")
+    )
+  } else {
+    replace(fills, "in the paper", colour("chart_3_dark"))
+  }
+
+  shares <- das_chart_data()
+  journals <- distinct(shares, journal, position, total)
+
+  ggplot(shares) +
+    ggiraph::geom_rect_interactive(
+      aes(
+        ymin = position - 0.17, ymax = position + 0.17,
+        xmin = bottom, xmax = top, fill = group,
+        tooltip = tooltip, data_id = paste(journal, group)
+      )
+    ) +
+    # Journal and its number of articles above the bar.
+    geom_text(
+      data = journals,
+      aes(x = 0, y = position + 0.36, label = journal),
+      hjust = 0, fontface = "bold", size = base_size / 3.4,
+      family = font, colour = text_colour
+    ) +
+    geom_text(
+      data = journals,
+      aes(
+        x = 1, y = position + 0.36,
+        label = paste(scales::comma(total), "articles")
+      ),
+      hjust = 1, size = base_size / 3.4, family = font, colour = text_colour
+    ) +
+    geom_text(
+      data = \(data) filter(data, !small),
+      aes(x = middle, y = position, label = label),
+      colour = "white", fontface = "bold", size = base_size / 3.2,
+      family = font
+    ) +
+    geom_text(
+      data = \(data) filter(data, small),
+      aes(x = beside, y = position - 0.31, label = label, colour = group),
+      fontface = "bold", size = base_size / 3.6, family = font,
+      show.legend = FALSE
+    ) +
+    scale_x_continuous(
+      labels = scales::percent, breaks = seq(0, 1, 0.25),
+      limits = c(-0.06, 1.02), expand = expansion(mult = 0)
+    ) +
+    scale_y_continuous(expand = expansion(add = c(0.25, 0.15))) +
+    scale_fill_manual(values = fills) +
+    scale_colour_manual(values = label_colours) +
+    labs(
+      title = "In four of five WASH journals,\nunder 5% of articles deposit their data",
+      subtitle = paste(
+        "Where the data are, by the data availability statement.",
+        "Articles with a statement, published since 2021.",
+        sep = "\n"
+      ),
+      x = "Share of articles", y = NULL, fill = NULL
+    ) +
+    theme_minimal(base_size = base_size, base_family = font) +
+    theme(
+      text = element_text(colour = text_colour),
+      axis.text.x = element_text(colour = text_colour),
+      axis.text.y = element_blank(),
+      plot.title = element_text(face = "bold", colour = title_colour),
+      plot.title.position = "plot",
+      legend.position = "top",
+      legend.justification = "left",
+      legend.location = "plot",
+      legend.text = element_text(size = rel(0.9)),
+      legend.key.size = grid::unit(0.9, "lines"),
+      panel.grid.major.y = element_blank(),
+      panel.grid.minor = element_blank(),
+      panel.grid.major.x = element_line(colour = grid_colour),
+      plot.background = element_rect(fill = "transparent", colour = NA),
+      panel.background = element_rect(fill = "transparent", colour = NA),
+      legend.background = element_rect(fill = "transparent", colour = NA)
+    ) +
+    guides(fill = guide_legend(ncol = 2, byrow = TRUE))
+}
+
+# Write the static chart of one theme as a PNG with a transparent background.
+save_das_chart <- function(theme, file, width = 6.5, height = 7) {
+  ragg::agg_png(
+    file, width = width, height = height, units = "in", res = 192,
+    background = "transparent"
+  )
+  print(das_chart(theme))
+  invisible(grDevices::dev.off())
+}
+
+# Write the interactive chart of one theme as a page for a frame on the site
+# home. The JavaScript libraries go into one shared folder beside it.
+save_das_widget <- function(theme, file, width = 6.5, height = 7) {
+  widget <- ggiraph::girafe(
+    ggobj = das_chart(theme), width_svg = width, height_svg = height,
+    bg = "transparent",
+    check_fonts_dependencies = FALSE,
+    options = list(
+      ggiraph::opts_hover(css = "stroke:#ffffff;stroke-width:2px;"),
+      ggiraph::opts_tooltip(
+        css = paste0(
+          "background:", if (theme == "dark") "#f4f4f4" else "#1e1e1e", ";",
+          "color:", if (theme == "dark") "#1e1e1e" else "#f4f4f4", ";",
+          "padding:6px 8px;border-radius:4px;font-size:14px;",
+          "font-family:sans-serif;white-space:pre-line;"
+        )
+      ),
+      ggiraph::opts_toolbar(saveaspng = FALSE),
+      ggiraph::opts_sizing(rescale = TRUE)
+    )
+  )
+  # The page of the chart carries the brand font as two files of its own
+  # (regular and bold, from the fonts installed on this machine), so the
+  # frame asks no other server for it. ggiraph's default fonts are left out.
+  fonts <- systemfonts::system_fonts()
+  fonts <- fonts[
+    fonts$family == "Atkinson Hyperlegible Next" &
+      fonts$style %in% c("Regular", "Bold"),
+  ]
+  font_dir <- file.path(tempdir(), "brand-font")
+  dir.create(font_dir, showWarnings = FALSE)
+  file.copy(fonts$path, font_dir, overwrite = TRUE)
+  writeLines(
+    sprintf(
+      paste0(
+        "@font-face { font-family: 'Atkinson Hyperlegible Next'; ",
+        "font-weight: %s; src: url('%s') format('truetype'); }"
+      ),
+      ifelse(fonts$style == "Bold", "700", "400"), basename(fonts$path)
+    ),
+    file.path(font_dir, "font.css")
+  )
+  widget$dependencies <- c(
+    Filter(\(d) !grepl("^liberation", d$name), widget$dependencies),
+    list(htmltools::htmlDependency(
+      "brand-font", "1.0.0", src = font_dir, stylesheet = "font.css",
+      all_files = TRUE
+    ))
+  )
+  dir <- normalizePath(dirname(file))
+  htmlwidgets::saveWidget(
+    widget, file.path(dir, basename(file)),
+    selfcontained = FALSE, libdir = "chart-lib",
+    background = "transparent", title = "Where the data are, per journal"
+  )
+  # The page says which colour scheme it has. Without it a browser paints
+  # a white sheet behind the frame on a dark site. The chart fills the
+  # frame, without the margin a widget page has by default.
+  page <- readLines(file, warn = FALSE)
+  head_end <- grep("</head>", page, fixed = TRUE)[1]
+  page[head_end] <- sub(
+    "</head>",
+    paste0(
+      '<meta name="color-scheme" content="', theme, '">',
+      "<style>html, body { background: transparent !important; ",
+      "margin: 0 !important; padding: 0 !important; } ",
+      "#htmlwidget_container { inset: 0 !important; }</style>",
+      "</head>"
+    ),
+    page[head_end], fixed = TRUE
+  )
+  writeLines(page, file)
+  invisible(file)
+}
+```

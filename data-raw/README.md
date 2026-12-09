@@ -56,7 +56,7 @@ live in `data-raw/pipeline/`, one build function per dataset.
 | `ploswater` | `ploswater.csv` | `ploswater-das-fixes.csv` | `build_ploswater()` |
 
 After a build that changed a dataset, finish the package integration:
-`devtools::document()`, re-knit `README.Rmd`, and update the counts in the
+`devtools::document()`, run `Rscript data-raw/build_pages.R` (it builds `README.md` and `index.md`), and update the counts in the
 `Description` field of `DESCRIPTION` if needed.
 
 ### Validation gate
@@ -498,6 +498,7 @@ a review sheet, the next build overwrites it.
 | `remove_contact_details.R` | removed phone and fax numbers from the raw snapshots; kept as the record of that change | code review |
 | `check_reproducible.R` | compares a rebuild with the committed datasets | code review |
 | `run_tests.R`, `tests/` | tests of the pipeline code | code review |
+| `build_pages.R` | builds `README.md` and the site home `index.md` from `README.qmd`, `index.qmd` and `man/fragments/`, with the charts and the BibTeX file | with each release |
 | `removed-keys.csv` | articles deliberately removed from a dataset, with the reason | humans (curation) |
 | `pipeline/` | build, shared and writer functions of the pipeline | code review |
 | `helpers.R` | shared helpers (strict CSV reader, country lookup and cleaning, email masking) | code review |

@@ -1,0 +1,40 @@
+### Coverage and updates
+
+`ploswater` is updated monthly: each data release adds the articles
+published since the last one. The four datasets of the IWA journals
+(`washdev`, `ws`, `jwh`, `aqua`) are on hold since October 2026. The journal
+site refuses the client of this project since it identifies itself, and a
+request to IWA Publishing for access is in preparation. Until access is
+settled, these datasets hold the journal issues of version 0.5.0. The
+table shows what each dataset covers in this version.
+
+```{r, echo=FALSE}
+# The newest journal issue in a dataset, by volume and issue number
+latest_issue <- function(data) {
+  newest <- data[data$volume == max(data$volume), ]
+  number <- suppressWarnings(as.integer(sub("-.*", "", as.character(newest$issue))))
+  paste0("Vol. ", max(data$volume), " Issue ", newest$issue[which.max(number)])
+}
+
+coverage_row <- function(name, data, updates, latest) {
+  tibble::tibble(
+    Dataset = paste0("`", name, "`"),
+    Updates = updates,
+    Articles = format(nrow(data), big.mark = ","),
+    Years = paste(range(data$published_year, na.rm = TRUE), collapse = " to "),
+    `Latest issue` = latest
+  )
+}
+
+dplyr::bind_rows(
+  coverage_row("washdev", washdev, "on hold", latest_issue(washdev)),
+  coverage_row("ws", ws, "on hold", latest_issue(ws)),
+  coverage_row("jwh", jwh, "on hold", latest_issue(jwh)),
+  coverage_row("aqua", aqua, "on hold", latest_issue(aqua)),
+  coverage_row(
+    "ploswater", ploswater, "monthly",
+    paste0(latest_issue(ploswater), ", published up to ", max(ploswater$publication_date))
+  )
+) |>
+  knitr::kable(align = "llrll")
+```

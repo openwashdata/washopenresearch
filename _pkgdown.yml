@@ -68,3 +68,10 @@ reference:
   contents:
   - score_fair
   - das_in_paper_support
+
+articles:
+- title: "Articles"
+  navbar: ~
+  contents:
+  - "`articles/data-availability-washdev`"
+  - articles/examples
