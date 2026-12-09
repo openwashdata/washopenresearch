@@ -52,6 +52,13 @@ What the update command added, from `data-raw/update-log.csv`:
   values). A statement that fits none of the six levels now has a missing
   `das_type`, and its text is in `das`. No row count and no other column
   changed.
+- `issue` is text in every dataset. In `washdev` and `ploswater` it was an
+  integer up to version 0.6.0, while `ws`, `jwh` and `aqua` held text
+  because of combined issues ("1-2") and supplements ("S1"). The values
+  did not change. The four IWA datasets now have the same type in every
+  column and can be stacked with `dplyr::bind_rows()`. Use
+  `as.integer(issue)` for the issue number where a dataset holds whole
+  numbers only.
 - "available in online repository" has a strict meaning from this version
   on: the authors deposited the data of the study in a data repository
   (for example Zenodo, figshare, Dryad, OSF, a Dataverse, HydroShare, a
