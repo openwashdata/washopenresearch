@@ -1,7 +1,7 @@
 directory,file_name,variable_name,variable_type,description
 data,washdev.rda,paperid,integer,ID number of the paper on the journal website
 data,washdev.rda,volume,integer,Volume number of the journal
-data,washdev.rda,issue,integer,Issue number of the journal
+data,washdev.rda,issue,character,"Issue number of the journal, as text because combined issues (for example ""1-2"") occur"
 data,washdev.rda,paper_url,character,Official website url of the paper
 data,washdev.rda,journal,character,Full name of the journal
 data,washdev.rda,title,character,Title of the paper
@@ -29,7 +29,7 @@ data,washdev.rda,url_source,character,Publisher website of the paper
 data,washdev.rda,doi,character,DOI of the paper. Collected by the R scraper for recent articles and backfilled via Crossref for legacy rows (issue #20); NA where no Crossref match was found (see data-raw/washdev-doi-review.csv)
 data,ploswater.rda,paperid,character,DOI of the paper; identical to the doi variable
 data,ploswater.rda,volume,integer,Volume number of the journal; volume 1 is 2022
-data,ploswater.rda,issue,integer,Issue number of the journal
+data,ploswater.rda,issue,character,"Issue number of the journal, as text because combined issues (for example ""1-2"") occur"
 data,ploswater.rda,paper_url,character,Official website url of the paper
 data,ploswater.rda,journal,character,Full name of the journal
 data,ploswater.rda,title,character,Title of the paper

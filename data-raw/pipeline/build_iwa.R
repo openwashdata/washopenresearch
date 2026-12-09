@@ -60,20 +60,16 @@ iwa_das_rules <- function() {
 }
 
 # What differs between the IWA journals.
-# - integer_issue: washdev has no combined issues, so its issue is an integer;
-#   the other journals record combined issues such as "1-2" and keep text.
 # - split_supp_file_type: washdev lists one file type per supplement file,
 #   "; "-delimited like the other multi-value columns; the other journals
 #   keep the scraper's " & " separator.
 iwa_config <- function(journal) {
   r_scraper_journal <- list(
-    integer_issue = FALSE,
     split_supp_file_type = FALSE,
     das_rules = iwa_das_rules()
   )
   configs <- list(
     washdev = list(
-      integer_issue = TRUE,
       split_supp_file_type = TRUE,
       das_rules = washdev_das_rules()
     ),
@@ -183,10 +179,6 @@ build_iwa <- function(raw_file, config, repositories_file,
       supp_has_data_file = supp_has_data_file(is_supp, supp_file_type),
       .after = supp_url
     )
-
-  if (config$integer_issue) {
-    data <- dplyr::mutate(data, issue = as.integer(issue))
-  }
 
   # Backfilled DOIs only fill articles the scraper found no DOI for.
   if (!is.null(doi_backfill_file)) {

@@ -6,7 +6,9 @@
 ploswater_raw_col_types <- function() {
   readr::cols(
     volume = readr::col_integer(),
-    issue = readr::col_integer(),
+    # issue is text in every dataset: the IWA journals have combined
+    # issues ("1-2") and supplements ("S1")
+    issue = readr::col_character(),
     publication_date = readr::col_date(),
     published_year = readr::col_integer(),
     is_supp = readr::col_logical(),

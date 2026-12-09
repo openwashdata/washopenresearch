@@ -19,7 +19,7 @@
 #' \describe{
 #'   \item{paperid}{DOI of the paper, identical to the doi variable}
 #'   \item{volume}{Volume number of the journal; volume 1 is 2022}
-#'   \item{issue}{Issue number of the journal}
+#'   \item{issue}{Issue number of the journal, as text because combined issues (for example "1-2") occur}
 #'   \item{paper_url}{Official website url of the paper}
 #'   \item{journal}{Full name of the journal}
 #'   \item{title}{Title of the paper}
