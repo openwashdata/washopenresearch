@@ -250,13 +250,13 @@ Scraped from iwaponline.com by data-raw/iwa_scraping.R (#33)."><meta property="o
     },
     {
       "@type": "PropertyValue",
-      "name": "washdev.url_source",
-      "description": "Publisher website of the paper"
+      "name": "washdev.doi",
+      "description": "DOI of the paper. Collected by the R scraper for recent articles and backfilled via Crossref for legacy rows (issue #20); NA where no Crossref match was found (see data-raw/washdev-doi-review.csv)"
     },
     {
       "@type": "PropertyValue",
-      "name": "washdev.doi",
-      "description": "DOI of the paper. Collected by the R scraper for recent articles and backfilled via Crossref for legacy rows (issue #20); NA where no Crossref match was found (see data-raw/washdev-doi-review.csv)"
+      "name": "washdev.url_source",
+      "description": "Publisher website of the paper"
     },
     {
       "@type": "PropertyValue",
@@ -1059,11 +1059,11 @@ Scraped from iwaponline.com by data-raw/iwa_scraping.R (#33).</p>
 <dt>keywords</dt>
 <dd><p>Keywords of the paper, separated by "; "</p></dd>
 
-<dt>url_source</dt>
-<dd><p>Publisher website of the paper</p></dd>
-
 <dt>doi</dt>
 <dd><p>DOI of the paper. Collected by the R scraper; populated for every row</p></dd>
+
+<dt>url_source</dt>
+<dd><p>Publisher website of the paper</p></dd>
 
 
 </dl></div>

@@ -150,13 +150,13 @@ A tibble with 1819 rows and 28 columns:
 
   Keywords of the paper, separated by "; "
 
-- url_source:
-
-  Publisher website of the paper
-
 - doi:
 
   DOI of the paper. Collected by the R scraper; populated for every row
+
+- url_source:
+
+  Publisher website of the paper
 
 ## Source
 
