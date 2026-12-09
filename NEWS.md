@@ -1,3 +1,5 @@
+# washopenresearch (development version)
+
 # washopenresearch 1.0.0
 
 Version 1.0.0 holds five datasets, each a whole journal: `washdev`, `ws`,
