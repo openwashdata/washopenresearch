@@ -186,8 +186,6 @@ Up to version 0.6.0 the package also held the two small datasets
 stay available in the release
 <https://github.com/openwashdata/washopenresearch/releases/tag/v0.6.0>.
 
-![Word cloud of the most frequent keywords in articles of the Journal of Water, Sanitation and Hygiene for Development, with water, sanitation, and hygiene appearing largest](man/figures/washdev_wordcloud.png){width="515"}
-
 ## Installation
 
 You can install the development version of washopenresearch from
@@ -474,20 +472,6 @@ ggplot(data = head(keywords_freq, 20)) +
     x = "Keyword", y = "Number of articles"
   ) +
   theme_bw()
-```
-
-```{r washdev_wordcloud, echo=FALSE, eval=FALSE}
-
-keywords_freq <- keywords_freq |>
-  rename(word=Var1, freq=Freq) |>
-  as.data.frame()
-
-wc <- wordcloud2(keywords_freq)
-library("webshot")
-library("htmlwidgets")
-# webshot::install_phantomjs()
-saveWidget(wc, "man/figures/wc.html", selfcontained = F)
-webshot("man/figures/wc.html", "man/figures/washdev_wordcloud.png", delay = 3)
 ```
 
 ## Method
