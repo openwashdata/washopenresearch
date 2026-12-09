@@ -22,3 +22,7 @@
 ^inst/extdata$
 ^prompts$
 ^paper$
+^_brand\.yml$
+^logos$
+^adr$
+^CLAUDE\.md\.backup$

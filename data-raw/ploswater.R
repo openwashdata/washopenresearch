@@ -52,6 +52,10 @@ source("data-raw/helpers.R")
 source("data-raw/scrape_plan.R")
 # For the identification, the robots.txt check and the pacing
 source("data-raw/client.R")
+# store_xml(): every downloaded XML is kept on disk
+source("data-raw/ploswater_xml.R")
+# article_supp_nodes(), supp_node_file_type()
+source("data-raw/pipeline/ploswater_fulltext.R")
 
 SEARCH_URL <- "https://api.plos.org/search"
 ARTICLE_XML_URL <- "https://journals.plos.org/water/article/file?id=%s&type=manuscript"
@@ -129,26 +133,21 @@ fetch_article_list <- function(rows_per_page = 100, policy) {
 # Article XML --------------------------------------------------------------
 
 fetch_article_xml <- function(doi) {
-  request(sprintf(ARTICLE_XML_URL, doi)) |>
+  text <- request(sprintf(ARTICLE_XML_URL, doi)) |>
     req_user_agent(client_user_agent()) |>
     req_retry(max_tries = 3) |>
     req_perform() |>
-    resp_body_string() |>
-    read_xml()
+    resp_body_string()
+  # Kept on disk (not in git) for the scan of the full text
+  store_xml(doi, text)
+  read_xml(text)
 }
 
-#' Extract file type markers like "(DOCX)" from a supplementary-material
-#' caption; fall back to the mimetype attribute when absent.
-supp_file_type <- function(node) {
-  marker <- xml_text(xml_find_all(node, ".//caption//p"))
-  marker <- str_match(paste(marker, collapse = " "), "\\(([A-Za-z0-9]+)\\)")[, 2]
-  if (!is.na(marker)) return(str_to_lower(marker))
-  mimetype <- xml_attr(node, "mimetype")
-  if (is.na(mimetype)) NA_character_ else basename(mimetype)
-}
-
+# The supplementary files of the article itself, without the attachments of
+# the peer review history, and their file types: see
+# data-raw/pipeline/ploswater_fulltext.R.
 parse_supp <- function(xml) {
-  nodes <- xml_find_all(xml, "//supplementary-material")
+  nodes <- article_supp_nodes(xml)
   hrefs <- xml_attr(nodes, "href")
   # xlink:href="info:doi/10.1371/journal.pwat.NNNNNNN.sNNN"; the stable
   # download URL is the article-file endpoint with type=supplementary
@@ -161,7 +160,7 @@ parse_supp <- function(xml) {
     is_supp = length(nodes) > 0,
     num_supp = length(nodes),
     supp_file_type = if (length(nodes) == 0) NA_character_ else
-      paste(map_chr(nodes, supp_file_type), collapse = "; "),
+      paste(map_chr(nodes, supp_node_file_type), collapse = "; "),
     supp_url = if (length(nodes) == 0) NA_character_ else
       paste(supp_url, collapse = "; ")
   )
@@ -257,8 +256,11 @@ parse_das <- function(xml) {
   # state a password. Credentials do not enter the raw snapshot. The plain
   # record URL and the rest of the sentence stay.
   das_text <- if (inherits(node, "xml_missing")) NA_character_ else
-    # Credentials and addresses inside the statement never reach the snapshot
-    redact_inline_emails(remove_credentials(str_squish(xml_text(node))))
+    # Credentials, addresses and phone numbers inside the statement never
+    # reach the snapshot
+    redact_phone_numbers(
+      redact_inline_emails(remove_credentials(str_squish(xml_text(node))))
+    )
   c(
     list(has_das = !is.na(das_text), das = das_text),
     das_repositories(node, if (is.na(das_text)) "" else das_text)

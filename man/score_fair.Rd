@@ -8,8 +8,8 @@ score_fair(data)
 }
 \arguments{
 \item{data}{A data frame with the columns \code{has_das}, \code{das_type},
-\code{das_repo_url}, \code{das_repo_name}, and \code{supp_file_type}. The washdev,
-uncnewsletter, and ploswater datasets all carry these. \code{das_repo_name} is
+\code{das_repo_url}, \code{das_repo_name}, and \code{supp_file_type}. The washdev and
+ploswater datasets carry these. \code{das_repo_name} is
 optional; when absent, the repository signal falls back to \code{das_repo_url}.}
 }
 \value{

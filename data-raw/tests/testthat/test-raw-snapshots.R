@@ -80,6 +80,27 @@ test_that("no raw snapshot has an email address in an affiliation column", {
   }
 })
 
+# Older article pages print the phone and fax number of the author after the
+# affiliation, and a few statements give the number of a committee or a data
+# custodian. Neither enters a raw snapshot.
+test_that("no raw snapshot has a phone or fax number", {
+  for (name in raw_snapshots) {
+    raw <- read_raw_text(name)
+    affiliations <- dplyr::select(raw, dplyr::contains("affiliation"))
+    expect_identical(
+      dplyr::mutate(
+        affiliations, dplyr::across(dplyr::everything(), strip_affiliation_contact)
+      ),
+      affiliations,
+      label = paste0("the affiliation columns of ", name, ".csv with contact details cut")
+    )
+    expect_identical(
+      redact_phone_numbers(raw$das), raw$das,
+      label = paste0("the statements of ", name, ".csv with phone numbers masked")
+    )
+  }
+})
+
 # The PLOS Water search was once paged without a sort order and returned two
 # articles twice. The downloader keeps one row per DOI.
 test_that("the PLOS Water snapshot has one row per DOI", {

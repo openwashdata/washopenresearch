@@ -3,8 +3,7 @@
 #
 # Runs the IWA journals (washdev, jwh, aqua, ws) one after the other, with a
 # cooldown in between so that they never compete for the same IP address and
-# trip the site's throttle, then PLOS Water. The UNC newsletter and the data
-# papers are frozen and have no acquisition step.
+# trip the site's throttle, then PLOS Water.
 #
 # Each scraper runs as its own R process. The IWA scraper and the PLOS Water
 # downloader define helper functions with the same names, so in one session
@@ -15,7 +14,8 @@
 #
 # data-raw/update-log.csv gets one row per journal and run: the date, the
 # journal, the journal issues and the rows the run added, whether the
-# scraper finished, and the user agent string the run identified with.
+# scraper finished, and the user agent string the run identified with,
+# without the contact address.
 #
 # Slow and unattended by design: the IWA scrapers pause between pages. Run
 # from the package root and keep the machine awake:
@@ -42,13 +42,26 @@ SOURCES <- list(
   jwh = list(script = "data-raw/iwa_scraping.R", args = "jwh", site = "iwa"),
   aqua = list(script = "data-raw/iwa_scraping.R", args = "aqua", site = "iwa"),
   ws = list(script = "data-raw/iwa_scraping.R", args = "ws", site = "iwa"),
-  ploswater = list(script = "data-raw/ploswater.R", args = character(), site = "plos")
+  ploswater = list(
+    script = "data-raw/ploswater.R", args = character(), site = "plos",
+    # Run after the scraper, in this order, and only when the step before
+    # finished: the "Accessible Data" link of the new article pages, then
+    # the scan of the kept full text for supplementary files and code
+    then = c("data-raw/ploswater_accessible_data.R", "data-raw/ploswater_fulltext.R")
+  )
 )
 
 # Run one scraper in a fresh R process and return its exit status. Its
 # output goes straight to the console.
 run_scraper <- function(scraper) {
-  system2(file.path(R.home("bin"), "Rscript"), c(scraper$script, scraper$args))
+  rscript <- file.path(R.home("bin"), "Rscript")
+  status <- system2(rscript, c(scraper$script, scraper$args))
+  for (script in scraper$then) {
+    if (!identical(as.integer(status), 0L)) break
+    message("----- ", script, " -----")
+    status <- system2(rscript, script)
+  }
+  status
 }
 
 snapshot_path <- function(journal) file.path("data-raw", paste0(journal, ".csv"))
@@ -61,6 +74,7 @@ update_sources <- function(journals = names(SOURCES), run = run_scraper,
                            log_path = UPDATE_LOG) {
   # Every scraper identifies with this string; computing it here stops the
   # whole run before the first scraper when the contact address is unset.
+  # The log row keeps the string without the address (update_log_row()).
   user_agent <- client_user_agent()
   rows <- list()
   for (k in seq_along(journals)) {

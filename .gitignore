@@ -27,3 +27,9 @@ data-raw/private/
 
 # Rendered versions of the JeSLIB paper (paper/render.R), rebuilt from the sources
 paper/out/
+docs/
+
+# Article XML of PLOS Water kept by data-raw/ploswater_xml.R, listed in
+# its manifest.csv with sha256 checksums
+data-raw/ploswater-xml/
+CLAUDE.md.backup

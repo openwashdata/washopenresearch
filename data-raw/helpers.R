@@ -17,44 +17,69 @@ collapse_list_col <- function(x) {
 # (see apply_decisions() in data-raw/pipeline/), not by hard-coded ID vectors.
 # The lookup's messages about unmatched names are silenced: every unmatched
 # affiliation is listed in the dataset's country review sheet.
+#
+# A value the lookup does not know gets two more tries, in this order, and
+# a value the lookup knows is never touched by them:
+# 1. with typographic apostrophes written as the plain one ("People\u2019s"
+#    reads "People's"), because the lookup knows some names in one form only;
+# 2. with the country taken from the end of the value, for an affiliation
+#    whose last comma is missing ("Texas United States of America"). See
+#    country_at_end().
 to_un_country_name <- function(x) {
+  result <- lookup_un_country_name(x)
+  retry <- is.na(result) & !is.na(x)
+  if (any(retry)) {
+    plain <- plain_apostrophes(x[retry])
+    found <- lookup_un_country_name(plain)
+    found[is.na(found)] <- country_at_end(plain[is.na(found)])
+    result[retry] <- found
+  }
+  result
+}
+
+# The lookup itself: exact matches only, NA for a name it does not know.
+lookup_un_country_name <- function(x) {
   suppressMessages(
     countries::country_name(x, to = "UN_en", fuzzy_match = FALSE)
   )
 }
 
-# The data journals harvested for the `datapapers` dataset (issue #28).
-# Used by 01_datapapers_acquire.R (which API to query) and
-# build_datapapers() in data-raw/pipeline/ (url_source lookup).
-datapapers_journals <- function() {
-  dplyr::tribble(
-    ~journal,              ~publisher,           ~issn,       ~api,        ~url_source,
-    "Scientific Data",     "Nature Portfolio",   "2052-4463", "crossref",  "nature.com",
-    "Data in Brief",       "Elsevier",           "2352-3409", "crossref",  "sciencedirect.com",
-    "Gates Open Research", "F1000",              "2572-4754", "europepmc", "gatesopenresearch.org",
-    "F1000Research",       "F1000",              "2046-1402", "europepmc", "f1000research.com",
-    "GigaScience",         "Oxford University Press", "2047-217X", "crossref", "academic.oup.com",
-    "GigaByte",            "GigaScience Press",  "2709-4715", "crossref",  "gigabytejournal.com",
-    "Data",                "MDPI",               "2306-5729", "crossref",  "mdpi.com"
-  )
+# Typographic apostrophes and accents used as apostrophes, as the plain one.
+plain_apostrophes <- function(x) {
+  gsub("[\u2018\u2019\u02BC\u0060\u00B4]", "'", x)
 }
 
-# WASH search terms used for the Crossref/Europe PMC queries and for the
-# auto-relevance flag at the screening step. Extending the list is a
-# one-line diff; every harvested row records which term(s) matched it.
-datapapers_search_terms <- function() {
-  c(
-    "water sanitation" = "water AND sanitation",
-    "hygiene"          = "hygiene",
-    "wash"             = "WASH",
-    "drinking water"   = "drinking water",
-    "wastewater"       = "wastewater",
-    "sanitation"       = "sanitation",
-    "handwashing"      = "handwashing",
-    "latrine"          = "latrine",
-    "water quality"    = "water quality",
-    "faecal sludge"    = "faecal sludge"
-  )
+# Words that tie a country name to what stands before it. A country name at
+# the end of a value does not count when one of them precedes it: "New
+# Mexico" is not Mexico, "University of Georgia" is not Georgia, and a
+# misspelt "... and Northern Ireland" is not Ireland.
+COUNTRY_NAME_JOINERS <- c(
+  "and", "of", "the", "de", "del", "la", "new", "north", "northern", "south",
+  "southern", "east", "eastern", "west", "western", "central", "saint", "st",
+  "great", "republic", "democratic", "people's", "united", "federal",
+  "islamic", "arab", "american", "british", "french", "dutch", "papua",
+  "equatorial"
+)
+
+# The UN name of the country a value ends with, or NA. The longest run of
+# words at the end of the value that the lookup knows wins, unless the word
+# before it is one of COUNTRY_NAME_JOINERS. The value as a whole is not
+# tried; to_un_country_name() has done that.
+country_at_end <- function(x, max_words = 8) {
+  out <- rep(NA_character_, length(x))
+  words <- strsplit(trimws(x), "\\s+")
+  for (i in seq_along(x)) {
+    w <- words[[i]]
+    n <- length(w)
+    if (is.na(x[i]) || n < 2) next
+    starts <- seq(max(2, n - max_words + 1), n)
+    candidates <- vapply(starts, function(k) paste(w[k:n], collapse = " "), character(1))
+    names_found <- lookup_un_country_name(candidates)
+    before <- tolower(gsub("[.,;:()]", "", w[starts - 1]))
+    usable <- !is.na(names_found) & !before %in% COUNTRY_NAME_JOINERS
+    if (any(usable)) out[i] <- names_found[which(usable)[1]]
+  }
+  out
 }
 
 # Rewrite an expired Silverchair pre-signed CDN link to a stable DOI URL
@@ -84,39 +109,6 @@ canonicalize_silverchair_url <- function(url) {
 strip_silverchair_signature <- function(url) {
   is_cdn <- !is.na(url) & stringr::str_detect(url, "silverchair-cdn\\.com")
   ifelse(is_cdn, stringr::str_remove(url, "\\?.*$"), url)
-}
-
-# Decode the target URL out of a Google Scholar alert redirect (issue #10).
-# uncnewsletter carries a few paper_url values of the form
-# https://scholar.google.com/scholar_url?url=<target>&...&scisig=... The target
-# is URL-encoded in the `url=` parameter; the scisig token also trips secret
-# scanners. A value that is not a Scholar redirect is returned unchanged.
-decode_scholar_redirect <- function(url) {
-  is_scholar <- !is.na(url) & stringr::str_detect(url, "scholar\\.google\\.com/scholar_url")
-  target <- stringr::str_match(url, "[?&]url=([^&]+)")[, 2]
-  decoded <- vapply(target, function(t) if (is.na(t)) NA_character_ else utils::URLdecode(t),
-                    character(1), USE.NAMES = FALSE)
-  ifelse(is_scholar & !is.na(decoded), decoded, url)
-}
-
-# Parse a repository name from a data-repository URL.
-parse_repo_name <- function(url) {
-  dplyr::case_when(
-    is.na(url) ~ NA_character_,
-    stringr::str_detect(url, "zenodo\\.org") ~ "Zenodo",
-    stringr::str_detect(url, "datadryad\\.org|doi\\.org/10\\.5061/dryad") ~ "Dryad",
-    stringr::str_detect(url, "figshare\\.com|doi\\.org/10\\.6084") ~ "Figshare",
-    stringr::str_detect(url, "osf\\.io") ~ "OSF",
-    stringr::str_detect(url, "dataverse|doi\\.org/10\\.7910") ~ "Dataverse",
-    stringr::str_detect(url, "github\\.com") ~ "GitHub",
-    stringr::str_detect(url, "mendeley|doi\\.org/10\\.17632") ~ "Mendeley Data",
-    stringr::str_detect(url, "pangaea\\.de") ~ "PANGAEA",
-    stringr::str_detect(url, "ncbi\\.nlm\\.nih\\.gov|ebi\\.ac\\.uk") ~ "NCBI/EBI",
-    stringr::str_detect(url, "gigadb\\.org") ~ "GigaDB",
-    stringr::str_detect(url, "gbif\\.org|doi\\.org/10\\.15468|doi\\.org/10\\.15470") ~ "GBIF",
-    stringr::str_detect(url, "ieee-dataport\\.org|doi\\.org/10\\.21227") ~ "IEEE DataPort",
-    TRUE ~ "other"
-  )
 }
 
 # Repair invalid UTF-8 in character columns.
@@ -160,7 +152,7 @@ iwa_raw_col_types <- function() {
   readr::cols(
     paperid = readr::col_integer(),
     volume = readr::col_integer(),
-    published_year = readr::col_double(),
+    published_year = readr::col_integer(),
     is_supp = readr::col_logical(),
     num_supp = readr::col_integer(),
     num_authors = readr::col_integer(),
@@ -269,6 +261,81 @@ redact_stated_passwords <- function(x) {
 # enters a raw snapshot, and the build applies it again to every text column.
 remove_credentials <- function(x) {
   redact_stated_passwords(strip_url_tokens(x))
+}
+
+# Cut the contact details an article page prints after an affiliation.
+# Older articles of the IWA journals end the affiliation with the phone and
+# fax number of the author and a label for the email address, for example
+# "..., South Africa Tel.: +27 ... Fax: +27 ... E-mail:". Everything from the
+# first such label to the end of the value goes, and so does a phone number
+# that stands without a label. The label needs its colon, so that a place
+# name such as Tel-Aviv stays. A value that held
+# nothing but contact details becomes NA.
+strip_affiliation_contact <- function(x) {
+  if (!is.character(x)) return(x)
+  label <- stringr::regex(
+    paste0(
+      "\\s*[(\\[]?\\s*(corresponding author[;:,]?\\s*)?[(]?",
+      "(\\b(tel(ephone)?|phone(/fax)?|fax|mobile)|e-?mails?)\\b\\.?\\s*:.*$"
+    ),
+    ignore_case = TRUE, dotall = TRUE
+  )
+  # a number without a label: international with a plus sign or 00, or North
+  # American, as 555-555-5555 or (555) 555-5555
+  number <- paste0(
+    "([(]?(\\+|\\b00)[0-9]{1,3}[)]?[ -]?[(]?[0-9][0-9 ()-]{6,}[0-9]",
+    "|\\b(0?1-)?[0-9]{3}-[0-9]{3}-[0-9]{4}\\b",
+    "|\\([0-9]{3}\\) ?[0-9]{3}-[0-9]{4})"
+  )
+  has_contact <- !is.na(x) &
+    (stringr::str_detect(x, label) | stringr::str_detect(x, number))
+  cleaned <- x[has_contact] |>
+    stringr::str_remove(label) |>
+    stringr::str_remove_all(paste0(",?\\s*", number)) |>
+    # what the cut leaves at the end: spaces, commas, an opening bracket
+    stringr::str_remove("[\\s,;(\\[\u2013-]+$")
+  x[has_contact] <- dplyr::na_if(cleaned, "")
+  x
+}
+
+# Mask phone and fax numbers inside a statement. A few data availability
+# statements give the number of an ethics committee or a data custodian. The
+# sentence stays and the number is replaced by a marker, as an email address
+# is. Three forms occur: an international number with a plus sign, a number
+# after a label (Tel, Phone, Fax), and a North American number with the
+# area code in brackets.
+redact_phone_numbers <- function(x) {
+  if (!is.character(x)) return(x)
+  marker <- "[phone removed]"
+  digits <- "[0-9(][0-9 ()-]{6,}[0-9]"
+  x |>
+    stringr::str_replace_all(
+      "[(]?\\+[0-9]{1,3}[)]?[ -]?[(]?[0-9][0-9 ()-]{5,}[0-9]", marker
+    ) |>
+    stringr::str_replace_all(
+      stringr::regex(
+        paste0("\\b((tel(ephone)?|phone|fax|mobile)\\b[a-z ./]*:\\s*)", digits,
+               "( \\(ext\\. [0-9]+\\))?"),
+        ignore_case = TRUE
+      ),
+      paste0("\\1", marker)
+    ) |>
+    stringr::str_replace_all("\\([0-9]{3}\\) ?[0-9]{3}-[0-9]{4}", marker)
+}
+
+# Keep phone and fax numbers out of a dataset: the tail of contact details
+# in the affiliation columns is cut, and numbers inside a statement are
+# masked. The scrapers apply the same two functions before a value enters a
+# raw snapshot, and the build applies them again.
+remove_contact_details <- function(data) {
+  data |>
+    dplyr::mutate(dplyr::across(
+      dplyr::any_of(c(
+        "first_author_affiliation", "correspondence_author_affiliation"
+      )),
+      strip_affiliation_contact
+    )) |>
+    dplyr::mutate(dplyr::across(dplyr::any_of("das"), redact_phone_numbers))
 }
 
 # Keep author email addresses and credentials out of a dataset before it is

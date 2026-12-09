@@ -14,7 +14,10 @@ clean_dataset <- function() {
       "Data are available at https://zenodo.org/records/1 (password [removed]).",
       NA
     ),
-    das_type = factor(c("in paper", "available in online repository", NA))
+    das_type = factor(
+      c("in paper", "available in online repository", NA),
+      levels = das_type_levels()
+    )
   )
 }
 
@@ -28,7 +31,7 @@ gate_files <- function(data = clean_dataset(), name = "ws", removed = NULL) {
       file_name = paste0(name, ".rda"),
       variable_name = names(data),
       variable_type = "x",
-      description = "x"
+      description = ifelse(names(data) == "das_type", das_type_description(), "x")
     ),
     dictionary
   )
@@ -101,6 +104,18 @@ test_that("an address inside a factor level is rejected", {
   expect_error(validate(data), "no_inline_addresses.*das_type")
 })
 
+test_that("a phone number after an affiliation is rejected", {
+  data <- clean_dataset()
+  data$first_author_affiliation[1] <- "Makerere University, Uganda Tel: +99 12 345 6789"
+  expect_error(validate(data), "no_contact_numbers.*first_author_affiliation")
+})
+
+test_that("a phone number inside a statement is rejected", {
+  data <- clean_dataset()
+  data$das[1] <- "Data on request from the ministry, Tel: +99 417 889 000."
+  expect_error(validate(data), "no_contact_numbers.*das")
+})
+
 test_that("an access token in a URL is rejected", {
   data <- clean_dataset()
   data$das[2] <- paste0("https://zenodo.org/records/1?tok", "en=", "abc.def.ghi")
@@ -120,19 +135,43 @@ test_that("a statement flag without statement text is rejected", {
   expect_error(validate(data), "statement_text")
 })
 
+test_that("a das_type with a statement as a level is rejected", {
+  data <- clean_dataset()
+  levels(data$das_type) <- c(levels(data$das_type), "All relevant data are on a shelf.")
+  expect_error(validate(data), "statement_type_levels")
+})
+
+test_that("a das_type that does not declare all six levels is rejected", {
+  data <- clean_dataset()
+  data$das_type <- droplevels(data$das_type)
+  expect_error(validate(data), "statement_type_levels")
+})
+
+test_that("a das_type with the levels in another order is rejected", {
+  data <- clean_dataset()
+  data$das_type <- factor(data$das_type, levels = rev(das_type_levels()))
+  expect_error(validate(data), "statement_type_levels")
+})
+
+test_that("a das_type that is text is rejected", {
+  data <- clean_dataset()
+  data$das_type <- as.character(data$das_type)
+  expect_error(validate(data), "statement_type_levels")
+})
+
+test_that("a dictionary that describes das_type in other words is rejected", {
+  files <- gate_files()
+  dictionary <- readr::read_csv(files$dictionary, col_types = readr::cols(.default = "c"))
+  dictionary$description[dictionary$variable_name == "das_type"] <-
+    "Type of the data availability statement"
+  readr::write_csv(dictionary, files$dictionary)
+  expect_error(validate(clean_dataset(), files = files), "statement_type_description")
+})
+
 test_that("a country value that is not a UN name is rejected", {
   data <- clean_dataset()
   data$first_author_affiliation_country[1] <- "UGA"
   expect_error(validate(data), "un_country_names.*UGA")
-})
-
-test_that("a frozen dataset with a changed row count is rejected", {
-  data <- clean_dataset()
-  files <- gate_files(data, name = "uncnewsletter")
-  expect_error(
-    validate(data, name = "uncnewsletter", files = files),
-    "frozen_row_count.*expected 173"
-  )
 })
 
 test_that("an article lost since the last release is rejected", {
@@ -160,4 +199,51 @@ test_that("every broken rule is named in one message", {
   error <- tryCatch(validate(data), error = function(e) conditionMessage(e))
   expect_match(error, "unique_key")
   expect_match(error, "statement_text")
+})
+
+# One article, one row (#100) ---------------------------------------------
+
+iwa_keyed_dataset <- function() {
+  data <- clean_dataset()
+  data$paper_url <- sprintf(
+    "https://iwaponline.com/ws/article/1/1/%d/%d/A-title", c(1L, 9L, 17L), data$paperid
+  )
+  data$doi <- c("10.2166/ws.2001.0001", "10.2166/ws.2001.0002", NA)
+  data
+}
+
+validate_keyed <- function(data) {
+  validate(data, files = gate_files(data = data))
+}
+
+test_that("a dataset with one row per DOI and article address passes", {
+  data <- iwa_keyed_dataset()
+  expect_identical(validate_keyed(data), data)
+})
+
+test_that("a DOI on two rows is rejected, and missing DOIs are not counted", {
+  data <- iwa_keyed_dataset()
+  data$doi[3] <- NA
+  data$doi[2] <- toupper(data$doi[1])
+  expect_error(validate_keyed(data), "unique_doi.*10\\.2166/ws\\.2001\\.0001")
+  data$doi[1:2] <- NA
+  expect_no_error(validate_keyed(data))
+})
+
+test_that("an article address on two rows is rejected", {
+  data <- iwa_keyed_dataset()
+  data$paper_url[2] <- data$paper_url[1]
+  expect_error(validate_keyed(data), "unique_paper_url")
+})
+
+test_that("a paperid that differs from the one in the address is rejected", {
+  data <- iwa_keyed_dataset()
+  data$paper_url[2] <- "https://iwaponline.com/ws/article/1/1/9/99/A-title"
+  expect_error(validate_keyed(data), "paperid_in_paper_url.*2")
+})
+
+test_that("an address of another site is not read for a paperid", {
+  data <- iwa_keyed_dataset()
+  data$paper_url <- sprintf("https://example.org/article?id=%d", 7:9)
+  expect_no_error(validate_keyed(data))
 })

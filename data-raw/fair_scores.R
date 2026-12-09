@@ -1,4 +1,4 @@
-# Apply the FAIR rubric (score_fair(), issue #19) across the three datasets and
+# Apply the FAIR rubric (score_fair(), issue #19) across the datasets and
 # summarise the distribution per dataset and per year. This is a reporting
 # script, not part of the package build; it documents how the rubric behaves on
 # the current data and produces the headline numbers for the vignette.
@@ -8,6 +8,11 @@
 #
 # Output: data-raw/fair-scores-summary.csv (per dataset and year, mean of each
 # FAIR dimension and the total).
+#
+# The committed output was written on 2026-07-23 and has not been written
+# again since. It still holds the rows of
+# uncnewsletter, a dataset that was removed after version 0.6.0, so this
+# script no longer scores it.
 
 library(dplyr)
 library(purrr)
@@ -15,7 +20,7 @@ library(readr)
 
 devtools::load_all(quiet = TRUE)
 
-datasets <- list(washdev = washdev, uncnewsletter = uncnewsletter, ploswater = ploswater)
+datasets <- list(washdev = washdev, ploswater = ploswater)
 
 scored <- imap_dfr(datasets, function(d, name) {
   score_fair(d) |>

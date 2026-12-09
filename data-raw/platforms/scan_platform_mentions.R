@@ -3,8 +3,8 @@
 # availability statement, do they point to the sector's data platforms?
 #
 # Scans the data availability statement text (`das`) and the parsed repository
-# links (`das_repo_url`) of washdev, uncnewsletter, ploswater, and (when built)
-# datapapers for each platform's domain and name, and writes a hit-count table.
+# links (`das_repo_url`) of washdev and ploswater for each platform's domain
+# and name, and writes a hit-count table.
 #
 # Run from the package root:
 #   Rscript data-raw/platforms/scan_platform_mentions.R
@@ -12,6 +12,11 @@
 # Output: data-raw/platforms/platform_mentions.csv (one row per platform x
 # dataset, with das-text hits and repo-url hits). This is descriptive evidence
 # for the vignette, not a package dataset.
+#
+# The committed output was written on 2026-08-20 with the data of version
+# 0.3.0 and has not been written again since. It still holds the rows of
+# uncnewsletter and datapapers, two datasets that were removed after version
+# 0.6.0, so this script no longer scans them.
 
 library(dplyr)
 library(stringr)
@@ -40,9 +45,7 @@ platform_patterns <- tribble(
   "KoboToolbox",                  "kobotoolbox\\.org",  "kobotoolbox|\\bkobo\\b"
 )
 
-datasets <- c("washdev", "uncnewsletter", "ploswater")
-# Include datapapers once it has been built (issue #28).
-if (file.exists("data/datapapers.rda")) datasets <- c(datasets, "datapapers")
+datasets <- c("washdev", "ploswater")
 
 load_dataset <- function(name) {
   e <- new.env()

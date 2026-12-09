@@ -1,0 +1,37 @@
+paperid,das_type,reason
+77655,on request,The data are available on request from the corresponding author and are not public for privacy or ethical reasons. Decided by the maintainer on 2026-10-05.
+77954,available in online repository,"The processed data and the script are in a data package on Zenodo with a DOI. Raw data go by request, and other data are in the paper. Decided by the maintainer on 2026-10-05."
+80613,on request,The data are available on request to the corresponding author. Decided by the maintainer on 2026-10-05.
+83043,on request,Readers are asked to contact the corresponding author. Decided by the maintainer on 2026-10-05.
+84988,on request,"The data cannot be made public, and readers are told to contact the author. Decided by the maintainer on 2026-10-05."
+85304,available online outside a repository,"The data are uploaded on GitHub, which is no data repository. Decided by the maintainer on 2026-12-06."
+87069,on request,The data can be made available to readers if needed. Decided by the maintainer on 2026-10-05.
+87618,on request,The data can be obtained from the corresponding author on request. Decided by the maintainer on 2026-10-05.
+91413,available in online repository,The data and codes are available under a dataset DOI of Mendeley Data. Decided by the maintainer on 2026-10-05.
+92500,available online outside a repository,The statement points to public sources that the authors did not deposit to: an input-output table in a statistical yearbook on a government website. Such sources are online outside a data repository. Decided by the maintainer on 2026-12-06.
+93055,on request,All data will be made available to readers if needed. Decided by the maintainer on 2026-10-05.
+95208,available online outside a repository,The statement points to public sources that the authors did not deposit to: the water database of the USDA Agricultural Research Service. Such sources are online outside a data repository. Decided by the maintainer on 2026-12-06.
+95801,no data generated,"The statement says there are no data available, and the article has no supplementary files. Decided by the maintainer on 2026-10-05."
+96700,on request,The data are not yet public and can be requested from the corresponding authors. Decided by the maintainer on 2026-10-05.
+97038,in paper,"The standard sentence on data in the paper or its Supplementary Information, with a capital R in ""Relevant"" that the rule does not match. Decided by the maintainer on 2026-10-05."
+99908,on request,The data will be available upon reasonable request. Decided by the maintainer on 2026-10-05.
+99913,available in online repository,The data are uploaded to figshare with a DOI. Decided by the maintainer on 2026-10-05.
+101479,no data generated,"The statement says the data are available online as listed in the references, and the article generated no data of its own. Decided by the maintainer on 2026-12-06."
+102367,available online outside a repository,"The statement points to public sources that the authors did not deposit to: the climate data portals of GPCC, NASA POWER, Climate Engine and CRU. Such sources are online outside a data repository. Decided by the maintainer on 2026-12-06."
+105423,in paper,The data are provided in the supplementary file. Decided by the maintainer on 2026-10-05.
+105267,available online outside a repository,The statement points to public sources that the authors did not deposit to: the websites of Melbourne Water and the Bureau of Meteorology. Such sources are online outside a data repository. Decided by the maintainer on 2026-12-06.
+106504,on request,The data may be shared upon request. Decided by the maintainer on 2026-10-05.
+106867,on request,The data will be made available to readers on reasonable request. Decided by the maintainer on 2026-10-05.
+107850,available in online repository,The data are on OpenEI with a DOI. Decided by the maintainer on 2026-10-05.
+107859,in paper,The statement says all relevant data are available in the manuscript. Decided by the maintainer on 2026-10-05.
+110212,on request,"The repository is not public, and the authors will consider access upon reasonable request. Decided by the maintainer on 2026-10-05."
+111061,,"Only the Google Earth Engine scripts are linked, and the statement says nothing about the ground measurements, so it fits none of the levels. Decided by the maintainer on 2026-10-05."
+78442,none,"The data are in a dissertation in a university publication repository. An earlier publication is no place that holds the data, so the statement fits none of the levels, although the rule gives one for the link. Decided by the maintainer on 2026-12-06."
+92062,none,"The link is the DOI of an earlier journal article. An earlier publication is no place that holds the data, so the statement fits none of the levels, although the rule gives one for the link. Decided by the maintainer on 2026-12-06."
+82428,available in online repository,"The statement opens with the standard sentence on online repositories, then asks readers to contact the author for data sources and names no repository. The level records what the standard sentence says. Decided by the maintainer on 2026-12-07."
+83515,available online outside a repository,The statement gives a short link (goo.gl) whose target is not known from the statement. Decided by the maintainer on 2026-12-07.
+94154,available online outside a repository,"The link is a PDF in the publication repository of UCLouvain (DIAL), likely a thesis. Decided by the maintainer on 2026-12-07."
+86324,available in online repository,"The statement holds the standard sentence on data that cannot be made public and an offer on reasonable request, and the runoff data of the paper are deposited on Zenodo. The most open place that holds data decides. Decided by the maintainer on 2026-12-07."
+89090,on request,"The statement holds the standard sentence on data that cannot be made public and adds that data will be made available on request. The standard sentence alone is ""not shareable"" since 2026-12-06; the level built in follows the added offer and is the one the statement had before. Decided by the maintainer on 2026-12-07."
+84080,available online outside a repository,"The data can be downloaded from the webpage of a hydrology bureau, and the code and a regulation are available on request. The most open place that holds data decides. Decided by the maintainer on 2026-12-07."
+99523,available online outside a repository,"The statement is the standard sentence on data in the paper, followed by a link to a shared online spreadsheet with all the data. The most open place decides. Decided by the maintainer on 2026-12-07."

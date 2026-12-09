@@ -22,23 +22,23 @@ knitr::opts_chunk$set(
 )
 
 library(tidyverse)
-library(wordcloud2)
 ```
 
-# washopenresearch
+# washopenresearch <a href="https://openwashdata.org"><img src="man/figures/logo.png" align="right" width="120" alt="openwashdata" /></a>
 
 <!-- badges: start -->
 
 [![License: CC BY
 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![R-CMD-check](https://github.com/openwashdata/washopenresearch/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/openwashdata/washopenresearch/actions/workflows/R-CMD-check.yaml)
-[![DOI](https://zenodo.org/badge/734215029.svg)](https://zenodo.org/doi/10.5281/zenodo.11185699)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.11185699.svg)](https://zenodo.org/doi/10.5281/zenodo.11185699)
 
 <!-- badges: end -->
 
-The goal of washopenresearch is to provide an overview of open research
-data related to Water Sanitation and Hygiene (WASH). The current version
-contains seven datasets from the following sources:
+washopenresearch is an R data package about data sharing in water,
+sanitation and hygiene (WASH) research. For each published article, it
+records whether and how the authors made their data available. The
+current version contains five datasets from the following sources:
 
 -   `washdev`: Open access journal [*Journal of Water, Sanitation and
     Hygiene for Development*](https://iwaponline.com/washdev)
@@ -47,23 +47,144 @@ contains seven datasets from the following sources:
     Health*](https://iwaponline.com/jwh)
 -   `aqua`: Journal [*AQUA - Water Infrastructure, Ecosystems and
     Society*](https://iwaponline.com/aqua)
--   `uncnewsletter`: Research section of the newsletter [North Carolina
-    Water
-    News](https://waterinstitute.unc.edu/our-work/nc-water-news-newsletter)
 -   `ploswater`: Open access journal [*PLOS
     Water*](https://journals.plos.org/water/)
--   `datapapers`: WASH-related data papers in seven dedicated data
-    journals ([Scientific
-    Data](https://www.nature.com/sdata/), [Data in
-    Brief](https://www.sciencedirect.com/journal/data-in-brief), [Gates
-    Open Research](https://gatesopenresearch.org),
-    [F1000Research](https://f1000research.com),
-    [GigaScience](https://academic.oup.com/gigascience),
-    [GigaByte](https://gigabytejournal.com), and
-    [Data](https://www.mdpi.com/journal/data)), harvested from Crossref
-    and Europe PMC
 
-![Word cloud of the most frequent keywords in articles of the Journal of Water, Sanitation and Hygiene for Development, with water, sanitation, and hygiene appearing largest](man/figures/washdev_wordcloud.png){width="515"}
+```{r das_repository_share, echo=FALSE, dev="ragg_png", fig.width=8, fig.height=5, fig.alt="Horizontal stacked bar chart, one bar per journal, of the types of data availability statement in articles published since 2021. In PLOS Water 38 percent of the statements name data in an online repository; in the four IWA journals it is 2 to 4 percent, and two thirds or more say that the data are in the paper."}
+statement_groups <- c(
+  "available in online repository" = "in an online repository",
+  "available online outside a repository" = "online outside a repository",
+  "in paper" = "in the paper",
+  "not shareable" = "not shareable"
+)
+# Colours and font of the openwashdata brand, read from _brand.yml.
+brand <- brand.yml::read_brand_yml("_brand.yml")
+brand_colour <- \(name) brand$color$palette[[name]]
+brand_font <- brand$typography$base$family
+group_colours <- c(
+  "in an online repository" = brand_colour("chart_1"),
+  "online outside a repository" = brand_colour("chart_2"),
+  "in the paper" = brand_colour("chart_3"),
+  "not shareable" = brand_colour("chart_4"),
+  "other" = brand_colour("owd_grey")
+)
+
+statement_shares <- list(
+  "Journal of Water,\nSanitation and Hygiene\nfor Development" =
+    washopenresearch::washdev,
+  "Water Supply" = washopenresearch::ws,
+  "Journal of Water\nand Health" = washopenresearch::jwh,
+  "AQUA" = washopenresearch::aqua,
+  "PLOS Water" = washopenresearch::ploswater
+) |>
+  lapply(\(data) select(data, published_year, has_das, das_type)) |>
+  bind_rows(.id = "journal") |>
+  filter(published_year >= 2021, has_das) |>
+  mutate(
+    group = coalesce(statement_groups[as.character(das_type)], "other"),
+    group = factor(group, levels = names(group_colours))
+  ) |>
+  count(journal, group, name = "articles") |>
+  group_by(journal) |>
+  mutate(total = sum(articles), share = articles / total) |>
+  ungroup() |>
+  mutate(journal = fct_reorder(
+    journal, share * (group == "in an online repository"), .fun = max
+  )) |>
+  arrange(journal, group) |>
+  group_by(journal) |>
+  mutate(
+    top = cumsum(share),
+    bottom = top - share,
+    middle = (top + bottom) / 2,
+    small = share < 0.045,
+    # Labels of small segments stand under the bar, kept apart.
+    beside = purrr::accumulate(
+      if_else(small, middle, -Inf),
+      \(previous, current) max(current, previous + 0.045),
+      .init = -0.035
+    )[-1]
+  ) |>
+  ungroup() |>
+  mutate(
+    position = as.numeric(journal),
+    label = scales::percent(share, accuracy = 1)
+  )
+
+ggplot(statement_shares) +
+  geom_rect(
+    aes(
+      ymin = position - 0.3, ymax = position + 0.3,
+      xmin = bottom, xmax = top, fill = group
+    )
+  ) +
+  geom_text(
+    data = \(data) filter(data, !small),
+    aes(x = middle, y = position, label = label),
+    colour = "white", fontface = "bold", size = 3.8, family = brand_font
+  ) +
+  geom_text(
+    data = \(data) filter(data, small),
+    aes(x = beside, y = position - 0.42, label = label, colour = group),
+    fontface = "bold", size = 3.3, family = brand_font, show.legend = FALSE
+  ) +
+  geom_text(
+    data = \(data) distinct(data, position, total),
+    aes(
+      x = 1.015, y = position,
+      label = paste(scales::comma(total), "articles")
+    ),
+    hjust = 0, size = 3.6, family = brand_font,
+    colour = brand_colour("ink")
+  ) +
+  scale_y_continuous(
+    breaks = seq_along(levels(statement_shares$journal)),
+    labels = levels(statement_shares$journal)
+  ) +
+  scale_x_continuous(
+    labels = scales::percent, breaks = seq(0, 1, 0.25),
+    limits = c(-0.04, 1.2), expand = expansion(mult = 0)
+  ) +
+  scale_fill_manual(values = group_colours) +
+  scale_colour_manual(values = group_colours) +
+  labs(
+    title = "In four of five WASH journals, under 5% of articles deposit their data",
+    subtitle = paste(
+      "Where the data are, by the data availability statement.",
+      "Articles with a statement,\npublished since 2021"
+    ),
+    x = "Share of articles",
+    y = NULL,
+    fill = "The data are"
+  ) +
+  theme_minimal(base_size = 12, base_family = brand_font) +
+  theme(
+    text = element_text(colour = brand_colour("ink")),
+    axis.text = element_text(colour = brand_colour("ink")),
+    plot.title = element_text(
+      face = "bold", colour = brand_colour("owd_purple")
+    ),
+    plot.title.position = "plot",
+    legend.position = "top",
+    legend.justification = "left",
+    legend.location = "plot",
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank()
+  ) +
+  guides(fill = guide_legend(nrow = 2))
+```
+
+Since 2021 almost every article in these journals has a data availability
+statement. In the four IWA journals, fewer than 1 in 20 of these
+statements name data in an online repository, and two thirds or more say
+that the data are in the paper. The groups are the levels of `das_type`;
+"other" holds the statements "on request", "no data generated" and those
+that fit no level.
+
+Up to version 0.6.0 the package also held the two small datasets
+`uncnewsletter` and `datapapers`. They were removed after that version and
+stay available in the release
+<https://github.com/openwashdata/washopenresearch/releases/tag/v0.6.0>.
 
 ## Installation
 
@@ -96,19 +217,22 @@ read_csv("data-raw/dictionary.csv") |>
 
 ## Data
 
-The package provides access to seven datasets `washdev`, `ws`, `jwh`,
-`aqua`, `uncnewsletter`, `ploswater`, and `datapapers`. Each dataset collects
+The package provides access to five datasets `washdev`, `ws`, `jwh`,
+`aqua`, and `ploswater`. Each dataset collects
 information on scientific articles about (1) article metadata (e.g.
 title, first author, correspondence author), (2) supplementary material
-information, (3) data availability statement or linked data repository,
-and (4) semantic information (e.g. keywords or abstract).
+information, (3) data availability statement, and (4) semantic
+information (e.g. keywords). `ploswater` also records (5) whether and
+where the authors shared their code (`code_type`, `code_url`,
+`code_source`).
 
-Author email addresses were removed in version 0.4.0. They are personal
-data, and the research questions this package serves use author country,
-data availability statement type, keywords and supplementary counts
-rather than contact details. Author names, affiliations and ORCIDs are
-kept, since ORCIDs are persistent public identifiers built for
-attribution.
+Author email addresses were removed in version 0.4.0, and the phone and
+fax numbers that older articles print after an affiliation in version
+1.0.0. They are personal data, and the research questions this package
+serves use author country, data availability statement type, keywords
+and supplementary counts rather than contact details. Author names,
+affiliations and ORCIDs are kept, since ORCIDs are persistent public
+identifiers built for attribution.
 
 ```{r}
 library(washopenresearch)
@@ -116,9 +240,12 @@ library(washopenresearch)
 
 ### Coverage and updates
 
-Five datasets are updated monthly. Each data release adds the journal
-issues published since the last one. `uncnewsletter` and `datapapers` are
-frozen: they are still built with every release but no longer updated. The
+`ploswater` is updated monthly: each data release adds the articles
+published since the last one. The four datasets of the IWA journals
+(`washdev`, `ws`, `jwh`, `aqua`) are on hold since October 2026. The journal
+site refuses the client of this project since it identifies itself, and a
+request to IWA Publishing for access is in preparation. Until access is
+settled, these datasets hold the journal issues of version 0.5.0. The
 table shows what each dataset covers in this version.
 
 ```{r, echo=FALSE}
@@ -140,16 +267,14 @@ coverage_row <- function(name, data, updates, latest) {
 }
 
 dplyr::bind_rows(
-  coverage_row("washdev", washdev, "monthly", latest_issue(washdev)),
-  coverage_row("ws", ws, "monthly", latest_issue(ws)),
-  coverage_row("jwh", jwh, "monthly", latest_issue(jwh)),
-  coverage_row("aqua", aqua, "monthly", latest_issue(aqua)),
+  coverage_row("washdev", washdev, "on hold", latest_issue(washdev)),
+  coverage_row("ws", ws, "on hold", latest_issue(ws)),
+  coverage_row("jwh", jwh, "on hold", latest_issue(jwh)),
+  coverage_row("aqua", aqua, "on hold", latest_issue(aqua)),
   coverage_row(
     "ploswater", ploswater, "monthly",
     paste0(latest_issue(ploswater), ", published up to ", max(ploswater$publication_date))
-  ),
-  coverage_row("uncnewsletter", uncnewsletter, "frozen", "newsletter ceased in May 2024"),
-  coverage_row("datapapers", datapapers, "frozen", "harvested on 23 July 2026")
+  )
 ) |>
   knitr::kable(align = "llrll")
 ```
@@ -265,32 +390,6 @@ readr::read_csv("data-raw/dictionary.csv") |>
   kableExtra::scroll_box(height = "200px")
 ```
 
-### uncnewsletter
-
-The dataset `uncnewsletter` contains data on a curated list of articles
-published at the Research section of the newsletter North Carolina Water
-News. It has `r nrow(uncnewsletter)` observations from 2020 to 2023.
-The newsletter ceased publication in May 2024, so this dataset is a
-frozen source.
-
-```{r}
-uncnewsletter |> 
-  head(3) |> 
-  gt::gt() |>
-  gt::as_raw_html()
-```
-
-For an overview of the variable descriptions, see the following table.
-
-```{r echo=FALSE, message=FALSE, warning=FALSE}
-readr::read_csv("data-raw/dictionary.csv") |>
-  dplyr::filter(file_name == "uncnewsletter.rda") |>
-  dplyr::select(variable_name:description) |>
-  knitr::kable() |>
-  kableExtra::kable_styling("striped") |>
-  kableExtra::scroll_box(height = "200px")
-```
-
 ### ploswater
 
 The dataset `ploswater` contains data on all articles of the journal
@@ -320,35 +419,6 @@ readr::read_csv("data-raw/dictionary.csv") |>
   kableExtra::scroll_box(height = "200px")
 ```
 
-### datapapers
-
-The dataset `datapapers` contains WASH-related data papers published in
-seven dedicated data journals, identified from Crossref and Europe PMC
-metadata and screened for relevance (see `data-raw/README.md` for the
-pipeline). It has `r nrow(datapapers)` observations. The dataset is
-frozen: it was harvested once and its screening is closed. Because a data
-paper exists to describe a shared dataset, `data_repo_url` and
-`data_repo` take the role that the data availability statement variables
-play in the other two datasets.
-
-```{r}
-datapapers |>
-  head(3) |>
-  gt::gt() |>
-  gt::as_raw_html()
-```
-
-For an overview of the variable descriptions, see the following table.
-
-```{r echo=FALSE, message=FALSE, warning=FALSE}
-readr::read_csv("data-raw/dictionary.csv") |>
-  dplyr::filter(file_name == "datapapers.rda") |>
-  dplyr::select(variable_name:description) |>
-  knitr::kable() |>
-  kableExtra::kable_styling("striped") |>
-  kableExtra::scroll_box(height = "200px")
-```
-
 ## Example
 
 ### washdev
@@ -370,13 +440,13 @@ washdev |>
                  y = count)) +
     labs(title = "Top 10 countries of first author",
         subtitle = "in the Journal of Water, Sanitation and Hygiene for Development",
-        x = "First Author Country", y = "Count") +
+        x = "Country of the first author", y = "Number of articles") +
     scale_x_discrete(labels = scales::label_wrap(15))+
     coord_flip() +
     theme_classic()
 ```
 
-2.  What are the top choices of keywords in WASH Dev?
+2.  What are the top choices of keywords in WASHDEV?
 
 Each publication may provide a list of keywords, typically 5-7, to
 summarize the topics of the article. Here we compile all keywords and
@@ -396,58 +466,12 @@ keywords_freq <- washdev$keywords |>
 ggplot(data = head(keywords_freq, 20)) +
   geom_bar(aes(x = reorder(Var1, Freq), y=Freq), stat = "identity") +
   coord_flip() +
-  labs(title = "Top 20 Keywords in WASH Dev Journal", x = "Keywords", y = "Count") +
+  labs(
+    title = "Top 20 keywords",
+    subtitle = "in the Journal of Water, Sanitation and Hygiene for Development",
+    x = "Keyword", y = "Number of articles"
+  ) +
   theme_bw()
-```
-
-```{r washdev_wordcloud, echo=FALSE, eval=FALSE}
-
-keywords_freq <- keywords_freq |>
-  rename(word=Var1, freq=Freq) |>
-  as.data.frame()
-
-wc <- wordcloud2(keywords_freq)
-library("webshot")
-library("htmlwidgets")
-# webshot::install_phantomjs()
-saveWidget(wc, "man/figures/wc.html", selfcontained = F)
-webshot("man/figures/wc.html", "man/figures/washdev_wordcloud.png", delay = 3)
-```
-
-### uncnewsletter
-
-1.  What are the top 10 source websites of the publications selected by
-    the newsletter?
-
-```{r uncnewsletter_source_websites}
-uncnewsletter |> 
-  group_by(url_source) |>
-  summarise(count=n()) |>
-  arrange(desc(count)) |>
-  head(10) |>
-  ggplot() +
-    geom_col(aes(x = reorder(url_source, count), 
-                 y = count)) +
-   labs(title = "Top 10 publication websites",
-        subtitle = "in the selection of North Carolina Water News",
-        x = "Website URL", y = "Count") +
-   scale_x_discrete(labels = scales::label_wrap(15))+
-   coord_flip() +
-   theme_classic()
-```
-
-### datapapers
-
-1.  How many papers per journal, and how many resolve to a data
-    repository?
-
-```{r}
-datapapers |>
-  group_by(journal) |>
-  summarise(papers = n(),
-            with_repository_link = sum(!is.na(data_repo_url))) |>
-  arrange(desc(papers)) |>
-  knitr::kable()
 ```
 
 ## Method
@@ -474,34 +498,41 @@ cleaning that follows is shared too: `process_iwa_journal()` in
 country standardisation and the multi-value fields, while the data
 availability statement mapping and the review files stay per-journal.
 
-Statements that no rule maps keep their full text and are listed in a
-review file per journal (`data-raw/*-das-review.csv`), so nothing is
-silently reclassified. The same applies to affiliations whose country
+A statement that no rule maps has no `das_type` and is listed in a
+review file per journal (`data-raw/*-das-review.csv`) until a row in the
+journal's decision sheet (`data-raw/*-das-fixes.csv`) settles it, so
+nothing is silently reclassified. The same applies to affiliations whose country
 could not be standardised (`data-raw/*-country-review.csv`).
 
-### datapapers
+`das_type` has the same six levels in every dataset: "in paper",
+"on request", "available in online repository", "available online outside
+a repository", "not shareable" and "no data generated". "available in
+online repository" means that the authors deposited the data of the study
+in a data repository. `data-raw/data-repositories.csv` lists the hosts
+that count. "available online outside a repository" covers the authors'
+own data outside a data repository (GitHub or a similar platform alone, a
+file sharing link) and public third party sources the authors did not
+deposit to (portals of governments, agencies and survey programmes).
 
-The collection of `datapapers` is fully scripted in R. Crossref is
-queried by journal ISSN and Europe PMC by journal name (for the
-F1000-platform journals) with a fixed list of WASH search terms; the
-harvest is committed as a raw snapshot with the retrieval date and
-matching query terms recorded per row. Relevance screening and country
-corrections are captured in committed CSV decision sheets keyed on DOI,
-so the pipeline runs end-to-end non-interactively. See
-`data-raw/README.md` for the run order.
+"in paper" covers data in the manuscript and data in the supplementary
+materials. `supp_has_data_file` tells the two apart as far as file types
+can: it is `TRUE` when the supplementary materials include a data file
+such as a spreadsheet, a CSV file or an archive, and `FALSE` when they
+hold documents or images only. It does not say what a file holds.
 
-### uncnewsletter
+`ploswater` has two variables on what the journal shows. Some article
+pages of PLOS Water carry a button "Accessible Data";
+`accessible_data_url` is the link behind it and `accessible_data_in_das`
+says whether the statement names that link. The button marks a link to a
+place online, a code repository included. It does not say that the data
+of the study are there.
 
-The collection of `uncnewsletter` is a combination of web scraping and
-manual annotation. We first use the newsletter archive to scrape all
-publication website links. The code can be found at
-`inst/python/uncnewsletter_scraping.py`, which was removed from the
-package when the Python tooling went (#17); it is recoverable from the
-git history. Two annotators worked on the
-manual extraction of the needed variables on these publications. For
-each publication, an annotator follows the guide to fill in the value on
-an collaborative spreadsheet. The guide is converted into the data
-dictionary for this dataset.
+`ploswater` also says whether an article shares analysis code. `code_type`
+is the place ("in repository with DOI", "on hosting platform", "in
+supplement", "on request" or "nothing stated"), `code_url` the link and
+`code_source` whether the article names the code in its statement, in its
+text or in both. "nothing stated" means that the article names no shared
+code. It does not say that no code exists.
 
 ## Data acquisition, legal basis and ethics
 
@@ -511,22 +542,24 @@ facts, author names, affiliations and ORCID iDs, and keywords. PLOS Water
 comes from the PLOS search API and the article XML. The four IWA journals
 come from paced crawling of open access article pages on iwaponline.com,
 which offers no API; IWA's rights page states that its open access
-licences allow crawling. `datapapers` came from the Crossref and Europe PMC
-APIs, `uncnewsletter` from the newsletter archive by hand; both are
-frozen.
+licences allow crawling.
 
 **What is not collected.** Author email addresses left the datasets in
-0.4.0 and the raw snapshots in 0.5.0; earlier releases and the git
-history still carry them (#94 plans their removal). Access tokens, passwords and signed links inside statements are
-removed before storage.
+0.4.0 and the raw snapshots in 0.5.0, and the git history was rewritten
+on 5 October 2026 to remove them from every earlier commit (#94). Ten
+addresses that authors wrote inside a data availability statement remain
+in review tables of earlier commits. Phone and fax numbers printed after
+an affiliation or inside a statement left the datasets and the raw
+snapshots in 1.0.0 (#108); earlier commits and the releases up to 0.6.0
+still carry them. Access tokens, passwords and signed links inside
+statements are removed before storage.
 
 **Legal basis.** Reproduction for scientific research under Article 24d
 of the Swiss Copyright Act (the package is maintained in Switzerland)
 and, in the publishers' jurisdictions, text and data mining for research
 under Articles 3 and 4 of EU Directive 2019/790 and section 29A of the
 UK Copyright, Designs and Patents Act. The data are bibliographic facts under
-CC BY 4.0. Abstracts in `datapapers` keep the licence
-of their article; Data in Brief articles can be CC BY-NC-ND.
+CC BY 4.0.
 
 **How the clients behave.** Every client identifies the project, version
 and contact address, checks each host's robots.txt before a run, honours
@@ -545,6 +578,8 @@ Data are available as
 [CC-BY](https://github.com/openwashdata/washopenresearch/blob/main/LICENSE.md).
 
 ## Citation
+
+Published by openwashdata, <https://openwashdata.org>.
 
 Please cite this package using:
 
