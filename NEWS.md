@@ -252,6 +252,11 @@ What the update command added, from `data-raw/update-log.csv`:
   a phone or fax number. The README opens with a chart: where the
   data are, by the data availability statement, for the articles of
   each journal published since 2021.
+- After the review: the word cloud left the README, the plots of the
+  README and of the article on authors have clearer labels, and the
+  citation metadata name the package site
+  <https://openwashdata.github.io/washopenresearch/> as the address of
+  the package.
 - `das_type`: every statement that no rule maps is now decided row by row
   in a decision sheet per dataset, `data-raw/<dataset>-das-fixes.csv`
   (`paperid` or `doi`, `das_type`, `reason`). The sheets of `washdev`,
