@@ -509,7 +509,7 @@ a review sheet, the next build overwrites it.
 | `*_issues.csv` | cached list of journal issues per IWA journal | scrapers |
 | `ploswater.csv` | raw snapshot of the PLOS Water download | `ploswater.R` |
 | `private/` | signed supplement links and other files that are not committed | scrapers |
-| `journalwash4d.xlsx`, `journalwash4d_cleaned.xlsx` | early manual collection for the washdev source; not referenced by any script, kept for provenance | frozen |
+| `journalwash4d_cleaned.xlsx` | early manual collection for the washdev source, one row per article with its abstract; not referenced by any script, kept for provenance. The raw output it was cleaned from, `journalwash4d.xlsx`, was removed after version 0.6.0 and stays in the git history | frozen |
 | `washdev-country-fixes.csv`, `washdev-supp-type-fixes.csv` | decision sheets keyed on `paperid` | humans (curation) |
 | `washdev-record-fixes.csv` | decision sheet of the title and DOI of an article the scraper read wrongly, keyed on `paperid` | humans (curation) |
 | `washdev-das-fixes.csv`, `ws-das-fixes.csv`, `jwh-das-fixes.csv`, `aqua-das-fixes.csv` | decision sheets of `das_type`, keyed on `paperid` | humans (curation) |
