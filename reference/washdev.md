@@ -16,6 +16,8 @@ washdev
 
 ### `washdev`
 
+A tibble with 1173 rows and 28 columns:
+
 - paperid:
 
   ID number of the paper on the journal website
@@ -26,7 +28,9 @@ washdev
 
 - issue:
 
-  Issue number of the journal
+  Issue number of the journal; a combined issue (for example "5-6") has
+  its first number, and a supplement issue (for example "S1") has no
+  number and is missing
 
 - paper_url:
 
@@ -153,3 +157,43 @@ washdev
   DOI of the paper. Collected by the R scraper for recent articles and
   backfilled via Crossref for legacy rows (issue \#20); NA where no
   Crossref match was found.
+
+## Source
+
+IWA Publishing, <https://iwaponline.com/washdev>. Collected from the
+article pages by `data-raw/iwa_scraping.R`. The site was last accessed
+before 5 October 2026.
+
+## Examples
+
+``` r
+head(washdev)
+#> # A tibble: 6 × 28
+#>   paperid volume issue paper_url   journal title published_year is_supp num_supp
+#>     <int>  <int> <int> <chr>       <chr>   <chr>          <int> <lgl>      <int>
+#> 1   28742      1     1 https://iw… Journa… Edit…           2011 FALSE          0
+#> 2   28745      1     1 https://iw… Journa… The …           2011 FALSE          0
+#> 3   28743      1     1 https://iw… Journa… Vert…           2011 FALSE          0
+#> 4   28744      1     1 https://iw… Journa… The …           2011 TRUE           1
+#> 5   28746      1     1 https://iw… Journa… Perf…           2011 FALSE          0
+#> 6   28747      1     1 https://iw… Journa… Impa…           2011 FALSE          0
+#> # ℹ 19 more variables: supp_file_type <chr>, supp_url <chr>,
+#> #   supp_has_data_file <lgl>, num_authors <int>, first_author_name <chr>,
+#> #   first_author_affiliation <chr>, first_author_affiliation_country <chr>,
+#> #   first_author_orcid <chr>, correspondence_author_name <chr>,
+#> #   correspondence_author_affiliation <chr>,
+#> #   correspondence_author_affiliation_country <chr>,
+#> #   correspondence_author_orcid <chr>, has_das <lgl>, das <chr>, …
+
+# Number of articles by type of data availability statement
+table(washdev$das_type, useNA = "ifany")
+#> 
+#>                              in paper                            on request 
+#>                                   372                                     6 
+#>        available in online repository available online outside a repository 
+#>                                    19                                    24 
+#>                         not shareable                     no data generated 
+#>                                   122                                     0 
+#>                                  <NA> 
+#>                                   630 
+```

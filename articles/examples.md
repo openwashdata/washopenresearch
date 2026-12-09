@@ -41,8 +41,8 @@ First, we can have a look at the distribution of the number of authors.
 ggplot(data = washdev, aes(x = num_authors)) +
   geom_histogram() +
   labs(title = "Number of authors",
-       subtitle = "from publications of The Journal of Water Sanitation and Hygiene for Development",
-       x = "Number of Authors", y = "Count")
+       subtitle = "Articles of the Journal of Water, Sanitation and Hygiene for Development",
+       x = "Number of authors", y = "Number of articles")
 ```
 
 ![](examples_files/figure-html/num_author-1.png)
@@ -65,9 +65,12 @@ washdev |>
                  y = count)) +
     coord_flip() +
     scale_x_discrete(labels = scales::label_wrap(20))+
-    labs(x = "Country", y = "Count",
-         title = "Top 10 countries of first author",
-         subtitle = "in publications of The Journal of WASH for Development (2011-2023)") +
+    labs(x = "Country of the first author", y = "Number of articles",
+         title = "Top 10 countries of first authors",
+         subtitle = paste0(
+           "Journal of Water, Sanitation and Hygiene for Development, ",
+           min(washdev$published_year), " to ", max(washdev$published_year)
+         )) +
     theme_light()
 ```
 
@@ -88,9 +91,13 @@ washdev |>
                  y = count)) +
     coord_flip() +
     scale_x_discrete(labels = scales::label_wrap(20))+
-    labs(x = "Country", y = "Count",
-         title = "Top 10 countries of correspondence author",
-         subtitle = "in publications of The Journal of WASH for Development (2011-2023)") +
+    labs(x = "Country of the correspondence author",
+         y = "Number of articles",
+         title = "Top 10 countries of correspondence authors",
+         subtitle = paste0(
+           "Journal of Water, Sanitation and Hygiene for Development, ",
+           min(washdev$published_year), " to ", max(washdev$published_year)
+         )) +
     theme_light()
 ```
 

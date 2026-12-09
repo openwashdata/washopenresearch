@@ -15,18 +15,24 @@ current version contains five datasets from the following sources:
 - `ploswater`: Open access journal [*PLOS
   Water*](https://journals.plos.org/water/)
 
+![Horizontal stacked bar chart, one bar per journal, of the types of
+data availability statement in articles published since 2021. In PLOS
+Water 38 percent of the statements name data in an online repository; in
+the four IWA journals it is 2 to 4 percent, and two thirds or more say
+that the data are in the
+paper.](reference/figures/README-das_repository_share-1.png)
+
+Since 2021 almost every article in these journals has a data
+availability statement. In the four IWA journals, fewer than 1 in 20 of
+these statements name data in an online repository, and two thirds or
+more say that the data are in the paper. The groups are the levels of
+`das_type`; “other” holds the statements “on request”, “no data
+generated” and those that fit no level.
+
 Up to version 0.6.0 the package also held the two small datasets
 `uncnewsletter` and `datapapers`. They were removed after that version
 and stay available in the release
 <https://github.com/openwashdata/washopenresearch/releases/tag/v0.6.0>.
-
-![Word cloud of the most frequent keywords in articles of the Journal of
-Water, Sanitation and Hygiene for Development, with water, sanitation,
-and hygiene appearing largest](reference/figures/washdev_wordcloud.png)
-
-Word cloud of the most frequent keywords in articles of the Journal of
-Water, Sanitation and Hygiene for Development, with water, sanitation,
-and hygiene appearing largest
 
 ## Installation
 
@@ -57,13 +63,16 @@ The package provides access to five datasets `washdev`, `ws`, `jwh`,
 articles about (1) article metadata (e.g. title, first author,
 correspondence author), (2) supplementary material information, (3) data
 availability statement, and (4) semantic information (e.g. keywords).
+`ploswater` also records (5) whether and where the authors shared their
+code (`code_type`, `code_url`, `code_source`).
 
-Author email addresses were removed in version 0.4.0. They are personal
-data, and the research questions this package serves use author country,
-data availability statement type, keywords and supplementary counts
-rather than contact details. Author names, affiliations and ORCIDs are
-kept, since ORCIDs are persistent public identifiers built for
-attribution.
+Author email addresses were removed in version 0.4.0, and the phone and
+fax numbers that older articles print after an affiliation in version
+1.0.0. They are personal data, and the research questions this package
+serves use author country, data availability statement type, keywords
+and supplementary counts rather than contact details. Author names,
+affiliations and ORCIDs are kept, since ORCIDs are persistent public
+identifiers built for attribution.
 
 ``` r
 
@@ -114,7 +123,7 @@ For an overview of the variable names, see the following table.
 |:---|:---|:---|
 | paperid | integer | ID number of the paper on the journal website |
 | volume | integer | Volume number of the journal |
-| issue | integer | Issue number of the journal |
+| issue | integer | Issue number of the journal; a combined issue (for example “5-6”) has its first number, and a supplement issue (for example “S1”) has no number and is missing |
 | paper_url | character | Official website url of the paper |
 | journal | character | Full name of the journal |
 | title | character | Title of the paper |
@@ -170,11 +179,11 @@ For an overview of the variable descriptions, see the following table.
 |:---|:---|:---|
 | paperid | integer | ID number of the paper on the journal website |
 | volume | integer | Volume number of the journal |
-| issue | character | Issue number of the journal, as text because combined issues (for example “1-2”) occur |
+| issue | integer | Issue number of the journal; a combined issue (for example “5-6”) has its first number, and a supplement issue (for example “S1”) has no number and is missing |
 | paper_url | character | Official website url of the paper |
 | journal | character | Full name of the journal |
 | title | character | Title of the paper |
-| published_year | numeric | Year of publication |
+| published_year | integer | Year of publication |
 | is_supp | logical | Whether the paper has supplementary materials |
 | num_supp | integer | Number of supplementary material files |
 | supp_file_type | character | File types of the supplementary materials separated by a semicolon when there are multiple |
@@ -225,11 +234,11 @@ For an overview of the variable descriptions, see the following table.
 |:---|:---|:---|
 | paperid | integer | ID number of the paper on the journal website |
 | volume | integer | Volume number of the journal |
-| issue | character | Issue number of the journal, as text because combined issues (for example “1-2”) occur |
+| issue | integer | Issue number of the journal; a combined issue (for example “5-6”) has its first number, and a supplement issue (for example “S1”) has no number and is missing |
 | paper_url | character | Official website url of the paper |
 | journal | character | Full name of the journal |
 | title | character | Title of the paper |
-| published_year | numeric | Year of publication |
+| published_year | integer | Year of publication |
 | is_supp | logical | Whether the paper has supplementary materials |
 | num_supp | integer | Number of supplementary material files |
 | supp_file_type | character | File types of the supplementary materials separated by a semicolon when there are multiple |
@@ -282,11 +291,11 @@ For an overview of the variable descriptions, see the following table.
 |:---|:---|:---|
 | paperid | integer | ID number of the paper on the journal website |
 | volume | integer | Volume number of the journal |
-| issue | character | Issue number of the journal, as text because combined issues (for example “1-2”) occur |
+| issue | integer | Issue number of the journal; a combined issue (for example “5-6”) has its first number, and a supplement issue (for example “S1”) has no number and is missing |
 | paper_url | character | Official website url of the paper |
 | journal | character | Full name of the journal |
 | title | character | Title of the paper |
-| published_year | numeric | Year of publication |
+| published_year | integer | Year of publication |
 | is_supp | logical | Whether the paper has supplementary materials |
 | num_supp | integer | Number of supplementary material files |
 | supp_file_type | character | File types of the supplementary materials separated by a semicolon when there are multiple |
@@ -397,7 +406,7 @@ washdev |>
                  y = count)) +
     labs(title = "Top 10 countries of first author",
         subtitle = "in the Journal of Water, Sanitation and Hygiene for Development",
-        x = "First Author Country", y = "Count") +
+        x = "Country of the first author", y = "Number of articles") +
     scale_x_discrete(labels = scales::label_wrap(15))+
     coord_flip() +
     theme_classic()
@@ -405,7 +414,7 @@ washdev |>
 
 ![](reference/figures/README-washdev_first_author_countries-1.png)
 
-2.  What are the top choices of keywords in WASH Dev?
+2.  What are the top choices of keywords in WASHDEV?
 
 Each publication may provide a list of keywords, typically 5-7, to
 summarize the topics of the article. Here we compile all keywords and
@@ -426,7 +435,11 @@ keywords_freq <- washdev$keywords |>
 ggplot(data = head(keywords_freq, 20)) +
   geom_bar(aes(x = reorder(Var1, Freq), y=Freq), stat = "identity") +
   coord_flip() +
-  labs(title = "Top 20 Keywords in WASH Dev Journal", x = "Keywords", y = "Count") +
+  labs(
+    title = "Top 20 keywords",
+    subtitle = "in the Journal of Water, Sanitation and Hygiene for Development",
+    x = "Keyword", y = "Number of articles"
+  ) +
   theme_bw()
 ```
 
@@ -504,9 +517,14 @@ iwaponline.com, which offers no API; IWA’s rights page states that its
 open access licences allow crawling.
 
 **What is not collected.** Author email addresses left the datasets in
-0.4.0 and the raw snapshots in 0.5.0; earlier releases and the git
-history still carry them (#94 plans their removal). Access tokens,
-passwords and signed links inside statements are removed before storage.
+0.4.0 and the raw snapshots in 0.5.0, and the git history was rewritten
+on 5 October 2026 to remove them from every earlier commit (#94). Ten
+addresses that authors wrote inside a data availability statement remain
+in review tables of earlier commits. Phone and fax numbers printed after
+an affiliation or inside a statement left the datasets and the raw
+snapshots in 1.0.0 (#108); earlier commits and the releases up to 0.6.0
+still carry them. Access tokens, passwords and signed links inside
+statements are removed before storage.
 
 **Legal basis.** Reproduction for scientific research under Article 24d
 of the Swiss Copyright Act (the package is maintained in Switzerland)
@@ -544,21 +562,20 @@ citation("washopenresearch")
 #> To cite package 'washopenresearch' in publications use:
 #> 
 #>   Schöbitz L, Zhong M, Luz L, Dubey Y, Tilley E (2026).
-#>   "washopenresearch: How FAIR is WASH? Dataset on data sharing
-#>   practices in the water sanitation and hygiene sector."
-#>   doi:10.5281/zenodo.11185699
+#>   "washopenresearch: Data and code sharing practices in WASH research
+#>   journals." doi:10.5281/zenodo.11185699
 #>   <https://doi.org/10.5281/zenodo.11185699>.
-#>   <https://github.com/openwashdata/washopenresearch>.
+#>   <https://openwashdata.github.io/washopenresearch/>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
 #>   @Misc{schobitz_etall:2026,
-#>     title = {washopenresearch: How FAIR is WASH? Dataset on data sharing practices in the water sanitation and hygiene sector},
+#>     title = {washopenresearch: Data and code sharing practices in WASH research journals},
 #>     author = {Lars Schöbitz and Mian Zhong and Ludwig Luz and Yash Dubey and Elizabeth Tilley},
 #>     year = {2026},
 #>     doi = {10.5281/zenodo.11185699},
-#>     url = {https://github.com/openwashdata/washopenresearch},
-#>     abstract = {An R data package about data sharing in water, sanitation and hygiene (WASH) research. For each published article, it records whether and how the authors made their data available. The package holds five datasets, `washdev`, `ws`, `jwh`, `aqua` and `ploswater`, with articles published since 1998. Each dataset covers every article of one journal: four journals of IWA Publishing and PLOS Water. For each article the data record bibliographic metadata, the data availability statement and its type, the supplementary files, author names, affiliations, countries and ORCID iDs, and keywords. The four IWA journals are a snapshot of October 2026. PLOS Water is collected through its public API and updated monthly. A pipeline rebuilds every dataset from saved copies of the source pages and from tables that record each manual correction, and checks it against written validation rules. The datasets are released under CC BY 4.0 as CSV, Excel and R data files with a data dictionary.},
+#>     url = {https://openwashdata.github.io/washopenresearch/},
+#>     abstract = {An R data package about data sharing in water, sanitation and hygiene (WASH) research. For each published article, it records whether and how the authors made their data available. The package holds five datasets, `washdev`, `ws`, `jwh`, `aqua` and `ploswater`, with articles published since 1998. Each dataset covers every article of one journal: four journals of IWA Publishing and PLOS Water. For each article the data record bibliographic metadata, the data availability statement and its type, the supplementary files, author names, affiliations, countries and ORCID iDs, and keywords. For PLOS Water, the data also record whether and where the authors shared their code. The four IWA journals are a snapshot of October 2026. PLOS Water is collected through its public API and updated monthly. A pipeline rebuilds every dataset from saved copies of the source pages and from tables that record each manual correction, and checks it against written validation rules. The datasets are released under CC BY 4.0 as CSV, Excel and R data files with a data dictionary.},
 #>     keywords = {data availability statements,data sharing,open research data,FAIR data,water sanitation and hygiene,metascience,research data management,R package,reproducible pipeline,open data,washdata,open-data,open-research-data,open-science,openwashdata,sanitation,wash},
 #>     version = {1.0.0},
 #>   }
@@ -566,24 +583,31 @@ citation("washopenresearch")
 
 # Package index
 
-## All functions
+## Data
 
-- [`aqua`](https://openwashdata.github.io/washopenresearch/reference/aqua.md)
-  : Dataset about data availability in the journal AQUA
-- [`das_in_paper_support()`](https://openwashdata.github.io/washopenresearch/reference/das_in_paper_support.md)
-  : Classify how a "data in paper" claim is backed by the supplement
-  fields
-- [`jwh`](https://openwashdata.github.io/washopenresearch/reference/jwh.md)
-  : Dataset about data availability in the Journal of Water and Health
-- [`ploswater`](https://openwashdata.github.io/washopenresearch/reference/ploswater.md)
-  : Dataset about data availability in PLOS Water
-- [`score_fair()`](https://openwashdata.github.io/washopenresearch/reference/score_fair.md)
-  : Score a paper's data management against the FAIR principles
+Access the washopenresearch datasets
+
 - [`washdev`](https://openwashdata.github.io/washopenresearch/reference/washdev.md)
   : Dataset about data availability in the Journal of Water, Sanitation
   and Hygiene for Development
 - [`ws`](https://openwashdata.github.io/washopenresearch/reference/ws.md)
   : Dataset about data availability in the journal Water Supply
+- [`jwh`](https://openwashdata.github.io/washopenresearch/reference/jwh.md)
+  : Dataset about data availability in the Journal of Water and Health
+- [`aqua`](https://openwashdata.github.io/washopenresearch/reference/aqua.md)
+  : Dataset about data availability in the journal AQUA
+- [`ploswater`](https://openwashdata.github.io/washopenresearch/reference/ploswater.md)
+  : Dataset about data availability in PLOS Water
+
+## Functions
+
+Assess data sharing practices in the datasets
+
+- [`score_fair()`](https://openwashdata.github.io/washopenresearch/reference/score_fair.md)
+  : Score a paper's data management against the FAIR principles
+- [`das_in_paper_support()`](https://openwashdata.github.io/washopenresearch/reference/das_in_paper_support.md)
+  : Classify how a "data in paper" claim is backed by the supplement
+  fields
 
 # Articles
 

@@ -16,6 +16,8 @@ ws
 
 ### `ws`
 
+A tibble with 4884 rows and 28 columns:
+
 - paperid:
 
   ID number of the paper on the journal website
@@ -26,8 +28,9 @@ ws
 
 - issue:
 
-  Issue number of the journal, as text because combined issues (for
-  example "1-2") occur
+  Issue number of the journal; a combined issue (for example "5-6") has
+  its first number, and a supplement issue (for example "S1") has no
+  number and is missing
 
 - paper_url:
 
@@ -152,3 +155,43 @@ ws
 - doi:
 
   DOI of the paper. Collected by the R scraper; populated for every row
+
+## Source
+
+IWA Publishing, <https://iwaponline.com/ws>. Collected from the article
+pages by `data-raw/iwa_scraping.R`. The site was last accessed before 5
+October 2026.
+
+## Examples
+
+``` r
+head(ws)
+#> # A tibble: 6 × 28
+#>   paperid volume issue paper_url   journal title published_year is_supp num_supp
+#>     <int>  <int> <int> <chr>       <chr>   <chr>          <int> <lgl>      <int>
+#> 1   25410      1     1 https://iw… Water … Drin…           2001 FALSE          0
+#> 2   25440      1     1 https://iw… Water … Trad…           2001 FALSE          0
+#> 3   25418      1     1 https://iw… Water … Arti…           2001 FALSE          0
+#> 4   25421      1     1 https://iw… Water … The …           2001 FALSE          0
+#> 5   25424      1     1 https://iw… Water … Enha…           2001 FALSE          0
+#> 6   25427      1     1 https://iw… Water … Long…           2001 FALSE          0
+#> # ℹ 19 more variables: supp_file_type <chr>, supp_url <chr>,
+#> #   supp_has_data_file <lgl>, num_authors <int>, first_author_name <chr>,
+#> #   first_author_affiliation <chr>, first_author_affiliation_country <chr>,
+#> #   first_author_orcid <chr>, correspondence_author_name <chr>,
+#> #   correspondence_author_affiliation <chr>,
+#> #   correspondence_author_affiliation_country <chr>,
+#> #   correspondence_author_orcid <chr>, has_das <lgl>, das <chr>, …
+
+# Number of articles by type of data availability statement
+table(ws$das_type, useNA = "ifany")
+#> 
+#>                              in paper                            on request 
+#>                                  1238                                    21 
+#>        available in online repository available online outside a repository 
+#>                                    26                                    45 
+#>                         not shareable                     no data generated 
+#>                                   288                                     2 
+#>                                  <NA> 
+#>                                  3264 
+```

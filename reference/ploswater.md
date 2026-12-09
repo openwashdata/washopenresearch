@@ -18,6 +18,8 @@ ploswater
 
 ### `ploswater`
 
+A tibble with 486 rows and 36 columns:
+
 - paperid:
 
   DOI of the paper, identical to the doi variable
@@ -206,7 +208,48 @@ ploswater
 
   Date of publication (ISO 8601)
 
+## Source
+
+PLOS, <https://journals.plos.org/water/>. Collected through the PLOS
+search API (<https://api.plos.org>) and the JATS XML of each article by
+`data-raw/ploswater.R`. `data-raw/update-log.csv` records the date of
+each update.
+
 ## Details
 
 The dataset is updated monthly. Each data release adds the articles
 published since the last one.
+
+## Examples
+
+``` r
+head(ploswater)
+#> # A tibble: 6 × 36
+#>   paperid   volume issue paper_url journal title published_year is_supp num_supp
+#>   <chr>      <int> <int> <chr>     <chr>   <chr>          <int> <lgl>      <int>
+#> 1 10.1371/…      1    12 https://… PLOS W… Wate…           2022 FALSE          0
+#> 2 10.1371/…      2     1 https://… PLOS W… Unde…           2023 TRUE           2
+#> 3 10.1371/…      2     1 https://… PLOS W… Issu…           2023 FALSE          0
+#> 4 10.1371/…      2     1 https://… PLOS W… Spat…           2023 TRUE           1
+#> 5 10.1371/…      1    12 https://… PLOS W… Impr…           2022 FALSE          0
+#> 6 10.1371/…      2     3 https://… PLOS W… Envi…           2023 FALSE          0
+#> # ℹ 27 more variables: supp_file_type <chr>, supp_url <chr>,
+#> #   supp_has_data_file <lgl>, num_authors <int>, first_author_name <chr>,
+#> #   first_author_affiliation <chr>, first_author_affiliation_country <chr>,
+#> #   first_author_orcid <chr>, correspondence_author_name <chr>,
+#> #   correspondence_author_affiliation <chr>,
+#> #   correspondence_author_affiliation_country <chr>,
+#> #   correspondence_author_orcid <chr>, has_das <lgl>, das <chr>, …
+
+# Number of articles by type of data availability statement
+table(ploswater$das_type, useNA = "ifany")
+#> 
+#>                              in paper                            on request 
+#>                                   148                                     9 
+#>        available in online repository available online outside a repository 
+#>                                   140                                    48 
+#>                         not shareable                     no data generated 
+#>                                    15                                     5 
+#>                                  <NA> 
+#>                                   121 
+```
