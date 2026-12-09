@@ -9,6 +9,20 @@ The paper is written in three versions:
 
 Each version is tagged in git (`paper-v1`, `paper-v2`, `paper-v3`).
 
+## Articles on the package site
+
+Since version 1.0.0 the package site lists its articles in an index, the block `articles` of `_pkgdown.yml`. Two articles are on the site:
+
+- `vignettes/articles/data-availability-washdev.Rmd`, "Missed Opportunity: where is WASH research data gone?", on the data availability statements and supplementary files of the five journals.
+- `vignettes/articles/examples.Rmd`, "Case study: authors in WASHDEV", on the authors and keywords of the journal.
+
+What follows for the paper:
+
+- pkgdown stops the site build when a file in `vignettes/articles/` is missing from the index. Once this branch holds `dev` of 1.0.0, `articles/jeslib-data-paper` needs an entry under `contents`, on this branch now and on `dev` at submission.
+- The version that goes on the site carries no author email addresses (decided 9 December 2026). The manuscript for the journal keeps them.
+- The home of the site links to its articles in the section "Examples". The data paper gets a line there at submission.
+- The manuscript does not name the two articles. "Missed Opportunity" covers part of the ground of the research article in preparation for PLOS Water, so the wording under "Related Research Article(s)" is worth a look before submission.
+
 ## Files
 
 | File | Purpose |
