@@ -194,8 +194,8 @@ The four datasets of the IWA journals, `washdev`, `ws`, `jwh` and
 | `das_type`<br>factor | `in paper` | Type of the data availability statement, one of six levels: “in paper” (data in full paper scope like supplementary material or appendix or main content), “on request” (data available on request to the authors), “available in online repository” (the authors deposited the data of the study in a data repository), “available online outside a repository” (data are online in a place that is no such deposit, which covers the authors’ own data outside a data repository, like a code hosting platform or a file sharing link, and public third party sources the authors did not deposit to, like portals of governments, agencies and survey programmes), “not shareable” (data is not shareable), “no data generated” (the study produced no datasets). NA if the paper has no data availability statement, or if its statement fits none of the six levels. |
 | `das_repo_url`<br>character | `https://data.zef.de/geonetwork_zef/ap...` | Website urls of the data named in the data availability statement, whether or not the place counts as a data repository (see das_type), separated by a semicolon when there are multiple |
 | `keywords`<br>character | `function-based; sanitation technologi...` | Keywords of the paper separated by a semicolon |
-| `url_source`<br>character | `iwaponline.com` | Publisher website of the paper |
 | `doi`<br>character | `10.2166/washdev.2011.0001` | DOI of the paper. Collected by the R scraper for recent articles and backfilled via Crossref for legacy rows (issue \#20); NA where no Crossref match was found (see data-raw/washdev-doi-review.csv) |
+| `url_source`<br>character | `iwaponline.com` | Publisher website of the paper |
 
 </div>
 
@@ -213,7 +213,7 @@ The four datasets of the IWA journals, `washdev`, `ws`, `jwh` and
 | `code_url`<br>character | `https://github.com/COMPASS-DOE/ec1_su...` | Link in the sentence that sets code_type. Missing when the sentence gives no link and when code_type is “nothing stated” |
 | `code_source`<br>character | `both` | Where the article names the shared code: statement (the data availability statement), text (the full text or the supplementary files), or both. Missing when code_type is “nothing stated” |
 | `article_type`<br>character | `Review` | Article type e.g. Research Article or Opinion or Review |
-| `publication_date`<br>date | `2022-12-15` | Date of publication (ISO 8601) |
+| `publication_date`<br>Date | `2022-12-15` | Date of publication (ISO 8601) |
 
 </div>
 

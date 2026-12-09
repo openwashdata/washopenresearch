@@ -25,8 +25,8 @@ data,washdev.rda,das,character,Original data availability statement of the paper
 data,washdev.rda,das_type,factor,"Type of the data availability statement, one of six levels: ""in paper"" (data in full paper scope like supplementary material or appendix or main content), ""on request"" (data available on request to the authors), ""available in online repository"" (the authors deposited the data of the study in a data repository), ""available online outside a repository"" (data are online in a place that is no such deposit, which covers the authors' own data outside a data repository, like a code hosting platform or a file sharing link, and public third party sources the authors did not deposit to, like portals of governments, agencies and survey programmes), ""not shareable"" (data is not shareable), ""no data generated"" (the study produced no datasets). NA if the paper has no data availability statement, or if its statement fits none of the six levels."
 data,washdev.rda,das_repo_url,character,"Website urls of the data named in the data availability statement, whether or not the place counts as a data repository (see das_type), separated by a semicolon when there are multiple"
 data,washdev.rda,keywords,character,Keywords of the paper separated by a semicolon
-data,washdev.rda,url_source,character,Publisher website of the paper
 data,washdev.rda,doi,character,DOI of the paper. Collected by the R scraper for recent articles and backfilled via Crossref for legacy rows (issue #20); NA where no Crossref match was found (see data-raw/washdev-doi-review.csv)
+data,washdev.rda,url_source,character,Publisher website of the paper
 data,ploswater.rda,paperid,character,DOI of the paper; identical to the doi variable
 data,ploswater.rda,volume,integer,Volume number of the journal; volume 1 is 2022
 data,ploswater.rda,issue,integer,Issue number of the journal
@@ -62,7 +62,7 @@ data,ploswater.rda,keywords,character,Subject terms of the paper from the PLOS s
 data,ploswater.rda,url_source,character,Publisher website of the paper
 data,ploswater.rda,doi,character,DOI of the paper
 data,ploswater.rda,article_type,character,Article type e.g. Research Article or Opinion or Review
-data,ploswater.rda,publication_date,date,Date of publication (ISO 8601)
+data,ploswater.rda,publication_date,Date,Date of publication (ISO 8601)
 data,ws.rda,paperid,integer,ID number of the paper on the journal website
 data,ws.rda,volume,integer,Volume number of the journal
 data,ws.rda,issue,integer,"Issue number of the journal; a combined issue (for example ""5-6"") has its first number, and a supplement issue (for example ""S1"") has no number and is missing"
