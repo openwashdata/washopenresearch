@@ -1,5 +1,5 @@
 ---
-title: "washopenresearch: how FAIR is WASH? Dataset on data sharing practices in the water sanitation and hygiene sector"
+title: "washopenresearch: how FAIR is WASH? Dataset on data and code sharing practices in WASH research journals"
 bibliography: ../../paper/references.bib
 csl: ../../paper/chicago-author-date-17th-edition.csl
 format:
@@ -33,7 +33,7 @@ cov_text <- function(name) {
 
 ## Article title
 
-washopenresearch: how FAIR is WASH? Dataset on data sharing practices in the water sanitation and hygiene sector
+washopenresearch: how FAIR is WASH? Dataset on data and code sharing practices in WASH research journals
 
 ## Authors
 
