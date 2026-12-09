@@ -22,7 +22,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/openwashdata/washopenresearch/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/openwashdata/washopenresearch/blob/v1.0.0/inst/CITATION)
 
 Schöbitz L, Zhong M, Luz L, Dubey Y, Tilley E (2026). “washopenresearch:
 Data and code sharing practices in WASH research journals.”
