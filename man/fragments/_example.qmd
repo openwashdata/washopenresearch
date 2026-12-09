@@ -1,54 +1,10 @@
-## Example
+## Examples
 
-### washdev
+Two articles show the data in use:
 
-1.  What are the top 10 countries(or regions) the first authors from in
-    the *Journal of Water, Sanitation and Hygiene for Development*?
-
-```{r washdev_first_author_countries}
-library(washopenresearch)
-
-washdev |> 
-  filter(!is.na(first_author_affiliation_country)) |>
-  group_by(first_author_affiliation_country) |>
-  summarise(count=n()) |>
-  arrange(desc(count)) |>
-  head(10) |>
-  ggplot() +
-    geom_col(aes(x = reorder(first_author_affiliation_country, count), 
-                 y = count)) +
-    labs(title = "Top 10 countries of first author",
-        subtitle = "in the Journal of Water, Sanitation and Hygiene for Development",
-        x = "Country of the first author", y = "Number of articles") +
-    scale_x_discrete(labels = scales::label_wrap(15))+
-    coord_flip() +
-    theme_classic()
-```
-
-2.  What are the top choices of keywords in WASHDEV?
-
-Each publication may provide a list of keywords, typically 5-7, to
-summarize the topics of the article. Here we compile all keywords and
-calculate their frequency to be used.
-
-```{r washdev_keyword_frequency, echo=TRUE}
-keywords_freq <- washdev$keywords |>
-    str_split("; ") |>
-    unlist() |>
-    str_to_lower() |>
-  table() |>
-  as.data.frame() |>
-  as_tibble() |>
-  arrange(desc(Freq))
-
-# Top 20 keywords
-ggplot(data = head(keywords_freq, 20)) +
-  geom_bar(aes(x = reorder(Var1, Freq), y=Freq), stat = "identity") +
-  coord_flip() +
-  labs(
-    title = "Top 20 keywords",
-    subtitle = "in the Journal of Water, Sanitation and Hygiene for Development",
-    x = "Keyword", y = "Number of articles"
-  ) +
-  theme_bw()
-```
+- [Missed Opportunity: where is WASH research data gone?](https://openwashdata.github.io/washopenresearch/articles/data-availability-washdev.html)
+  looks at the data availability statements and the supplementary files
+  of the five journals.
+- [Case study: authors in WASHDEV](https://openwashdata.github.io/washopenresearch/articles/examples.html)
+  looks at the authors and the keywords of the articles in the *Journal
+  of Water, Sanitation and Hygiene for Development*.
