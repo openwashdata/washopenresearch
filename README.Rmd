@@ -442,13 +442,13 @@ washdev |>
                  y = count)) +
     labs(title = "Top 10 countries of first author",
         subtitle = "in the Journal of Water, Sanitation and Hygiene for Development",
-        x = "First Author Country", y = "Count") +
+        x = "Country of the first author", y = "Number of articles") +
     scale_x_discrete(labels = scales::label_wrap(15))+
     coord_flip() +
     theme_classic()
 ```
 
-2.  What are the top choices of keywords in WASH Dev?
+2.  What are the top choices of keywords in WASHDEV?
 
 Each publication may provide a list of keywords, typically 5-7, to
 summarize the topics of the article. Here we compile all keywords and
@@ -468,7 +468,11 @@ keywords_freq <- washdev$keywords |>
 ggplot(data = head(keywords_freq, 20)) +
   geom_bar(aes(x = reorder(Var1, Freq), y=Freq), stat = "identity") +
   coord_flip() +
-  labs(title = "Top 20 Keywords in WASH Dev Journal", x = "Keywords", y = "Count") +
+  labs(
+    title = "Top 20 keywords",
+    subtitle = "in the Journal of Water, Sanitation and Hygiene for Development",
+    x = "Keyword", y = "Number of articles"
+  ) +
   theme_bw()
 ```
 
