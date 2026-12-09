@@ -7,10 +7,13 @@
 \format{
 \subsection{\code{jwh}}{
 
+A tibble with 2013 rows and
+28 columns:
+
 \describe{
 \item{paperid}{ID number of the paper on the journal website}
 \item{volume}{Volume number of the journal}
-\item{issue}{Issue number of the journal, as text because combined issues (for example "1-2") occur}
+\item{issue}{Issue number of the journal; a combined issue (for example "5-6") has its first number, and a supplement issue (for example "S1") has no number and is missing}
 \item{paper_url}{Official website url of the paper}
 \item{journal}{Full name of the journal}
 \item{title}{Title of the paper}
@@ -39,6 +42,11 @@
 }
 }
 }
+\source{
+IWA Publishing, \url{https://iwaponline.com/jwh}. Collected from the
+article pages by \code{data-raw/iwa_scraping.R}. The site was last accessed
+before 5 October 2026.
+}
 \usage{
 jwh
 }
@@ -46,5 +54,11 @@ jwh
 The Journal of Water and Health is an IWA journal covering water quality and health. Coverage starts in 2003.
 Updates are on hold since October 2026, until IWA Publishing permits the client of this project. The dataset holds the journal issues collected up to version 0.5.0.
 Scraped from iwaponline.com by data-raw/iwa_scraping.R (#32-#34).
+}
+\examples{
+head(jwh)
+
+# Number of articles by type of data availability statement
+table(jwh$das_type, useNA = "ifany")
 }
 \keyword{datasets}

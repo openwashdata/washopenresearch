@@ -1,7 +1,7 @@
 directory,file_name,variable_name,variable_type,description
 data,washdev.rda,paperid,integer,ID number of the paper on the journal website
 data,washdev.rda,volume,integer,Volume number of the journal
-data,washdev.rda,issue,integer,Issue number of the journal
+data,washdev.rda,issue,integer,"Issue number of the journal; a combined issue (for example ""5-6"") has its first number, and a supplement issue (for example ""S1"") has no number and is missing"
 data,washdev.rda,paper_url,character,Official website url of the paper
 data,washdev.rda,journal,character,Full name of the journal
 data,washdev.rda,title,character,Title of the paper
@@ -65,11 +65,11 @@ data,ploswater.rda,article_type,character,Article type e.g. Research Article or 
 data,ploswater.rda,publication_date,date,Date of publication (ISO 8601)
 data,ws.rda,paperid,integer,ID number of the paper on the journal website
 data,ws.rda,volume,integer,Volume number of the journal
-data,ws.rda,issue,character,"Issue number of the journal, as text because combined issues (for example ""1-2"") occur"
+data,ws.rda,issue,integer,"Issue number of the journal; a combined issue (for example ""5-6"") has its first number, and a supplement issue (for example ""S1"") has no number and is missing"
 data,ws.rda,paper_url,character,Official website url of the paper
 data,ws.rda,journal,character,Full name of the journal
 data,ws.rda,title,character,Title of the paper
-data,ws.rda,published_year,numeric,Year of publication
+data,ws.rda,published_year,integer,Year of publication
 data,ws.rda,is_supp,logical,Whether the paper has supplementary materials
 data,ws.rda,num_supp,integer,Number of supplementary material files
 data,ws.rda,supp_file_type,character,File types of the supplementary materials separated by a semicolon when there are multiple
@@ -93,11 +93,11 @@ data,ws.rda,doi,character,DOI of the paper. Collected by the R scraper; populate
 data,ws.rda,url_source,character,Publisher website of the paper
 data,jwh.rda,paperid,integer,ID number of the paper on the journal website
 data,jwh.rda,volume,integer,Volume number of the journal
-data,jwh.rda,issue,character,"Issue number of the journal, as text because combined issues (for example ""1-2"") occur"
+data,jwh.rda,issue,integer,"Issue number of the journal; a combined issue (for example ""5-6"") has its first number, and a supplement issue (for example ""S1"") has no number and is missing"
 data,jwh.rda,paper_url,character,Official website url of the paper
 data,jwh.rda,journal,character,Full name of the journal
 data,jwh.rda,title,character,Title of the paper
-data,jwh.rda,published_year,numeric,Year of publication
+data,jwh.rda,published_year,integer,Year of publication
 data,jwh.rda,is_supp,logical,Whether the paper has supplementary materials
 data,jwh.rda,num_supp,integer,Number of supplementary material files
 data,jwh.rda,supp_file_type,character,File types of the supplementary materials separated by a semicolon when there are multiple
@@ -121,11 +121,11 @@ data,jwh.rda,doi,character,DOI of the paper. Collected by the R scraper; populat
 data,jwh.rda,url_source,character,Publisher website of the paper
 data,aqua.rda,paperid,integer,ID number of the paper on the journal website
 data,aqua.rda,volume,integer,Volume number of the journal
-data,aqua.rda,issue,character,"Issue number of the journal, as text because combined issues (for example ""1-2"") occur"
+data,aqua.rda,issue,integer,"Issue number of the journal; a combined issue (for example ""5-6"") has its first number, and a supplement issue (for example ""S1"") has no number and is missing"
 data,aqua.rda,paper_url,character,Official website url of the paper
 data,aqua.rda,journal,character,Full name of the journal
 data,aqua.rda,title,character,Title of the paper
-data,aqua.rda,published_year,numeric,Year of publication
+data,aqua.rda,published_year,integer,Year of publication
 data,aqua.rda,is_supp,logical,Whether the paper has supplementary materials
 data,aqua.rda,num_supp,integer,Number of supplementary material files
 data,aqua.rda,supp_file_type,character,File types of the supplementary materials separated by a semicolon when there are multiple

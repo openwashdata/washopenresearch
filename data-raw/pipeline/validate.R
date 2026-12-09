@@ -135,6 +135,20 @@ gate_rules <- function() {
         paste("email addresses inside the text of:", paste(columns, collapse = ", "))
       }
     },
+    no_contact_numbers = function(data, context) {
+      # Text that remove_contact_details() would still change: a phone or
+      # fax number after an affiliation or inside a statement.
+      columns <- intersect(
+        c("first_author_affiliation", "correspondence_author_affiliation", "das"),
+        names(data)
+      )
+      left <- columns[vapply(columns, function(column) {
+        !identical(remove_contact_details(data[column])[[column]], data[[column]])
+      }, logical(1))]
+      if (length(left) > 0) {
+        paste("phone or fax numbers inside the text of:", paste(left, collapse = ", "))
+      }
+    },
     no_access_tokens = function(data, context) {
       # A token, access_token or signature parameter that strip_url_tokens()
       # did not drop.

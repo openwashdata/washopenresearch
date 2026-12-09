@@ -6,10 +6,13 @@
 #'
 #' @format ## `ws`
 #'
+#' A tibble with `r nrow(washopenresearch::ws)` rows and
+#' `r ncol(washopenresearch::ws)` columns:
+#'
 #' \describe{
 #'   \item{paperid}{ID number of the paper on the journal website}
 #'   \item{volume}{Volume number of the journal}
-#'   \item{issue}{Issue number of the journal, as text because combined issues (for example "1-2") occur}
+#'   \item{issue}{Issue number of the journal; a combined issue (for example "5-6") has its first number, and a supplement issue (for example "S1") has no number and is missing}
 #'   \item{paper_url}{Official website url of the paper}
 #'   \item{journal}{Full name of the journal}
 #'   \item{title}{Title of the paper}
@@ -36,4 +39,14 @@
 #'   \item{url_source}{Publisher website of the paper}
 #'   \item{doi}{DOI of the paper. Collected by the R scraper; populated for every row}
 #' }
+#'
+#' @source IWA Publishing, <https://iwaponline.com/ws>. Collected from the
+#'   article pages by `data-raw/iwa_scraping.R`. The site was last accessed
+#'   before 5 October 2026.
+#'
+#' @examples
+#' head(ws)
+#'
+#' # Number of articles by type of data availability statement
+#' table(ws$das_type, useNA = "ifany")
 "ws"

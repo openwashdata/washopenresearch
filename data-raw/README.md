@@ -474,12 +474,15 @@ a review sheet, the next build overwrites it.
 - **No author contact addresses.** The raw snapshots have had no author
   email columns since version 0.5.0, and the scrapers do not collect them.
   A contact address printed after an affiliation is masked when it is
-  scraped. The git history was not rewritten, so commits up to and
-  including v0.4.0 still hold these values, and the archive of v0.0.1 on
-  Zenodo holds the email columns of `washdev.csv`. Addresses that authors
-  wrote inside a statement stay in the raw statement text, which is the
-  published statement. The build masks them before a dataset or a review
-  sheet is written.
+  scraped. The git history was rewritten on 2026-10-05 to remove the
+  author email addresses from every earlier commit (#94); the archive of
+  v0.0.1 on Zenodo still holds the email columns of `washdev.csv`.
+  Addresses that authors wrote inside a statement are masked by the
+  scraper and by the build, so no dataset and no review sheet holds one.
+  Ten such addresses remain in review sheets of earlier commits. Phone
+  and fax numbers left the raw snapshots and the datasets in version
+  1.0.0 (#108); earlier commits and the releases up to 0.6.0 still hold
+  them.
 - **No credentials in the raw snapshots.** The scrapers drop access tokens
   from the URLs of a statement, replace a password stated in a statement by
   `[removed]`, and keep only the file path of the signed download links of
@@ -491,6 +494,8 @@ a review sheet, the next build overwrites it.
 | File | Role | Maintained by |
 |---|---|---|
 | `build.R` | entry point of the build | code review |
+| `data_processing.R` | the same entry under the file name the openwashdata review standard expects, with an overview of the processing steps | code review |
+| `remove_contact_details.R` | removed phone and fax numbers from the raw snapshots; kept as the record of that change | code review |
 | `check_reproducible.R` | compares a rebuild with the committed datasets | code review |
 | `run_tests.R`, `tests/` | tests of the pipeline code | code review |
 | `removed-keys.csv` | articles deliberately removed from a dataset, with the reason | humans (curation) |
@@ -504,7 +509,7 @@ a review sheet, the next build overwrites it.
 | `*_issues.csv` | cached list of journal issues per IWA journal | scrapers |
 | `ploswater.csv` | raw snapshot of the PLOS Water download | `ploswater.R` |
 | `private/` | signed supplement links and other files that are not committed | scrapers |
-| `journalwash4d.xlsx`, `journalwash4d_cleaned.xlsx` | early manual collection for the washdev source; not referenced by any script, kept for provenance | frozen |
+| `journalwash4d_cleaned.xlsx` | early manual collection for the washdev source, one row per article with its abstract; not referenced by any script, kept for provenance. The raw output it was cleaned from, `journalwash4d.xlsx`, was removed after version 0.6.0 and stays in the git history | frozen |
 | `washdev-country-fixes.csv`, `washdev-supp-type-fixes.csv` | decision sheets keyed on `paperid` | humans (curation) |
 | `washdev-record-fixes.csv` | decision sheet of the title and DOI of an article the scraper read wrongly, keyed on `paperid` | humans (curation) |
 | `washdev-das-fixes.csv`, `ws-das-fixes.csv`, `jwh-das-fixes.csv`, `aqua-das-fixes.csv` | decision sheets of `das_type`, keyed on `paperid` | humans (curation) |

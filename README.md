@@ -27,19 +27,19 @@ current version contains five datasets from the following sources:
 - `ploswater`: Open access journal [*PLOS
   Water*](https://journals.plos.org/water/)
 
+<img src="man/figures/README-das_repository_share-1.png" alt="Horizontal stacked bar chart, one bar per journal, of the types of data availability statement in articles published since 2021. In PLOS Water 38 percent of the statements name data in an online repository; in the four IWA journals it is 2 to 4 percent, and two thirds or more say that the data are in the paper." width="100%" style="display: block; margin: auto;" />
+
+Since 2021 almost every article in these journals has a data
+availability statement. In the four IWA journals, fewer than 1 in 20 of
+these statements name data in an online repository, and two thirds or
+more say that the data are in the paper. The groups are the levels of
+`das_type`; “other” holds the statements “on request”, “no data
+generated” and those that fit no level.
+
 Up to version 0.6.0 the package also held the two small datasets
 `uncnewsletter` and `datapapers`. They were removed after that version
 and stay available in the release
 <https://github.com/openwashdata/washopenresearch/releases/tag/v0.6.0>.
-
-<figure>
-<img src="man/figures/washdev_wordcloud.png" width="515"
-alt="Word cloud of the most frequent keywords in articles of the Journal of Water, Sanitation and Hygiene for Development, with water, sanitation, and hygiene appearing largest" />
-<figcaption aria-hidden="true">Word cloud of the most frequent keywords
-in articles of the Journal of Water, Sanitation and Hygiene for
-Development, with water, sanitation, and hygiene appearing
-largest</figcaption>
-</figure>
 
 ## Installation
 
@@ -69,13 +69,16 @@ The package provides access to five datasets `washdev`, `ws`, `jwh`,
 articles about (1) article metadata (e.g. title, first author,
 correspondence author), (2) supplementary material information, (3) data
 availability statement, and (4) semantic information (e.g. keywords).
+`ploswater` also records (5) whether and where the authors shared their
+code (`code_type`, `code_url`, `code_source`).
 
-Author email addresses were removed in version 0.4.0. They are personal
-data, and the research questions this package serves use author country,
-data availability statement type, keywords and supplementary counts
-rather than contact details. Author names, affiliations and ORCIDs are
-kept, since ORCIDs are persistent public identifiers built for
-attribution.
+Author email addresses were removed in version 0.4.0, and the phone and
+fax numbers that older articles print after an affiliation in version
+1.0.0. They are personal data, and the research questions this package
+serves use author country, data availability statement type, keywords
+and supplementary counts rather than contact details. Author names,
+affiliations and ORCIDs are kept, since ORCIDs are persistent public
+identifiers built for attribution.
 
 ``` r
 library(washopenresearch)
@@ -112,7 +115,7 @@ washdev |>
   gt::as_raw_html()
 ```
 
-<div id="pcgsvdhxjz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="zszgmspcoj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   &#10;  <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" bgcolor="#FFFFFF">
   <thead style="border-style: none;">
     <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -318,7 +321,9 @@ integer
 
 <td style="text-align:left;">
 
-Issue number of the journal
+Issue number of the journal; a combined issue (for example “5-6”) has
+its first number, and a supplement issue (for example “S1”) has no
+number and is missing
 </td>
 
 </tr>
@@ -846,7 +851,7 @@ ws |>
   gt::as_raw_html()
 ```
 
-<div id="zkgpibqzdh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="jeiytlutsr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   &#10;  <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" bgcolor="#FFFFFF">
   <thead style="border-style: none;">
     <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -1047,13 +1052,14 @@ issue
 
 <td style="text-align:left;">
 
-character
+integer
 </td>
 
 <td style="text-align:left;">
 
-Issue number of the journal, as text because combined issues (for
-example “1-2”) occur
+Issue number of the journal; a combined issue (for example “5-6”) has
+its first number, and a supplement issue (for example “S1”) has no
+number and is missing
 </td>
 
 </tr>
@@ -1124,7 +1130,7 @@ published_year
 
 <td style="text-align:left;">
 
-numeric
+integer
 </td>
 
 <td style="text-align:left;">
@@ -1578,7 +1584,7 @@ jwh |>
   gt::as_raw_html()
 ```
 
-<div id="sccaaugkqv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="ffxjaublip" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   &#10;  <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" bgcolor="#FFFFFF">
   <thead style="border-style: none;">
     <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -1779,13 +1785,14 @@ issue
 
 <td style="text-align:left;">
 
-character
+integer
 </td>
 
 <td style="text-align:left;">
 
-Issue number of the journal, as text because combined issues (for
-example “1-2”) occur
+Issue number of the journal; a combined issue (for example “5-6”) has
+its first number, and a supplement issue (for example “S1”) has no
+number and is missing
 </td>
 
 </tr>
@@ -1856,7 +1863,7 @@ published_year
 
 <td style="text-align:left;">
 
-numeric
+integer
 </td>
 
 <td style="text-align:left;">
@@ -2312,7 +2319,7 @@ aqua |>
   gt::as_raw_html()
 ```
 
-<div id="hnclnrmrin" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="jzshotupqw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   &#10;  <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" bgcolor="#FFFFFF">
   <thead style="border-style: none;">
     <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -2513,13 +2520,14 @@ issue
 
 <td style="text-align:left;">
 
-character
+integer
 </td>
 
 <td style="text-align:left;">
 
-Issue number of the journal, as text because combined issues (for
-example “1-2”) occur
+Issue number of the journal; a combined issue (for example “5-6”) has
+its first number, and a supplement issue (for example “S1”) has no
+number and is missing
 </td>
 
 </tr>
@@ -2590,7 +2598,7 @@ published_year
 
 <td style="text-align:left;">
 
-numeric
+integer
 </td>
 
 <td style="text-align:left;">
@@ -3047,7 +3055,7 @@ ploswater |>
   gt::as_raw_html()
 ```
 
-<div id="kxtmqxxkeg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="sjpcwrrvuh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   &#10;  <table class="gt_table" data-quarto-disable-processing="false" data-quarto-bootstrap="false" style="-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 16px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: solid; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3;" bgcolor="#FFFFFF">
   <thead style="border-style: none;">
     <tr class="gt_col_headings" style="border-style: none; border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3;">
@@ -3985,7 +3993,7 @@ washdev |>
                  y = count)) +
     labs(title = "Top 10 countries of first author",
         subtitle = "in the Journal of Water, Sanitation and Hygiene for Development",
-        x = "First Author Country", y = "Count") +
+        x = "Country of the first author", y = "Number of articles") +
     scale_x_discrete(labels = scales::label_wrap(15))+
     coord_flip() +
     theme_classic()
@@ -3993,7 +4001,7 @@ washdev |>
 
 <img src="man/figures/README-washdev_first_author_countries-1.png" alt="" width="100%" style="display: block; margin: auto;" />
 
-2.  What are the top choices of keywords in WASH Dev?
+2.  What are the top choices of keywords in WASHDEV?
 
 Each publication may provide a list of keywords, typically 5-7, to
 summarize the topics of the article. Here we compile all keywords and
@@ -4013,7 +4021,11 @@ keywords_freq <- washdev$keywords |>
 ggplot(data = head(keywords_freq, 20)) +
   geom_bar(aes(x = reorder(Var1, Freq), y=Freq), stat = "identity") +
   coord_flip() +
-  labs(title = "Top 20 Keywords in WASH Dev Journal", x = "Keywords", y = "Count") +
+  labs(
+    title = "Top 20 keywords",
+    subtitle = "in the Journal of Water, Sanitation and Hygiene for Development",
+    x = "Keyword", y = "Number of articles"
+  ) +
   theme_bw()
 ```
 
@@ -4091,9 +4103,14 @@ iwaponline.com, which offers no API; IWA’s rights page states that its
 open access licences allow crawling.
 
 **What is not collected.** Author email addresses left the datasets in
-0.4.0 and the raw snapshots in 0.5.0; earlier releases and the git
-history still carry them (#94 plans their removal). Access tokens,
-passwords and signed links inside statements are removed before storage.
+0.4.0 and the raw snapshots in 0.5.0, and the git history was rewritten
+on 5 October 2026 to remove them from every earlier commit (#94). Ten
+addresses that authors wrote inside a data availability statement remain
+in review tables of earlier commits. Phone and fax numbers printed after
+an affiliation or inside a statement left the datasets and the raw
+snapshots in 1.0.0 (#108); earlier commits and the releases up to 0.6.0
+still carry them. Access tokens, passwords and signed links inside
+statements are removed before storage.
 
 **Legal basis.** Reproduction for scientific research under Article 24d
 of the Swiss Copyright Act (the package is maintained in Switzerland)
@@ -4130,21 +4147,20 @@ citation("washopenresearch")
 #> To cite package 'washopenresearch' in publications use:
 #> 
 #>   Schöbitz L, Zhong M, Luz L, Dubey Y, Tilley E (2026).
-#>   "washopenresearch: How FAIR is WASH? Dataset on data sharing
-#>   practices in the water sanitation and hygiene sector."
-#>   doi:10.5281/zenodo.11185699
+#>   "washopenresearch: Data and code sharing practices in WASH research
+#>   journals." doi:10.5281/zenodo.11185699
 #>   <https://doi.org/10.5281/zenodo.11185699>.
-#>   <https://github.com/openwashdata/washopenresearch>.
+#>   <https://openwashdata.github.io/washopenresearch/>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
 #>   @Misc{schobitz_etall:2026,
-#>     title = {washopenresearch: How FAIR is WASH? Dataset on data sharing practices in the water sanitation and hygiene sector},
+#>     title = {washopenresearch: Data and code sharing practices in WASH research journals},
 #>     author = {Lars Schöbitz and Mian Zhong and Ludwig Luz and Yash Dubey and Elizabeth Tilley},
 #>     year = {2026},
 #>     doi = {10.5281/zenodo.11185699},
-#>     url = {https://github.com/openwashdata/washopenresearch},
-#>     abstract = {An R data package about data sharing in water, sanitation and hygiene (WASH) research. For each published article, it records whether and how the authors made their data available. The package holds five datasets, `washdev`, `ws`, `jwh`, `aqua` and `ploswater`, with articles published since 1998. Each dataset covers every article of one journal: four journals of IWA Publishing and PLOS Water. For each article the data record bibliographic metadata, the data availability statement and its type, the supplementary files, author names, affiliations, countries and ORCID iDs, and keywords. The four IWA journals are a snapshot of October 2026. PLOS Water is collected through its public API and updated monthly. A pipeline rebuilds every dataset from saved copies of the source pages and from tables that record each manual correction, and checks it against written validation rules. The datasets are released under CC BY 4.0 as CSV, Excel and R data files with a data dictionary.},
+#>     url = {https://openwashdata.github.io/washopenresearch/},
+#>     abstract = {An R data package about data sharing in water, sanitation and hygiene (WASH) research. For each published article, it records whether and how the authors made their data available. The package holds five datasets, `washdev`, `ws`, `jwh`, `aqua` and `ploswater`, with articles published since 1998. Each dataset covers every article of one journal: four journals of IWA Publishing and PLOS Water. For each article the data record bibliographic metadata, the data availability statement and its type, the supplementary files, author names, affiliations, countries and ORCID iDs, and keywords. For PLOS Water, the data also record whether and where the authors shared their code. The four IWA journals are a snapshot of October 2026. PLOS Water is collected through its public API and updated monthly. A pipeline rebuilds every dataset from saved copies of the source pages and from tables that record each manual correction, and checks it against written validation rules. The datasets are released under CC BY 4.0 as CSV, Excel and R data files with a data dictionary.},
 #>     keywords = {data availability statements,data sharing,open research data,FAIR data,water sanitation and hygiene,metascience,research data management,R package,reproducible pipeline,open data,washdata,open-data,open-research-data,open-science,openwashdata,sanitation,wash},
 #>     version = {1.0.0},
 #>   }

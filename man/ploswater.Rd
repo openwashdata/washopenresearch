@@ -7,6 +7,9 @@
 \format{
 \subsection{\code{ploswater}}{
 
+A tibble with 486 rows and
+36 columns:
+
 \describe{
 \item{paperid}{DOI of the paper, identical to the doi variable}
 \item{volume}{Volume number of the journal; volume 1 is 2022}
@@ -47,6 +50,12 @@
 }
 }
 }
+\source{
+PLOS, \url{https://journals.plos.org/water/}. Collected through the
+PLOS search API (\url{https://api.plos.org}) and the JATS XML of each
+article by \code{data-raw/ploswater.R}. \code{data-raw/update-log.csv} records the
+date of each update.
+}
 \usage{
 ploswater
 }
@@ -62,5 +71,11 @@ to restrict to research articles.
 \details{
 The dataset is updated monthly. Each data release adds the articles
 published since the last one.
+}
+\examples{
+head(ploswater)
+
+# Number of articles by type of data availability statement
+table(ploswater$das_type, useNA = "ifany")
 }
 \keyword{datasets}

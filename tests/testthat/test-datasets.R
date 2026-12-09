@@ -59,6 +59,31 @@ test_that("no free-text field carries an email address", {
   }
 })
 
+test_that("no affiliation or statement carries a phone or fax number", {
+  # Older articles print a phone and a fax number after the affiliation,
+  # and some statements name one. remove_contact_details() in
+  # data-raw/helpers.R cuts or masks them; these are its number patterns.
+  number <- paste0(
+    "([(]?(\\+|\\b00)[0-9]{1,3}[)]?[ -]?[(]?[0-9][0-9 ()-]{6,}[0-9]",
+    "|\\b(0?1-)?[0-9]{3}-[0-9]{3}-[0-9]{4}\\b",
+    "|\\([0-9]{3}\\) ?[0-9]{3}-[0-9]{4})"
+  )
+  datasets <- list(
+    washdev = washdev, ws = ws, jwh = jwh, aqua = aqua,
+    ploswater = ploswater
+  )
+  columns <- c(
+    "first_author_affiliation", "correspondence_author_affiliation", "das"
+  )
+  for (name in names(datasets)) {
+    text <- unlist(datasets[[name]][columns], use.names = FALSE)
+    expect_false(
+      any(grepl(number, text, perl = TRUE)),
+      label = paste0(name, " has no phone or fax number")
+    )
+  }
+})
+
 test_that("no URL carries an access token", {
   # A pre-signed Zenodo link grants access to a restricted record, so the
   # token is stripped and the bare record URL kept. Same reasoning as the
@@ -128,6 +153,26 @@ test_that("the IWA datasets share one schema", {
   expect_setequal(names(ws), names(washdev))
   expect_setequal(names(jwh), names(washdev))
   expect_setequal(names(aqua), names(washdev))
+  # The same column has the same type in all four, so the datasets stack.
+  types <- function(data) vapply(data[names(washdev)], \(x) class(x)[1], "")
+  expect_identical(types(ws), types(washdev))
+  expect_identical(types(jwh), types(washdev))
+  expect_identical(types(aqua), types(washdev))
+})
+
+test_that("issue is an integer in every dataset", {
+  # Types are fixed from 1.0.0 on. A combined issue has its first number.
+  expect_type(washdev$issue, "integer")
+  expect_type(ws$issue, "integer")
+  expect_type(jwh$issue, "integer")
+  expect_type(aqua$issue, "integer")
+  expect_type(ploswater$issue, "integer")
+  # Only the supplement issues of jwh (volumes 4 to 7) have no number.
+  expect_false(anyNA(washdev$issue))
+  expect_false(anyNA(ws$issue))
+  expect_false(anyNA(aqua$issue))
+  expect_false(anyNA(ploswater$issue))
+  expect_true(all(grepl("/S[0-9]+/", jwh$paper_url[is.na(jwh$issue)])))
 })
 
 test_that("das_type has the same six levels in every dataset", {

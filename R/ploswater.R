@@ -13,6 +13,9 @@
 #'
 #' @format ## `ploswater`
 #'
+#' A tibble with `r nrow(washopenresearch::ploswater)` rows and
+#' `r ncol(washopenresearch::ploswater)` columns:
+#'
 #' \describe{
 #'   \item{paperid}{DOI of the paper, identical to the doi variable}
 #'   \item{volume}{Volume number of the journal; volume 1 is 2022}
@@ -51,4 +54,15 @@
 #'   \item{article_type}{Article type, e.g. "Research Article", "Opinion", "Review"}
 #'   \item{publication_date}{Date of publication (ISO 8601)}
 #' }
+#'
+#' @source PLOS, <https://journals.plos.org/water/>. Collected through the
+#'   PLOS search API (<https://api.plos.org>) and the JATS XML of each
+#'   article by `data-raw/ploswater.R`. `data-raw/update-log.csv` records the
+#'   date of each update.
+#'
+#' @examples
+#' head(ploswater)
+#'
+#' # Number of articles by type of data availability statement
+#' table(ploswater$das_type, useNA = "ifany")
 "ploswater"

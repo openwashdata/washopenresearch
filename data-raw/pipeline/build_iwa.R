@@ -59,21 +59,26 @@ iwa_das_rules <- function() {
   )
 }
 
+# The issue as an integer, the same type in every dataset. The raw snapshot
+# keeps the label of the journal site. A combined issue ("5-6") takes its
+# first number. A supplement issue ("S1") has no issue number and is
+# missing, because 1 would place it in the regular issue 1 of the volume.
+# The label stays in paper_url.
+issue_number <- function(issue) {
+  as.integer(stringr::str_extract(as.character(issue), "^[0-9]+"))
+}
+
 # What differs between the IWA journals.
-# - integer_issue: washdev has no combined issues, so its issue is an integer;
-#   the other journals record combined issues such as "1-2" and keep text.
 # - split_supp_file_type: washdev lists one file type per supplement file,
 #   "; "-delimited like the other multi-value columns; the other journals
 #   keep the scraper's " & " separator.
 iwa_config <- function(journal) {
   r_scraper_journal <- list(
-    integer_issue = FALSE,
     split_supp_file_type = FALSE,
     das_rules = iwa_das_rules()
   )
   configs <- list(
     washdev = list(
-      integer_issue = TRUE,
       split_supp_file_type = TRUE,
       das_rules = washdev_das_rules()
     ),
@@ -184,9 +189,7 @@ build_iwa <- function(raw_file, config, repositories_file,
       .after = supp_url
     )
 
-  if (config$integer_issue) {
-    data <- dplyr::mutate(data, issue = as.integer(issue))
-  }
+  data <- dplyr::mutate(data, issue = issue_number(issue))
 
   # Backfilled DOIs only fill articles the scraper found no DOI for.
   if (!is.null(doi_backfill_file)) {
@@ -197,6 +200,7 @@ build_iwa <- function(raw_file, config, repositories_file,
   }
 
   data <- drop_author_emails(data)
+  data <- remove_contact_details(data)
 
   # The decisions of the das_type decision sheet come after every other
   # sheet, and das_type leaves the build as the shared factor with or

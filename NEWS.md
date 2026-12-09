@@ -52,6 +52,14 @@ What the update command added, from `data-raw/update-log.csv`:
   values). A statement that fits none of the six levels now has a missing
   `das_type`, and its text is in `das`. No row count and no other column
   changed.
+- `issue` is an integer in every dataset. In `ws`, `jwh` and `aqua` it was
+  text up to version 0.6.0. A combined issue now has its first number
+  ("1-2" is 1, "5-6" is 5; 352 articles in `ws`, 53 in `aqua`). A
+  supplement issue ("S1", "S2"; 49 articles in `jwh`, volumes 4 to 7) has
+  no number and is missing, because 1 would place it in the regular issue
+  1 of the same volume. The label of the journal site stays in `paper_url`
+  and in the raw snapshots. The four IWA datasets now have the same type
+  in every column and can be stacked with `dplyr::bind_rows()`.
 - "available in online repository" has a strict meaning from this version
   on: the authors deposited the data of the study in a data repository
   (for example Zenodo, figshare, Dryad, OSF, a Dataverse, HydroShare, a
@@ -227,13 +235,36 @@ What the update command added, from `data-raw/update-log.csv`:
 
 ## Changes
 
-- The title and the description of the package follow the data paper that
-  describes version 1.0.0 (#101). The title is "How FAIR is WASH? Dataset
-  on data sharing practices in the water sanitation and hygiene sector".
-  The keywords are those of the paper, and every author carries the
-  affiliation Global Health Engineering, ETH Zürich. `DESCRIPTION`,
-  `CITATION.cff`, `inst/CITATION`, `.zenodo.json`, the README and the
-  metadata of the package site say the same.
+- The description of the package follows the data paper that describes
+  version 1.0.0 (#101). The keywords are those of the paper, and every
+  author carries the affiliation Global Health Engineering, ETH Zürich.
+  `DESCRIPTION`, `CITATION.cff`, `inst/CITATION`, `.zenodo.json`, the
+  README and the metadata of the package site say the same.
+- Metadata review (#105): the title of the package is now "Data and code
+  sharing practices in WASH research journals". It names what the five
+  datasets hold, journal articles and, for `ploswater`, shared code. The
+  description says that the PLOS Water data also record whether and
+  where the authors shared their code. The package metadata gain a
+  spatial coverage (Global) and a temporal coverage (1998 to 2 December
+  2026), which the package site and the openwashdata data catalogue
+  read.
+- Documentation review (#110): the help page of each dataset now has an
+  example, names its source and states its number of rows and columns,
+  which follow the data at every release. The package site lists the
+  five datasets and the two functions in a reference index. The README
+  says that phone and fax numbers left the datasets, that the git
+  history was rewritten on 5 October 2026 and that `ploswater` records
+  shared code.
+- Tests review (#112): the package check now runs on GitHub for every
+  change to the `dev` branch, and a test confirms that no dataset holds
+  a phone or fax number. The README opens with a chart: where the
+  data are, by the data availability statement, for the articles of
+  each journal published since 2021.
+- After the review: the word cloud left the README, the plots of the
+  README and of the article on authors have clearer labels, and the
+  citation metadata name the package site
+  <https://openwashdata.github.io/washopenresearch/> as the address of
+  the package.
 - `das_type`: every statement that no rule maps is now decided row by row
   in a decision sheet per dataset, `data-raw/<dataset>-das-fixes.csv`
   (`paperid` or `doi`, `das_type`, `reason`). The sheets of `washdev`,
@@ -274,6 +305,29 @@ What the update command added, from `data-raw/update-log.csv`:
   only while it has no `das_type` and no row in the decision sheet. The
   sheets of the IWA journals show the statement in a column `das`. All
   five sheets are empty after this change.
+
+## Personal data
+
+- Data review (#108): phone and fax numbers are no longer in the
+  datasets. Older articles of the IWA journals end the affiliation with
+  the phone and fax number of the author and a label for the email
+  address. That tail is cut from `first_author_affiliation` and
+  `correspondence_author_affiliation` in `ws`, `aqua`, `washdev` and `jwh`
+  (1,193 cells). Seven statements in the `das` column of `ploswater` named
+  the number of an ethics committee or a data custodian; the number now
+  reads `[phone removed]`. The raw snapshots are cleaned in the same way,
+  the scrapers no longer collect the numbers, and the validation gate
+  stops a build that holds one. The numbers remain in earlier commits and
+  in the releases up to 0.6.0.
+- A side effect of the same change: 475 values of
+  `first_author_affiliation_country` and
+  `correspondence_author_affiliation_country` that were missing now name a
+  country, 425 of them in `ws`. The contact tail had kept the country
+  lookup from reading them. No country that was already there changed.
+- `published_year` is an integer in all five datasets. It was numeric in
+  `washdev`, `ws`, `jwh` and `aqua`.
+- `data-raw/data_processing.R` is a second entry to the build pipeline,
+  under the file name the openwashdata review standard expects.
 
 ## Bug fixes
 

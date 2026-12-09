@@ -22,7 +22,6 @@ knitr::opts_chunk$set(
 )
 
 library(tidyverse)
-library(wordcloud2)
 ```
 
 # washopenresearch <a href="https://openwashdata.org"><img src="man/figures/logo.png" align="right" width="120" alt="openwashdata" /></a>
@@ -51,12 +50,141 @@ current version contains five datasets from the following sources:
 -   `ploswater`: Open access journal [*PLOS
     Water*](https://journals.plos.org/water/)
 
+```{r das_repository_share, echo=FALSE, dev="ragg_png", fig.width=8, fig.height=5, fig.alt="Horizontal stacked bar chart, one bar per journal, of the types of data availability statement in articles published since 2021. In PLOS Water 38 percent of the statements name data in an online repository; in the four IWA journals it is 2 to 4 percent, and two thirds or more say that the data are in the paper."}
+statement_groups <- c(
+  "available in online repository" = "in an online repository",
+  "available online outside a repository" = "online outside a repository",
+  "in paper" = "in the paper",
+  "not shareable" = "not shareable"
+)
+# Colours and font of the openwashdata brand, read from _brand.yml.
+brand <- brand.yml::read_brand_yml("_brand.yml")
+brand_colour <- \(name) brand$color$palette[[name]]
+brand_font <- brand$typography$base$family
+group_colours <- c(
+  "in an online repository" = brand_colour("chart_1"),
+  "online outside a repository" = brand_colour("chart_2"),
+  "in the paper" = brand_colour("chart_3"),
+  "not shareable" = brand_colour("chart_4"),
+  "other" = brand_colour("owd_grey")
+)
+
+statement_shares <- list(
+  "Journal of Water,\nSanitation and Hygiene\nfor Development" =
+    washopenresearch::washdev,
+  "Water Supply" = washopenresearch::ws,
+  "Journal of Water\nand Health" = washopenresearch::jwh,
+  "AQUA" = washopenresearch::aqua,
+  "PLOS Water" = washopenresearch::ploswater
+) |>
+  lapply(\(data) select(data, published_year, has_das, das_type)) |>
+  bind_rows(.id = "journal") |>
+  filter(published_year >= 2021, has_das) |>
+  mutate(
+    group = coalesce(statement_groups[as.character(das_type)], "other"),
+    group = factor(group, levels = names(group_colours))
+  ) |>
+  count(journal, group, name = "articles") |>
+  group_by(journal) |>
+  mutate(total = sum(articles), share = articles / total) |>
+  ungroup() |>
+  mutate(journal = fct_reorder(
+    journal, share * (group == "in an online repository"), .fun = max
+  )) |>
+  arrange(journal, group) |>
+  group_by(journal) |>
+  mutate(
+    top = cumsum(share),
+    bottom = top - share,
+    middle = (top + bottom) / 2,
+    small = share < 0.045,
+    # Labels of small segments stand under the bar, kept apart.
+    beside = purrr::accumulate(
+      if_else(small, middle, -Inf),
+      \(previous, current) max(current, previous + 0.045),
+      .init = -0.035
+    )[-1]
+  ) |>
+  ungroup() |>
+  mutate(
+    position = as.numeric(journal),
+    label = scales::percent(share, accuracy = 1)
+  )
+
+ggplot(statement_shares) +
+  geom_rect(
+    aes(
+      ymin = position - 0.3, ymax = position + 0.3,
+      xmin = bottom, xmax = top, fill = group
+    )
+  ) +
+  geom_text(
+    data = \(data) filter(data, !small),
+    aes(x = middle, y = position, label = label),
+    colour = "white", fontface = "bold", size = 3.8, family = brand_font
+  ) +
+  geom_text(
+    data = \(data) filter(data, small),
+    aes(x = beside, y = position - 0.42, label = label, colour = group),
+    fontface = "bold", size = 3.3, family = brand_font, show.legend = FALSE
+  ) +
+  geom_text(
+    data = \(data) distinct(data, position, total),
+    aes(
+      x = 1.015, y = position,
+      label = paste(scales::comma(total), "articles")
+    ),
+    hjust = 0, size = 3.6, family = brand_font,
+    colour = brand_colour("ink")
+  ) +
+  scale_y_continuous(
+    breaks = seq_along(levels(statement_shares$journal)),
+    labels = levels(statement_shares$journal)
+  ) +
+  scale_x_continuous(
+    labels = scales::percent, breaks = seq(0, 1, 0.25),
+    limits = c(-0.04, 1.2), expand = expansion(mult = 0)
+  ) +
+  scale_fill_manual(values = group_colours) +
+  scale_colour_manual(values = group_colours) +
+  labs(
+    title = "In four of five WASH journals, under 5% of articles deposit their data",
+    subtitle = paste(
+      "Where the data are, by the data availability statement.",
+      "Articles with a statement,\npublished since 2021"
+    ),
+    x = "Share of articles",
+    y = NULL,
+    fill = "The data are"
+  ) +
+  theme_minimal(base_size = 12, base_family = brand_font) +
+  theme(
+    text = element_text(colour = brand_colour("ink")),
+    axis.text = element_text(colour = brand_colour("ink")),
+    plot.title = element_text(
+      face = "bold", colour = brand_colour("owd_purple")
+    ),
+    plot.title.position = "plot",
+    legend.position = "top",
+    legend.justification = "left",
+    legend.location = "plot",
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank()
+  ) +
+  guides(fill = guide_legend(nrow = 2))
+```
+
+Since 2021 almost every article in these journals has a data availability
+statement. In the four IWA journals, fewer than 1 in 20 of these
+statements name data in an online repository, and two thirds or more say
+that the data are in the paper. The groups are the levels of `das_type`;
+"other" holds the statements "on request", "no data generated" and those
+that fit no level.
+
 Up to version 0.6.0 the package also held the two small datasets
 `uncnewsletter` and `datapapers`. They were removed after that version and
 stay available in the release
 <https://github.com/openwashdata/washopenresearch/releases/tag/v0.6.0>.
-
-![Word cloud of the most frequent keywords in articles of the Journal of Water, Sanitation and Hygiene for Development, with water, sanitation, and hygiene appearing largest](man/figures/washdev_wordcloud.png){width="515"}
 
 ## Installation
 
@@ -94,14 +222,17 @@ The package provides access to five datasets `washdev`, `ws`, `jwh`,
 information on scientific articles about (1) article metadata (e.g.
 title, first author, correspondence author), (2) supplementary material
 information, (3) data availability statement, and (4) semantic
-information (e.g. keywords).
+information (e.g. keywords). `ploswater` also records (5) whether and
+where the authors shared their code (`code_type`, `code_url`,
+`code_source`).
 
-Author email addresses were removed in version 0.4.0. They are personal
-data, and the research questions this package serves use author country,
-data availability statement type, keywords and supplementary counts
-rather than contact details. Author names, affiliations and ORCIDs are
-kept, since ORCIDs are persistent public identifiers built for
-attribution.
+Author email addresses were removed in version 0.4.0, and the phone and
+fax numbers that older articles print after an affiliation in version
+1.0.0. They are personal data, and the research questions this package
+serves use author country, data availability statement type, keywords
+and supplementary counts rather than contact details. Author names,
+affiliations and ORCIDs are kept, since ORCIDs are persistent public
+identifiers built for attribution.
 
 ```{r}
 library(washopenresearch)
@@ -309,13 +440,13 @@ washdev |>
                  y = count)) +
     labs(title = "Top 10 countries of first author",
         subtitle = "in the Journal of Water, Sanitation and Hygiene for Development",
-        x = "First Author Country", y = "Count") +
+        x = "Country of the first author", y = "Number of articles") +
     scale_x_discrete(labels = scales::label_wrap(15))+
     coord_flip() +
     theme_classic()
 ```
 
-2.  What are the top choices of keywords in WASH Dev?
+2.  What are the top choices of keywords in WASHDEV?
 
 Each publication may provide a list of keywords, typically 5-7, to
 summarize the topics of the article. Here we compile all keywords and
@@ -335,22 +466,12 @@ keywords_freq <- washdev$keywords |>
 ggplot(data = head(keywords_freq, 20)) +
   geom_bar(aes(x = reorder(Var1, Freq), y=Freq), stat = "identity") +
   coord_flip() +
-  labs(title = "Top 20 Keywords in WASH Dev Journal", x = "Keywords", y = "Count") +
+  labs(
+    title = "Top 20 keywords",
+    subtitle = "in the Journal of Water, Sanitation and Hygiene for Development",
+    x = "Keyword", y = "Number of articles"
+  ) +
   theme_bw()
-```
-
-```{r washdev_wordcloud, echo=FALSE, eval=FALSE}
-
-keywords_freq <- keywords_freq |>
-  rename(word=Var1, freq=Freq) |>
-  as.data.frame()
-
-wc <- wordcloud2(keywords_freq)
-library("webshot")
-library("htmlwidgets")
-# webshot::install_phantomjs()
-saveWidget(wc, "man/figures/wc.html", selfcontained = F)
-webshot("man/figures/wc.html", "man/figures/washdev_wordcloud.png", delay = 3)
 ```
 
 ## Method
@@ -424,9 +545,14 @@ which offers no API; IWA's rights page states that its open access
 licences allow crawling.
 
 **What is not collected.** Author email addresses left the datasets in
-0.4.0 and the raw snapshots in 0.5.0; earlier releases and the git
-history still carry them (#94 plans their removal). Access tokens, passwords and signed links inside statements are
-removed before storage.
+0.4.0 and the raw snapshots in 0.5.0, and the git history was rewritten
+on 5 October 2026 to remove them from every earlier commit (#94). Ten
+addresses that authors wrote inside a data availability statement remain
+in review tables of earlier commits. Phone and fax numbers printed after
+an affiliation or inside a statement left the datasets and the raw
+snapshots in 1.0.0 (#108); earlier commits and the releases up to 0.6.0
+still carry them. Access tokens, passwords and signed links inside
+statements are removed before storage.
 
 **Legal basis.** Reproduction for scientific research under Article 24d
 of the Swiss Copyright Act (the package is maintained in Switzerland)

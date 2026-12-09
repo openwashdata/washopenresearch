@@ -7,10 +7,13 @@
 \format{
 \subsection{\code{aqua}}{
 
+A tibble with 1819 rows and
+28 columns:
+
 \describe{
 \item{paperid}{ID number of the paper on the journal website}
 \item{volume}{Volume number of the journal}
-\item{issue}{Issue number of the journal, as text because combined issues (for example "1-2") occur}
+\item{issue}{Issue number of the journal; a combined issue (for example "5-6") has its first number, and a supplement issue (for example "S1") has no number and is missing}
 \item{paper_url}{Official website url of the paper}
 \item{journal}{Full name of the journal}
 \item{title}{Title of the paper}
@@ -39,6 +42,11 @@
 }
 }
 }
+\source{
+IWA Publishing, \url{https://iwaponline.com/aqua}. Collected from the
+article pages by \code{data-raw/iwa_scraping.R}. The site was last accessed
+before 5 October 2026.
+}
 \usage{
 aqua
 }
@@ -46,5 +54,11 @@ aqua
 AQUA - Water Infrastructure, Ecosystems and Society is an IWA journal. Coverage starts in 1998, the first year in the journal's online archive. The journal changed its title during this period; the dataset uses the current title for every year.
 Updates are on hold since October 2026, until IWA Publishing permits the client of this project. The dataset holds the journal issues collected up to version 0.5.0.
 Scraped from iwaponline.com by data-raw/iwa_scraping.R (#33).
+}
+\examples{
+head(aqua)
+
+# Number of articles by type of data availability statement
+table(aqua$das_type, useNA = "ifany")
 }
 \keyword{datasets}

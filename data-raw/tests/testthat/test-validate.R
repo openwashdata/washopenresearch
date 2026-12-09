@@ -104,6 +104,18 @@ test_that("an address inside a factor level is rejected", {
   expect_error(validate(data), "no_inline_addresses.*das_type")
 })
 
+test_that("a phone number after an affiliation is rejected", {
+  data <- clean_dataset()
+  data$first_author_affiliation[1] <- "Makerere University, Uganda Tel: +99 12 345 6789"
+  expect_error(validate(data), "no_contact_numbers.*first_author_affiliation")
+})
+
+test_that("a phone number inside a statement is rejected", {
+  data <- clean_dataset()
+  data$das[1] <- "Data on request from the ministry, Tel: +99 417 889 000."
+  expect_error(validate(data), "no_contact_numbers.*das")
+})
+
 test_that("an access token in a URL is rejected", {
   data <- clean_dataset()
   data$das[2] <- paste0("https://zenodo.org/records/1?tok", "en=", "abc.def.ghi")

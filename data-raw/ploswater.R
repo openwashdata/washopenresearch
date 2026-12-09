@@ -256,8 +256,11 @@ parse_das <- function(xml) {
   # state a password. Credentials do not enter the raw snapshot. The plain
   # record URL and the rest of the sentence stay.
   das_text <- if (inherits(node, "xml_missing")) NA_character_ else
-    # Credentials and addresses inside the statement never reach the snapshot
-    redact_inline_emails(remove_credentials(str_squish(xml_text(node))))
+    # Credentials, addresses and phone numbers inside the statement never
+    # reach the snapshot
+    redact_phone_numbers(
+      redact_inline_emails(remove_credentials(str_squish(xml_text(node))))
+    )
   c(
     list(has_das = !is.na(das_text), das = das_text),
     das_repositories(node, if (is.na(das_text)) "" else das_text)
