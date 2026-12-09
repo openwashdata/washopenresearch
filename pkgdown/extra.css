@@ -1,2 +1,36 @@
 /* washr: the brand logo on the dark theme */
 [data-bs-theme="dark"] img.logo { content: url("logo-dark.png"); }
+
+/* Phone view. pkgdown hyphenates the text of narrow pages; names of
+   datasets and variables, headings and table cells must stay whole. */
+h1, h2, h3, h4, code, pre, table { hyphens: none; }
+
+@media (max-width: 767.98px) {
+  /* A table that does not fit scrolls sideways and keeps its cells whole. */
+  main table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-wrap: normal;
+  }
+  /* Every column but the last stays on one line; the last one, which holds
+     the longest text, wraps. */
+  main table th,
+  main table td:not(:last-child) { white-space: nowrap; }
+  main table td:last-child { min-width: 9em; }
+}
+
+/* The wordmark is three lines tall: on a phone it gets less width, and the
+   header box is as tall as the logo, so the rule runs below it. */
+@media (max-width: 575.98px) {
+  .template-home img.logo, img.logo { width: 68px; margin-left: 12px; }
+  .page-header { min-height: 64px; }
+  .template-home .page-header h1 { font-size: 1.7rem; }
+}
+
+/* Charts with a light and a dark version: the dark file shows on the dark
+   theme. The page sets both, as <img class="chart-light"> and
+   <img class="chart-dark">. */
+.chart-dark { display: none; }
+[data-bs-theme="dark"] .chart-light { display: none; }
+[data-bs-theme="dark"] .chart-dark { display: inline; }
