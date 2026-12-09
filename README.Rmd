@@ -50,62 +50,127 @@ current version contains five datasets from the following sources:
 -   `ploswater`: Open access journal [*PLOS
     Water*](https://journals.plos.org/water/)
 
-```{r das_repository_share, echo=FALSE, fig.width=8, fig.height=3.6, fig.alt="Bar chart of the share of articles with a data availability statement, published since 2021, that share their data in an online repository. PLOS Water has by far the highest share, the four IWA journals are each below 5 percent."}
-repository_share <- list(
-  "Journal of Water, Sanitation and\nHygiene for Development" =
+```{r das_repository_share, echo=FALSE, fig.width=8, fig.height=5.6, fig.alt="Stacked bar chart, one bar per journal, of the types of data availability statement in articles published since 2021. In PLOS Water 38 percent of the statements name data in an online repository; in the four IWA journals it is 2 to 4 percent, and two thirds or more say that the data are in the paper."}
+statement_groups <- c(
+  "available in online repository" = "in an online repository",
+  "available online outside a repository" = "online outside a repository",
+  "in paper" = "in the paper",
+  "not shareable" = "not shareable"
+)
+group_colours <- c(
+  "in an online repository" = "#8a3a8a",
+  "online outside a repository" = "#b04208",
+  "in the paper" = "#CF9E40",
+  "not shareable" = "#006840",
+  "other" = "#5c5c5c"
+)
+
+statement_shares <- list(
+  "Journal of Water,\nSanitation and Hygiene\nfor Development" =
     washopenresearch::washdev,
   "Water Supply" = washopenresearch::ws,
-  "Journal of Water and Health" = washopenresearch::jwh,
+  "Journal of Water\nand Health" = washopenresearch::jwh,
   "AQUA" = washopenresearch::aqua,
   "PLOS Water" = washopenresearch::ploswater
 ) |>
   lapply(\(data) select(data, published_year, has_das, das_type)) |>
   bind_rows(.id = "journal") |>
   filter(published_year >= 2021, has_das) |>
-  group_by(journal) |>
-  summarise(
-    articles = n(),
-    share = mean(das_type %in% "available in online repository")
-  ) |>
   mutate(
-    journal = fct_reorder(journal, share),
-    label = paste0(
-      scales::percent(share, accuracy = 1), " of ",
-      scales::comma(articles), " articles"
-    )
+    group = coalesce(statement_groups[as.character(das_type)], "other"),
+    group = factor(group, levels = names(group_colours))
+  ) |>
+  count(journal, group, name = "articles") |>
+  group_by(journal) |>
+  mutate(total = sum(articles), share = articles / total) |>
+  ungroup() |>
+  mutate(journal = fct_reorder(
+    journal, share * (group == "in an online repository"), .fun = max,
+    .desc = TRUE
+  )) |>
+  arrange(journal, group) |>
+  group_by(journal) |>
+  mutate(
+    top = cumsum(share),
+    bottom = top - share,
+    middle = (top + bottom) / 2,
+    small = share < 0.045,
+    # Labels of small segments stand beside the bar, kept apart.
+    beside = purrr::accumulate(
+      if_else(small, middle, -Inf),
+      \(previous, current) max(current, previous + 0.036),
+      .init = -0.02
+    )[-1]
+  ) |>
+  ungroup() |>
+  mutate(
+    position = as.numeric(journal),
+    label = scales::percent(share, accuracy = 1)
   )
 
-ggplot(repository_share, aes(x = share, y = journal)) +
-  geom_col(fill = "#5b195b", width = 0.6) +
-  geom_text(aes(label = label), hjust = -0.05, size = 3.6) +
-  scale_x_continuous(
-    labels = scales::percent,
-    limits = c(0, 0.6),
-    expand = expansion(mult = c(0, 0))
+ggplot(statement_shares) +
+  geom_rect(
+    aes(
+      xmin = position - 0.3, xmax = position + 0.3,
+      ymin = bottom, ymax = top, fill = group
+    )
   ) +
+  geom_text(
+    data = \(data) filter(data, !small),
+    aes(x = position, y = middle, label = label),
+    colour = "white", fontface = "bold", size = 3.8
+  ) +
+  geom_text(
+    data = \(data) filter(data, small),
+    aes(x = position + 0.32, y = beside, label = label, colour = group),
+    hjust = 0, fontface = "bold", size = 3.3, show.legend = FALSE
+  ) +
+  geom_text(
+    data = \(data) distinct(data, position, total),
+    aes(
+      x = position, y = 1.035,
+      label = paste(scales::comma(total), "articles")
+    ),
+    size = 3.6
+  ) +
+  scale_x_continuous(
+    breaks = seq_along(levels(statement_shares$journal)),
+    labels = levels(statement_shares$journal)
+  ) +
+  scale_y_continuous(
+    labels = scales::percent, breaks = seq(0, 1, 0.25),
+    expand = expansion(mult = c(0, 0.02))
+  ) +
+  scale_fill_manual(values = group_colours) +
+  scale_colour_manual(values = group_colours) +
   labs(
     title = "In four of five WASH journals, under 5% of articles deposit their data",
     subtitle = paste(
-      "Share of articles with a data availability statement, published",
-      "since 2021,\nwhose authors deposited the data in an online repository"
+      "Where the data are, by the data availability statement.",
+      "Articles with a statement,\npublished since 2021"
     ),
     x = NULL,
-    y = NULL
+    y = "Share of articles",
+    fill = "The data are"
   ) +
   theme_minimal(base_size = 12) +
   theme(
     plot.title = element_text(face = "bold"),
     plot.title.position = "plot",
-    panel.grid.major.y = element_blank(),
+    legend.position = "top",
+    legend.justification = "left",
+    panel.grid.major.x = element_blank(),
     panel.grid.minor = element_blank()
-  )
+  ) +
+  guides(fill = guide_legend(nrow = 2))
 ```
 
 Since 2021 almost every article in these journals has a data availability
 statement. In the four IWA journals, fewer than 1 in 20 of these
-statements point to data in an online repository; most say that the data
-are in the paper. The figure counts the level "available in online
-repository" of `das_type`.
+statements name data in an online repository, and two thirds or more say
+that the data are in the paper. The groups are the levels of `das_type`;
+"other" holds the statements "on request", "no data generated" and those
+that fit no level.
 
 Up to version 0.6.0 the package also held the two small datasets
 `uncnewsletter` and `datapapers`. They were removed after that version and

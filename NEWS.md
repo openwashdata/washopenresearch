@@ -249,9 +249,9 @@ What the update command added, from `data-raw/update-log.csv`:
   shared code.
 - Tests review (#112): the package check now runs on GitHub for every
   change to the `dev` branch, and a test confirms that no dataset holds
-  a phone or fax number. The README opens with a chart: the share of
-  articles with a data availability statement, published since 2021,
-  whose authors deposited the data in an online repository.
+  a phone or fax number. The README opens with a chart: where the
+  data are, by the data availability statement, for the articles of
+  each journal published since 2021.
 - `das_type`: every statement that no rule maps is now decided row by row
   in a decision sheet per dataset, `data-raw/<dataset>-das-fixes.csv`
   (`paperid` or `doi`, `das_type`, `reason`). The sheets of `washdev`,
