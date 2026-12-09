@@ -1,0 +1,11 @@
+Since 2021 almost every article in these journals has a data availability
+statement. In the four IWA journals, fewer than 1 in 20 of these
+statements name data in an online repository, and two thirds or more say
+that the data are in the paper. The groups are the levels of `das_type`;
+"other" holds the statements "on request", "no data generated" and those
+that fit no level.
+
+Up to version 0.6.0 the package also held the two small datasets
+`uncnewsletter` and `datapapers`. They were removed after that version and
+stay available in the release
+<https://github.com/openwashdata/washopenresearch/releases/tag/v0.6.0>.
