@@ -12,7 +12,7 @@
 #' \describe{
 #'   \item{paperid}{ID number of the paper on the journal website}
 #'   \item{volume}{Volume number of the journal}
-#'   \item{issue}{Issue number of the journal, as text because combined issues (for example "1-2") occur}
+#'   \item{issue}{Issue number of the journal; a combined issue (for example "5-6") has its first number, and a supplement issue (for example "S1") has no number and is missing}
 #'   \item{paper_url}{Official website url of the paper}
 #'   \item{journal}{Full name of the journal}
 #'   \item{title}{Title of the paper}
@@ -36,8 +36,8 @@
 #'   \item{das_type}{Type of the data availability statement, one of six levels: "in paper" (data in full paper scope like supplementary material or appendix or main content), "on request" (data available on request to the authors), "available in online repository" (the authors deposited the data of the study in a data repository), "available online outside a repository" (data are online in a place that is no such deposit, which covers the authors' own data outside a data repository, like a code hosting platform or a file sharing link, and public third party sources the authors did not deposit to, like portals of governments, agencies and survey programmes), "not shareable" (data is not shareable), "no data generated" (the study produced no datasets). NA if the paper has no data availability statement, or if its statement fits none of the six levels.}
 #'   \item{das_repo_url}{Website urls of the data named in the data availability statement, whether or not the place counts as a data repository (see das_type), separated by "; " when there are multiple}
 #'   \item{keywords}{Keywords of the paper, separated by "; "}
-#'   \item{url_source}{Publisher website of the paper}
 #'   \item{doi}{DOI of the paper. Collected by the R scraper; populated for every row}
+#'   \item{url_source}{Publisher website of the paper}
 #' }
 #'
 #' @source IWA Publishing, <https://iwaponline.com/aqua>. Collected from the

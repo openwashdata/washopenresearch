@@ -1,0 +1,59 @@
+## Method
+
+We describe the raw data collection procedure of each dataset in this
+section. The collection is scripted in R; the scripts live in
+`data-raw/` and the run order is documented in `data-raw/README.md`.
+
+### washdev, ws, jwh and aqua
+
+All four IWA journals are collected by the same R scraper. First, each
+publication link is scraped by iterating the table of contents of all
+volumes. This step delivers a table containing the paper ID, volume
+number, issue number, publication url, journal title, publication title,
+and published year. Then, for each publication, the remaining variables
+are retrieved from the article's html using that url, rule-based, to
+find the relevant fields (for example supplementary materials) and
+extract the value.
+
+All four journals are scraped with `data-raw/iwa_scraping.R`. Because they
+share one schema, the
+cleaning that follows is shared too: `process_iwa_journal()` in
+`data-raw/helpers.R` handles encoding repair, column harmonisation,
+country standardisation and the multi-value fields, while the data
+availability statement mapping and the review files stay per-journal.
+
+A statement that no rule maps has no `das_type` and is listed in a
+review file per journal (`data-raw/*-das-review.csv`) until a row in the
+journal's decision sheet (`data-raw/*-das-fixes.csv`) settles it, so
+nothing is silently reclassified. The same applies to affiliations whose country
+could not be standardised (`data-raw/*-country-review.csv`).
+
+`das_type` has the same six levels in every dataset: "in paper",
+"on request", "available in online repository", "available online outside
+a repository", "not shareable" and "no data generated". "available in
+online repository" means that the authors deposited the data of the study
+in a data repository. `data-raw/data-repositories.csv` lists the hosts
+that count. "available online outside a repository" covers the authors'
+own data outside a data repository (GitHub or a similar platform alone, a
+file sharing link) and public third party sources the authors did not
+deposit to (portals of governments, agencies and survey programmes).
+
+"in paper" covers data in the manuscript and data in the supplementary
+materials. `supp_has_data_file` tells the two apart as far as file types
+can: it is `TRUE` when the supplementary materials include a data file
+such as a spreadsheet, a CSV file or an archive, and `FALSE` when they
+hold documents or images only. It does not say what a file holds.
+
+`ploswater` has two variables on what the journal shows. Some article
+pages of PLOS Water carry a button "Accessible Data";
+`accessible_data_url` is the link behind it and `accessible_data_in_das`
+says whether the statement names that link. The button marks a link to a
+place online, a code repository included. It does not say that the data
+of the study are there.
+
+`ploswater` also says whether an article shares analysis code. `code_type`
+is the place ("in repository with DOI", "on hosting platform", "in
+supplement", "on request" or "nothing stated"), `code_url` the link and
+`code_source` whether the article names the code in its statement, in its
+text or in both. "nothing stated" means that the article names no shared
+code. It does not say that no code exists.

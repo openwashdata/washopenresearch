@@ -1,0 +1,32 @@
+## Citation
+
+Published by openwashdata, <https://openwashdata.org>.
+
+Please cite this package using:
+
+```{r}
+#| label: citation-text
+#| echo: false
+#| results: asis
+# One line to copy, from the same source as citation("washopenresearch").
+cite <- utils::readCitationFile("inst/CITATION", meta = list(Encoding = "UTF-8"))[[1]]
+initials <- function(person) {
+  given <- unlist(strsplit(paste(person$given, collapse = " "), "[ -]+"))
+  paste(person$family, paste(substr(given, 1, 1), collapse = ""))
+}
+authors <- paste(vapply(cite$author, initials, ""), collapse = ", ")
+reference <- paste0(
+  authors, " (", cite$year, "). ", cite$title, ". Version ", cite$version,
+  ". Zenodo. https://doi.org/", cite$doi, ". ", cite$url
+)
+# A fenced block has a copy button on GitHub. The package site gives one
+# only to a block with a language it knows, so the home page names one.
+language <- if (knitr::current_input() == "index.rmarkdown") "markdown" else "text"
+cat("``` ", language, "\n", reference, "\n```\n", sep = "")
+```
+
+The same reference as a file for a reference manager:
+[BibTeX](https://openwashdata.github.io/washopenresearch/washopenresearch.bib).
+On GitHub, "Cite this repository" in the sidebar gives it in APA style. The
+DOI above always leads to the newest version; the DOI of one version is on
+its page on Zenodo.

@@ -1,0 +1,10 @@
+## Examples
+
+Two articles show the data in use:
+
+- [Missed Opportunity: where is WASH research data gone?](https://openwashdata.github.io/washopenresearch/articles/data-availability-washdev.html)
+  looks at the data availability statements and the supplementary files
+  of the five journals.
+- [Case study: authors in WASHDEV](https://openwashdata.github.io/washopenresearch/articles/examples.html)
+  looks at the authors and the keywords of the articles in the *Journal
+  of Water, Sanitation and Hygiene for Development*.

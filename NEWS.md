@@ -52,6 +52,14 @@ What the update command added, from `data-raw/update-log.csv`:
   values). A statement that fits none of the six levels now has a missing
   `das_type`, and its text is in `das`. No row count and no other column
   changed.
+- `issue` is an integer in every dataset. In `ws`, `jwh` and `aqua` it was
+  text up to version 0.6.0. A combined issue now has its first number
+  ("1-2" is 1, "5-6" is 5; 352 articles in `ws`, 53 in `aqua`). A
+  supplement issue ("S1", "S2"; 49 articles in `jwh`, volumes 4 to 7) has
+  no number and is missing, because 1 would place it in the regular issue
+  1 of the same volume. The label of the journal site stays in `paper_url`
+  and in the raw snapshots. The four IWA datasets now have the same type
+  in every column and can be stacked with `dplyr::bind_rows()`.
 - "available in online repository" has a strict meaning from this version
   on: the authors deposited the data of the study in a data repository
   (for example Zenodo, figshare, Dryad, OSF, a Dataverse, HydroShare, a
@@ -252,6 +260,23 @@ What the update command added, from `data-raw/update-log.csv`:
   a phone or fax number. The README opens with a chart: where the
   data are, by the data availability statement, for the articles of
   each journal published since 2021.
+- The README is short, and the home of the package site is a page of its
+  own (#118). Both show the chart in a narrower shape that reads on a
+  phone, in a light and a dark version. On the site the chart is
+  interactive: pointing at a bar gives the number of articles. The site
+  lists the variables once per schema with an example value, in place of
+  a data preview and a table per dataset. The reference to cite is one
+  line to copy, and
+  <https://openwashdata.github.io/washopenresearch/washopenresearch.bib>
+  holds it as a BibTeX file. On a phone the logo, the headings and the
+  tables of the site fit the page.
+- The article "Missed Opportunity" covers all five journals up to 2026
+  with the statement types of this version, and its search for thirteen
+  WASH data platforms was run again on the statements of this version
+  (`data-raw/platforms/platform_mentions.csv`). The article on authors is
+  now titled "Case study: authors in WASHDEV" and holds the keyword
+  plot. The home of the site links to both articles in place of the
+  two example plots, so the chart at the top is its only figure.
 - After the review: the word cloud left the README, the plots of the
   README and of the article on authors have clearer labels, and the
   citation metadata name the package site

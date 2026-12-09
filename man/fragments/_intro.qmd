@@ -1,0 +1,14 @@
+washopenresearch is an R data package about data sharing in water,
+sanitation and hygiene (WASH) research. For each published article, it
+records whether and how the authors made their data available. The
+current version contains five datasets from the following sources:
+
+-   `washdev`: Open access journal [*Journal of Water, Sanitation and
+    Hygiene for Development*](https://iwaponline.com/washdev)
+-   `ws`: Journal [*Water Supply*](https://iwaponline.com/ws)
+-   `jwh`: Journal [*Journal of Water and
+    Health*](https://iwaponline.com/jwh)
+-   `aqua`: Journal [*AQUA - Water Infrastructure, Ecosystems and
+    Society*](https://iwaponline.com/aqua)
+-   `ploswater`: Open access journal [*PLOS
+    Water*](https://journals.plos.org/water/)
