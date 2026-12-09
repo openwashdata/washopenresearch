@@ -938,7 +938,7 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="articles/data-availability-washdev.html">Missed Opportunity: where is WASH research data gone?</a></li>
-    <li><a class="dropdown-item" href="articles/examples.html">Case Study I: Authors in WASH for Development</a></li>
+    <li><a class="dropdown-item" href="articles/examples.html">Case study: authors in WASHDEV</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -975,6 +975,17 @@
 <p>Single-context: one <code>CONTEXT.md</code> at the repo root and ADRs in <code>adr/</code>. <code>docs/</code> is the build folder of the package site and is not committed, so nothing is kept there.</p>
 </div>
 </div>
+<div class="section level2">
+<h2 id="readme-and-site-home">README and site home<a class="anchor" aria-label="anchor" href="#readme-and-site-home"></a></h2>
+<p>This package pilots a Quarto README and deviates from the standard structure below in that point. The GitHub page and the home of the package site are two pages written from one set of sources:</p>
+<ul><li>
+<code>README.qmd</code> gives <code>README.md</code>, the short page GitHub shows.</li>
+<li>
+<code>index.qmd</code> gives <code>index.md</code>, the home of the package site, with the interactive chart and the variable tables. pkgdown takes <code>index.md</code> before <code>README.md</code>.</li>
+<li>Both include the text and the chart code in <code>man/fragments/</code>. Edit there, never in the two <code>.md</code> files.</li>
+<li>Build both with <code>Rscript data-raw/build_pages.R</code>, not with <code>devtools::build_readme()</code> alone. The run also writes the charts and <code>pkgdown/assets/washopenresearch.bib</code>.</li>
+<li>There is no <code>README.Rmd</code>, so <code>washr::update_citation()</code> does not maintain the DOI badge. The badge lines in <code>README.qmd</code> and <code>index.qmd</code> are kept by hand until washr supports the file.</li>
+</ul></div>
 </div>
 <div class="section level1">
 <h1 id="id_-pkgreview-standards-from-openwashdatapkgreview-">— pkgreview standards (from openwashdata/pkgreview) —<a class="anchor" aria-label="anchor" href="#id_-pkgreview-standards-from-openwashdatapkgreview-"></a></h1>

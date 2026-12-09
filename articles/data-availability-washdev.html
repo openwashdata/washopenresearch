@@ -961,7 +961,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/data-availability-washdev.html">Missed Opportunity: where is WASH research data gone?</a></li>
-    <li><a class="dropdown-item" href="../articles/examples.html">Case Study I: Authors in WASH for Development</a></li>
+    <li><a class="dropdown-item" href="../articles/examples.html">Case study: authors in WASHDEV</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -1005,9 +1005,9 @@ which often involves huge efforts in time, labor, and intelligence. One
 strategy to improve this is to implement a <strong>Data Availability
 Statement</strong> together with the published journal article. A data
 availability statement indicates how the data used in the study is
-accessed and shared. For the journal of Water, Sanitation and Hygiene
-for Development, 3 options are offered for the authors to decide which
-best describes their data:</p>
+accessed and shared. For the journals of IWA Publishing, among them the
+Journal of Water, Sanitation and Hygiene for Development, 3 options are
+offered for the authors to decide which best describes their data:</p>
 <ul>
 <li>All relevant data are included in the paper or its Supplementary
 Information.</li>
@@ -1019,21 +1019,34 @@ corresponding author for details.</li>
 <code class="sourceCode R"><span><span class="co"># Import useful libraries</span></span>
 <span><span class="co">## Package installation if you do not have them, uncomment and run the following two lines</span></span>
 <span><span class="co">## install.packages(c("tidyverse", "devtools", "ggthemes", "gt"))</span></span>
-<span><span class="co">## devtools::install_github("washopenresearch")</span></span>
+<span><span class="co">## devtools::install_github("openwashdata/washopenresearch")</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://openwashdata.github.io/washopenresearch/">washopenresearch</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org" class="external-link">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://jrnold.github.io/ggthemes/" class="external-link">ggthemes</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://gt.rstudio.com" class="external-link">gt</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># This article looks at the articles published from 2011 to 2023. The</span></span>
-<span><span class="co"># dataset has grown since, so the later years are left out here.</span></span>
-<span><span class="va">washdev_2023</span> <span class="op">&lt;-</span> <span class="va">washdev</span> <span class="op">|&gt;</span> </span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">published_year</span> <span class="op">&lt;=</span> <span class="fl">2023</span><span class="op">)</span></span></code></pre></div>
-<p>Using the dataset <code>washdev</code> from the
-<code>washopenresearch</code> data package, this example investigates
-the “Data Availability Statement” from 932 articles published in the
-Journal of Water, Sanitation and Hygiene for Development from 2011 to
-2023.</p>
+<span><span class="co"># The five datasets of the package in one table, one row per article. Only</span></span>
+<span><span class="co"># the variables this article uses are kept. paperid is a number in the IWA</span></span>
+<span><span class="co"># datasets and the DOI in ploswater, so it is read as text here.</span></span>
+<span><span class="va">journals</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>    <span class="st">"Journal of Water, Sanitation and Hygiene for Development"</span> <span class="op">=</span> <span class="va">washdev</span>,</span>
+<span>    <span class="st">"Water Supply"</span> <span class="op">=</span> <span class="va">ws</span>,</span>
+<span>    <span class="st">"Journal of Water and Health"</span> <span class="op">=</span> <span class="va">jwh</span>,</span>
+<span>    <span class="st">"AQUA"</span> <span class="op">=</span> <span class="va">aqua</span>,</span>
+<span>    <span class="st">"PLOS Water"</span> <span class="op">=</span> <span class="va">ploswater</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">data</span><span class="op">)</span> <span class="va">data</span> <span class="op">|&gt;</span></span>
+<span>        <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">paperid</span>, <span class="va">published_year</span>, <span class="va">has_das</span>, <span class="va">das</span>, <span class="va">das_type</span>,</span>
+<span>               <span class="va">is_supp</span>, <span class="va">supp_file_type</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>        <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>paperid <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">paperid</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://purrr.tidyverse.org/reference/list_c.html" class="external-link">list_rbind</a></span><span class="op">(</span>names_to <span class="op">=</span> <span class="st">"journal"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>journal <span class="op">=</span> <span class="fu"><a href="https://forcats.tidyverse.org/reference/fct_inorder.html" class="external-link">fct_inorder</a></span><span class="op">(</span><span class="va">journal</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p>Using the five datasets of the <code>washopenresearch</code> data
+package, this example investigates the “Data Availability Statement”
+from 10,375 articles published in five journals from 1998 to 2026: four
+journals of IWA Publishing (Journal of Water, Sanitation and Hygiene for
+Development, Water Supply, Journal of Water and Health, AQUA) and PLOS
+Water.</p>
 </div>
 <div class="section level2">
 <h2 id="where-wash-data-is-meant-to-go">Where WASH data is meant to go<a class="anchor" aria-label="anchor" href="#where-wash-data-is-meant-to-go"></a>
@@ -1059,35 +1072,28 @@ offers downloads, an API, or persistent identifiers. Its terms of use
 grant only personal, non-commercial use and set no open license on the
 datasets it indexes.</p>
 <p>The platforms exist, but WASH authors rarely point to them. We
-searched the data availability statements of 1,782 papers in version
-0.3.0 of this package (the <code>washdev</code>,
-<code>uncnewsletter</code>, and <code>ploswater</code> datasets) for
-mentions of thirteen WASH data platforms. Neither mWater nor Project W
-appears once. The platforms that do appear are the large
-household-survey programmes and general repositories that are not
-WASH-specific: the Demographic and Health Surveys (twelve papers), the
-Humanitarian Data Exchange (three papers), and the Multiple Indicator
-Cluster Surveys (two papers). So when WASH authors do share data through
-a platform, they reach for a general one rather than a sector platform.
-The eight standalone WASH data papers in the <code>datapapers</code>
-dataset of that version tell the same story: seven deposit their
-datasets in general repositories (GBIF, IEEE DataPort, Figshare, Dryad,
-NCBI, Zenodo), one shares its data only in the article tables, and none
-uses a sector platform, even though these papers exist for no other
-reason than to publish a dataset. The sector built mWater and Project W
-to hold WASH data, and the published record so far routes around both.
-That gap is the missed opportunity this article is about. The
-<code>uncnewsletter</code> and <code>datapapers</code> datasets are no
-longer part of the package; <a href="https://github.com/openwashdata/washopenresearch/releases/tag/v0.6.0" class="external-link">version
-0.6.0</a> is the last one that holds them.</p>
+searched the data availability statements of the 3,811 articles that
+have one in version 1.0.0 of this package for mentions of thirteen WASH
+data platforms. Neither mWater nor Project W appears once. The platforms
+that do appear are mostly the large household-survey programmes and
+general repositories that are not WASH-specific: the Demographic and
+Health Surveys (17 articles), the Humanitarian Data Exchange (4
+articles), and the Multiple Indicator Cluster Surveys (3 articles). Of
+the WASH-specific platforms, only the WHO/UNICEF Joint Monitoring
+Programme (2 articles) and IBNET (1 article) are named. So when WASH
+authors do share data through a platform, they reach for a general one
+rather than a sector platform. The sector built mWater and Project W to
+hold WASH data, and the published record so far routes around both. That
+gap is the missed opportunity this article is about.</p>
 </div>
 <div class="section level2">
-<h2 id="how-is-wash-research-data-available-in-the-journal">How is WASH research data available in the journal?<a class="anchor" aria-label="anchor" href="#how-is-wash-research-data-available-in-the-journal"></a>
+<h2 id="how-is-wash-research-data-available-in-the-journals">How is WASH research data available in the journals?<a class="anchor" aria-label="anchor" href="#how-is-wash-research-data-available-in-the-journals"></a>
 </h2>
-<p>In 2020, the journal implemented a policy change to ask for including
-a data availability statement (DAS) for publications. In this section,
-the goal is to understand the impact of the DAS policy change and the
-distribution of different types of DAS.</p>
+<p>In 2020, the journals of IWA Publishing implemented a policy change
+to ask for including a data availability statement (DAS) for
+publications. PLOS Water has asked for one since its first volume in
+2022. In this section, the goal is to understand the impact of the DAS
+policy change and the distribution of different types of DAS.</p>
 <div class="section level3">
 <h3 id="data-preparation">1. Data Preparation<a class="anchor" aria-label="anchor" href="#data-preparation"></a>
 </h3>
@@ -1095,45 +1101,27 @@ distribution of different types of DAS.</p>
 relevant variables like <code>published_year</code>,
 <code>has_das</code>, <code>das_type</code> to be used for analysis.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">washdev_2023</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Rows: 932</span></span>
-<span><span class="co">#&gt; Columns: 28</span></span>
-<span><span class="co">#&gt; $ paperid                                   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> 28742<span style="color: #949494;">, </span>28745<span style="color: #949494;">, </span>28743<span style="color: #949494;">, </span>28744<span style="color: #949494;">, </span>…</span></span>
-<span><span class="co">#&gt; $ volume                                    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> 1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1…</span></span>
-<span><span class="co">#&gt; $ issue                                     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> 1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>2<span style="color: #949494;">, </span>2<span style="color: #949494;">, </span>2…</span></span>
-<span><span class="co">#&gt; $ paper_url                                 <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "https://iwaponline.com/wash…</span></span>
-<span><span class="co">#&gt; $ journal                                   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Journal of Water, Sanitatio…</span></span>
-<span><span class="co">#&gt; $ title                                     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Editorial"<span style="color: #949494;">, </span>"The sanitation…</span></span>
-<span><span class="co">#&gt; $ published_year                            <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> 2011<span style="color: #949494;">, </span>2011<span style="color: #949494;">, </span>2011<span style="color: #949494;">, </span>2011<span style="color: #949494;">, </span>2011…</span></span>
-<span><span class="co">#&gt; $ is_supp                                   <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span> FALSE<span style="color: #949494;">, </span>FALSE<span style="color: #949494;">, </span>FALSE<span style="color: #949494;">, </span>TRUE<span style="color: #949494;">, </span>F…</span></span>
-<span><span class="co">#&gt; $ num_supp                                  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> 0<span style="color: #949494;">, </span>0<span style="color: #949494;">, </span>0<span style="color: #949494;">, </span>1<span style="color: #949494;">, </span>0<span style="color: #949494;">, </span>0<span style="color: #949494;">, </span>0<span style="color: #949494;">, </span>0<span style="color: #949494;">, </span>0<span style="color: #949494;">, </span>0…</span></span>
-<span><span class="co">#&gt; $ supp_file_type                            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>"pdf"<span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">N</span>…</span></span>
-<span><span class="co">#&gt; $ supp_url                                  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>"https://doi.org…</span></span>
-<span><span class="co">#&gt; $ supp_has_data_file                        <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>FALSE<span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">N</span>…</span></span>
-<span><span class="co">#&gt; $ num_authors                               <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> 6<span style="color: #949494;">, </span>5<span style="color: #949494;">, </span>6<span style="color: #949494;">, </span>2<span style="color: #949494;">, </span>2<span style="color: #949494;">, </span>2<span style="color: #949494;">, </span>3<span style="color: #949494;">, </span>2<span style="color: #949494;">, </span>3<span style="color: #949494;">, </span>8…</span></span>
-<span><span class="co">#&gt; $ first_author_name                         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Jamie Bartram"<span style="color: #949494;">, </span>"E. Kvarnst…</span></span>
-<span><span class="co">#&gt; $ first_author_affiliation                  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "Journal of Water, Sanitatio…</span></span>
-<span><span class="co">#&gt; $ first_author_affiliation_country          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>"Sweden"<span style="color: #949494;">, </span>"Cameroon"<span style="color: #949494;">, </span>"I…</span></span>
-<span><span class="co">#&gt; $ first_author_orcid                        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>…</span></span>
-<span><span class="co">#&gt; $ correspondence_author_name                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>"E. Kvarnström"<span style="color: #949494;">, </span>"E. Soh…</span></span>
-<span><span class="co">#&gt; $ correspondence_author_affiliation         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>"Stockholm Environment I…</span></span>
-<span><span class="co">#&gt; $ correspondence_author_affiliation_country <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>"Sweden"<span style="color: #949494;">, </span>"Cameroon"<span style="color: #949494;">, </span>"I…</span></span>
-<span><span class="co">#&gt; $ correspondence_author_orcid               <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>…</span></span>
-<span><span class="co">#&gt; $ has_das                                   <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span> FALSE<span style="color: #949494;">, </span>FALSE<span style="color: #949494;">, </span>FALSE<span style="color: #949494;">, </span>FALSE<span style="color: #949494;">, </span>…</span></span>
-<span><span class="co">#&gt; $ das                                       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>…</span></span>
-<span><span class="co">#&gt; $ das_type                                  <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>…</span></span>
-<span><span class="co">#&gt; $ das_repo_url                              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>…</span></span>
-<span><span class="co">#&gt; $ keywords                                  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>"function-based; sanitat…</span></span>
-<span><span class="co">#&gt; $ doi                                       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "10.2166/washdev.2011.0001"<span style="color: #949494;">,</span>…</span></span>
-<span><span class="co">#&gt; $ url_source                                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "iwaponline.com"<span style="color: #949494;">, </span>"iwaponlin…</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">journals</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Rows: 10,375</span></span>
+<span><span class="co">#&gt; Columns: 8</span></span>
+<span><span class="co">#&gt; $ journal        <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span> "Journal of Water, Sanitation and Hygiene for Developme…</span></span>
+<span><span class="co">#&gt; $ paperid        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> "28742"<span style="color: #949494;">, </span>"28745"<span style="color: #949494;">, </span>"28743"<span style="color: #949494;">, </span>"28744"<span style="color: #949494;">, </span>"28746"<span style="color: #949494;">, </span>"28747"<span style="color: #949494;">, </span>"…</span></span>
+<span><span class="co">#&gt; $ published_year <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> 2011<span style="color: #949494;">, </span>2011<span style="color: #949494;">, </span>2011<span style="color: #949494;">, </span>2011<span style="color: #949494;">, </span>2011<span style="color: #949494;">, </span>2011<span style="color: #949494;">, </span>2011<span style="color: #949494;">, </span>2011<span style="color: #949494;">, </span>2011<span style="color: #949494;">, </span>2…</span></span>
+<span><span class="co">#&gt; $ has_das        <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span> FALSE<span style="color: #949494;">, </span>FALSE<span style="color: #949494;">, </span>FALSE<span style="color: #949494;">, </span>FALSE<span style="color: #949494;">, </span>FALSE<span style="color: #949494;">, </span>FALSE<span style="color: #949494;">, </span>FALSE<span style="color: #949494;">, </span>FALSE<span style="color: #949494;">,</span>…</span></span>
+<span><span class="co">#&gt; $ das            <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">,</span>…</span></span>
+<span><span class="co">#&gt; $ das_type       <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">,</span>…</span></span>
+<span><span class="co">#&gt; $ is_supp        <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span> FALSE<span style="color: #949494;">, </span>FALSE<span style="color: #949494;">, </span>FALSE<span style="color: #949494;">, </span>TRUE<span style="color: #949494;">, </span>FALSE<span style="color: #949494;">, </span>FALSE<span style="color: #949494;">, </span>FALSE<span style="color: #949494;">, </span>FALSE<span style="color: #949494;">, </span>…</span></span>
+<span><span class="co">#&gt; $ supp_file_type <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>"pdf"<span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>…</span></span></code></pre></div>
 <p>We prepare the data by first creating a new variable
 <code>das_policy</code> based on <code>published_year</code> to
 distinguish whether the publication is before or after the DAS policy
 change. Then, we modify the <code>das_type</code> to be more
-human-readable and add a new type <code>"missing</code> for all the
-publications that do not have a DAS.</p>
+human-readable and add two new types: <code>"missing"</code> for all the
+publications that do not have a DAS, and
+<code>"statement fits no type"</code> for a DAS that fits none of the
+six types.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">washdev_das_type</span> <span class="op">&lt;-</span> <span class="va">washdev_2023</span> <span class="op">|&gt;</span> </span>
+<code class="sourceCode R"><span><span class="va">journals_das_type</span> <span class="op">&lt;-</span> <span class="va">journals</span> <span class="op">|&gt;</span> </span>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>das_type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">das_type</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>das_policy <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span></span>
 <span>        <span class="va">published_year</span> <span class="op">&lt;</span> <span class="fl">2020</span> <span class="op">~</span> <span class="st">"pre-2020"</span>,</span>
@@ -1145,85 +1133,116 @@ publications that do not have a DAS.</p>
 <span>        <span class="cn">TRUE</span> <span class="op">~</span> <span class="va">das_type</span></span>
 <span>    <span class="op">)</span><span class="op">)</span>  <span class="op">|&gt;</span>     </span>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>das_type <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span></span>
-<span>        <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">das_type</span><span class="op">)</span> <span class="op">~</span> <span class="st">"missing"</span>,</span>
+<span>        <span class="op">!</span><span class="va">has_das</span> <span class="op">~</span> <span class="st">"missing"</span>,</span>
+<span>        <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">das_type</span><span class="op">)</span> <span class="op">~</span> <span class="st">"statement fits no type"</span>,</span>
 <span>        <span class="cn">TRUE</span> <span class="op">~</span> <span class="va">das_type</span></span>
 <span>    <span class="op">)</span><span class="op">)</span> </span></code></pre></div>
 <p>Now, we can summarize for data availability statement (DAS) type and
 policy year.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">washdev_das_type_n</span> <span class="op">&lt;-</span> <span class="va">washdev_das_type</span> <span class="op">|&gt;</span> </span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">das_policy</span>, <span class="va">das_type</span><span class="op">)</span> </span>
-<span><span class="va">washdev_das_type_n</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 7 × 3</span></span></span>
-<span><span class="co">#&gt;   das_policy    das_type                                  n</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                 <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 2020 or later available in online repository           13</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 2020 or later available in paper                      225</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 2020 or later available on request                      2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 2020 or later available online outside a repository    14</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 2020 or later missing                                  53</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> 2020 or later not shareable                            62</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> pre-2020      missing                                 563</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">journals_das_type_n</span> <span class="op">&lt;-</span> <span class="va">journals_das_type</span> <span class="op">|&gt;</span> </span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">journal</span>, <span class="va">das_policy</span>, <span class="va">das_type</span><span class="op">)</span> </span>
+<span></span>
+<span><span class="va">journals_das_type_n</span> <span class="op">|&gt;</span> </span>
+<span>    <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_wider.html" class="external-link">pivot_wider</a></span><span class="op">(</span>names_from <span class="op">=</span> <span class="va">das_policy</span>, values_from <span class="op">=</span> <span class="va">n</span>, values_fill <span class="op">=</span> <span class="fl">0</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span>n <span class="op">=</span> <span class="cn">Inf</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 38 × 4</span></span></span>
+<span><span class="co">#&gt;    journal                                   das_type `2020 or later` `pre-2020`</span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span>                                     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Journal of Water, Sanitation and Hygiene… availab…              19          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> Journal of Water, Sanitation and Hygiene… availab…             372          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> Journal of Water, Sanitation and Hygiene… availab…               6          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> Journal of Water, Sanitation and Hygiene… availab…              24          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> Journal of Water, Sanitation and Hygiene… missing               65        563</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> Journal of Water, Sanitation and Hygiene… not sha…             122          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Journal of Water, Sanitation and Hygiene… stateme…               2          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> Water Supply                              availab…              26          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> Water Supply                              availab…            <span style="text-decoration: underline;">1</span>238          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> Water Supply                              availab…              21          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> Water Supply                              availab…              45          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> Water Supply                              missing              426       <span style="text-decoration: underline;">2</span>835</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> Water Supply                              no data…               2          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span> Water Supply                              not sha…             288          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">15</span> Water Supply                              stateme…               3          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">16</span> Journal of Water and Health               availab…              27          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">17</span> Journal of Water and Health               availab…             580          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">18</span> Journal of Water and Health               availab…               2          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">19</span> Journal of Water and Health               availab…              21          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">20</span> Journal of Water and Health               missing               75       <span style="text-decoration: underline;">1</span>205</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">21</span> Journal of Water and Health               no data…               1          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">22</span> Journal of Water and Health               not sha…             100          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">23</span> Journal of Water and Health               stateme…               2          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">24</span> AQUA                                      availab…               8          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">25</span> AQUA                                      availab…             421          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">26</span> AQUA                                      availab…               7          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">27</span> AQUA                                      availab…              11          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">28</span> AQUA                                      missing              109       <span style="text-decoration: underline;">1</span>171</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">29</span> AQUA                                      not sha…              91          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">30</span> AQUA                                      stateme…               1          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">31</span> PLOS Water                                availab…             140          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">32</span> PLOS Water                                availab…             148          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">33</span> PLOS Water                                availab…               9          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">34</span> PLOS Water                                availab…              48          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">35</span> PLOS Water                                missing              115          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">36</span> PLOS Water                                no data…               5          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">37</span> PLOS Water                                not sha…              15          0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">38</span> PLOS Water                                stateme…               6          0</span></span></code></pre></div>
+<p>Not a single article published before 2020 has a data availability
+statement. The figure below therefore shows the articles published in
+2020 or later.</p>
 </div>
 <div class="section level3">
 <h3 id="visualization-on-data-availability-statement-types">2. Visualization on Data Availability Statement Types<a class="anchor" aria-label="anchor" href="#visualization-on-data-availability-statement-types"></a>
 </h3>
 <p>We use a barplot to visualize the information with the following
-code. In addition, we annnotate the policy change to highlight the
-impact.</p>
+code. Because the journals differ in size, the bars show the share of
+each type among the articles of a journal.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">fig_das_type</span> <span class="op">&lt;-</span> <span class="va">washdev_das_type_n</span> <span class="op">|&gt;</span> </span>
-<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/reorder.factor.html" class="external-link">reorder</a></span><span class="op">(</span><span class="va">das_type</span>, <span class="va">n</span><span class="op">)</span>, y <span class="op">=</span> <span class="va">n</span>, fill <span class="op">=</span> <span class="va">das_policy</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_col</a></span><span class="op">(</span>position <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/position_dodge.html" class="external-link">position_dodge</a></span><span class="op">(</span><span class="op">)</span>, width <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span> <span class="op">+</span></span>
-<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_text</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="va">n</span><span class="op">)</span>, </span>
-<span>              vjust <span class="op">=</span> <span class="fl">0.5</span>, </span>
-<span>              hjust <span class="op">=</span> <span class="op">-</span><span class="fl">0.5</span>,  </span>
-<span>              size <span class="op">=</span> <span class="fl">3</span>,</span>
-<span>              position <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/position_dodge.html" class="external-link">position_dodge</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
-<span>    <span class="op">)</span> <span class="op">+</span></span>
-<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_flip.html" class="external-link">coord_flip</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>    <span class="co"># Add annotation about policy change</span></span>
-<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/annotate.html" class="external-link">annotate</a></span><span class="op">(</span><span class="st">"text"</span>, </span>
-<span>             x <span class="op">=</span> <span class="fl">3.77</span>, </span>
-<span>             y <span class="op">=</span> <span class="fl">150</span>, </span>
-<span>             size <span class="op">=</span> <span class="fl">3</span>, </span>
-<span>             label <span class="op">=</span> <span class="st">"after introducing policy\nfor data availability statement"</span>, </span>
-<span>             color <span class="op">=</span> <span class="st">"gray20"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html" class="external-link">geom_curve</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fl">3.95</span>, y <span class="op">=</span> <span class="fl">142</span>, xend <span class="op">=</span> <span class="fl">3.95</span>, yend <span class="op">=</span> <span class="fl">70</span><span class="op">)</span>, </span>
-<span>               curvature <span class="op">=</span> <span class="fl">0.5</span>, </span>
-<span>               arrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/arrow.html" class="external-link">arrow</a></span><span class="op">(</span>type <span class="op">=</span> <span class="st">"closed"</span>, length <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grid/unit.html" class="external-link">unit</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="st">"inches"</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>               color <span class="op">=</span> <span class="st">"gray20"</span><span class="op">)</span> <span class="op">+</span></span>
+<code class="sourceCode R"><span><span class="va">das_type_shares</span> <span class="op">&lt;-</span> <span class="va">journals_das_type_n</span> <span class="op">|&gt;</span> </span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">das_policy</span> <span class="op">==</span> <span class="st">"2020 or later"</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>share <span class="op">=</span> <span class="va">n</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span>, .by <span class="op">=</span> <span class="va">journal</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">fig_das_type</span> <span class="op">&lt;-</span> <span class="va">das_type_shares</span> <span class="op">|&gt;</span> </span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">share</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/reorder.factor.html" class="external-link">reorder</a></span><span class="op">(</span><span class="va">das_type</span>, <span class="va">share</span>, FUN <span class="op">=</span> <span class="va">sum</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_col</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">0.6</span>, fill <span class="op">=</span> <span class="fu"><a href="https://jrnold.github.io/ggthemes/reference/colorblind.html" class="external-link">colorblind_pal</a></span><span class="op">(</span><span class="op">)</span><span class="op">(</span><span class="fl">2</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_text</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="fu"><a href="https://scales.r-lib.org/reference/percent_format.html" class="external-link">percent</a></span><span class="op">(</span><span class="va">share</span>, accuracy <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span>, </span>
+<span>              hjust <span class="op">=</span> <span class="op">-</span><span class="fl">0.2</span>,  </span>
+<span>              size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html" class="external-link">facet_wrap</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">journal</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fl">1</span>, </span>
+<span>               labeller <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labellers.html" class="external-link">label_wrap_gen</a></span><span class="op">(</span>width <span class="op">=</span> <span class="fl">60</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>    <span class="co"># Style of the figure</span></span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span></span>
 <span>        title <span class="op">=</span> <span class="st">"Data Availability Statement"</span>,</span>
-<span>        subtitle <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Analysis of"</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">washdev_2023</span><span class="op">)</span>, <span class="st">"articles published in Journal of Water, Sanitation and Hygiene for Development (2011 to 2023)"</span><span class="op">)</span>,</span>
-<span>        fill <span class="op">=</span> <span class="st">"published year"</span>,</span>
-<span>        y <span class="op">=</span> <span class="st">"number of publications"</span>,</span>
-<span>        x <span class="op">=</span> <span class="st">"data availability statement"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_y_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">600</span>, <span class="fl">100</span><span class="op">)</span>, limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">600</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>    <span class="fu"><a href="https://jrnold.github.io/ggthemes/reference/colorblind.html" class="external-link">scale_fill_colorblind</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>        subtitle <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste</a></span><span class="op">(</span><span class="st">"Analysis of"</span>, </span>
+<span>                         <span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">das_type_shares</span><span class="op">$</span><span class="va">n</span><span class="op">)</span>, big.mark <span class="op">=</span> <span class="st">","</span><span class="op">)</span>, </span>
+<span>                         <span class="st">"articles published in five journals in 2020 or later"</span><span class="op">)</span>,</span>
+<span>        x <span class="op">=</span> <span class="st">"share of the publications of the journal"</span>,</span>
+<span>        y <span class="op">=</span> <span class="st">"data availability statement"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu">scales</span><span class="fu">::</span><span class="va"><a href="https://scales.r-lib.org/reference/percent_format.html" class="external-link">percent</a></span>, limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.85</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>panel.grid.major.y <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>          plot.subtitle <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: `scale_fill_colorblind()` was deprecated in ggthemes 5.2.0.</span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">This warning is displayed once per session.</span></span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">Call `lifecycle::last_lifecycle_warnings()` to see where this warning was</span></span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">generated.</span></span></span>
+<span>          plot.subtitle <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">10</span><span class="op">)</span>,</span>
+<span>          strip.text <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_text</a></span><span class="op">(</span>hjust <span class="op">=</span> <span class="fl">0</span>, face <span class="op">=</span> <span class="st">"bold"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># https://www.iwapublishing.com/news/iwa-publishing-2020-annual-review</span></span></code></pre></div>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Display the figure</span></span>
 <span><span class="va">fig_das_type</span></span></code></pre></div>
-<p><img src="data-availability-washdev_files/figure-html/display_figure-1.png" class="r-plt" alt="" width="700"></p>
+<p><img src="data-availability-washdev_files/figure-html/display_figure-1.png" class="r-plt" alt="" width="672"></p>
 <ul>
 <li><p>You can see the data availability statements on the vertical axis
-and the number of publications on the horizontal axis</p></li>
-<li><p>Colors differentiate between papers published before 2020 and in
-2020 or later, when a policy was introduced that requires authors to
-select one of the three data availability statements</p></li>
-<li><p>After that policy was introduced, we still found 14% of papers
-without a data availability statement, while 61% of articles stated that
-data was available in the paper, which could also be as supplementary
-material</p></li>
+and the share of the publications of a journal on the horizontal
+axis</p></li>
+<li><p>All bars show papers published in 2020 or later, when the IWA
+journals introduced a policy that requires authors to select one of the
+three data availability statements</p></li>
+<li><p>After that policy was introduced, we still found 9% to 21% of
+papers in the four IWA journals without a data availability statement,
+while 60% to 72% of articles stated that data was available in the
+paper, which could also be as supplementary material</p></li>
+<li><p>In PLOS Water, 24% of papers have no data availability statement
+and 30% state that data is available in the paper. It is the only one of
+the five journals where a deposit in an online repository is a common
+answer</p></li>
 </ul>
 </div>
 </div>
@@ -1246,34 +1265,36 @@ supplementary materials.</p>
 </h3>
 <p>We look at the Supplementary Material of all articles published in
 2020 or later. In particular, the variable <code>supp_file_type</code>
-stores the file types of an article as a single string separated by
-<code>"; "</code> when an article has several files. We use
+stores the file types of an article as a single string when an article
+has several files, separated by <code>"; "</code> or, in three of the
+IWA datasets, by <code>" &amp; "</code>. We use
 <code>separate_rows</code> to expand information as follows.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">washdev_supp_file_type_n</span> <span class="op">&lt;-</span> <span class="va">washdev_das_type</span> <span class="op">|&gt;</span></span>
+<code class="sourceCode R"><span><span class="va">journals_supp_file_type_n</span> <span class="op">&lt;-</span> <span class="va">journals_das_type</span> <span class="op">|&gt;</span></span>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">das_policy</span> <span class="op">==</span> <span class="st">"2020 or later"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">paperid</span>, <span class="va">das_type</span>, <span class="va">supp_file_type</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate_rows.html" class="external-link">separate_rows</a></span><span class="op">(</span><span class="va">supp_file_type</span>, sep <span class="op">=</span> <span class="st">"; "</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">journal</span>, <span class="va">paperid</span>, <span class="va">das_type</span>, <span class="va">supp_file_type</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://tidyr.tidyverse.org/reference/separate_rows.html" class="external-link">separate_rows</a></span><span class="op">(</span><span class="va">supp_file_type</span>, sep <span class="op">=</span> <span class="st">"; | &amp; |, "</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>supp_file_type <span class="op">=</span> <span class="fu"><a href="https://stringr.tidyverse.org/reference/case.html" class="external-link">str_to_lower</a></span><span class="op">(</span><span class="va">supp_file_type</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>supp_file_type <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/case-and-replace-when.html" class="external-link">case_when</a></span><span class="op">(</span></span>
 <span>        <span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">supp_file_type</span><span class="op">)</span> <span class="op">~</span> <span class="st">"missing"</span>,</span>
 <span>        <span class="cn">TRUE</span> <span class="op">~</span> <span class="va">supp_file_type</span></span>
 <span>    <span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">das_type</span>, <span class="va">supp_file_type</span><span class="op">)</span> </span>
-<span><span class="va">washdev_supp_file_type_n</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 22 × 3</span></span></span>
-<span><span class="co">#&gt;    das_type                       supp_file_type     n</span></span>
-<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> available in online repository docx              13</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> available in online repository missing            2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> available in online repository pdf                2</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> available in online repository xlsx               1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> available in paper             docx              84</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> available in paper             docx, xlsx         4</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> available in paper             missing          127</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> available in paper             pdf                8</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> available in paper             png                1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> available in paper             pptx               4</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 12 more rows</span></span></span></code></pre></div>
+<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">journal</span>, <span class="va">das_type</span>, <span class="va">supp_file_type</span><span class="op">)</span> </span>
+<span><span class="va">journals_supp_file_type_n</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 179 × 4</span></span></span>
+<span><span class="co">#&gt;    journal                                         das_type supp_file_type     n</span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span>                                           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Journal of Water, Sanitation and Hygiene for D… availab… docx              16</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> Journal of Water, Sanitation and Hygiene for D… availab… missing            5</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> Journal of Water, Sanitation and Hygiene for D… availab… pdf                2</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> Journal of Water, Sanitation and Hygiene for D… availab… xlsx               1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> Journal of Water, Sanitation and Hygiene for D… availab… docx             144</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> Journal of Water, Sanitation and Hygiene for D… availab… missing          214</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Journal of Water, Sanitation and Hygiene for D… availab… pdf               14</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> Journal of Water, Sanitation and Hygiene for D… availab… png                1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> Journal of Water, Sanitation and Hygiene for D… availab… pptx               4</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> Journal of Water, Sanitation and Hygiene for D… availab… txt                1</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 169 more rows</span></span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="summary-on-supplementary-material-file-types">2. Summary on Supplementary Material File Types<a class="anchor" aria-label="anchor" href="#summary-on-supplementary-material-file-types"></a>
@@ -1281,7 +1302,7 @@ stores the file types of an article as a single string separated by
 <p>We aggregate each file type to show the distribution of files types
 used in the supplementary materials.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">tbl_supp_type</span> <span class="op">&lt;-</span> <span class="va">washdev_supp_file_type_n</span> <span class="op">|&gt;</span> </span>
+<code class="sourceCode R"><span><span class="va">tbl_supp_type</span> <span class="op">&lt;-</span> <span class="va">journals_supp_file_type_n</span> <span class="op">|&gt;</span> </span>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">supp_file_type</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
@@ -1767,38 +1788,143 @@ used in the supplementary materials.</p>
 <tbody class="gt_table_body">
 <tr>
 <td headers="supp_file_type" class="gt_row gt_left">missing</td>
-<td headers="n" class="gt_row gt_right">204</td>
-<td headers="perc" class="gt_row gt_right">50.9</td>
+<td headers="n" class="gt_row gt_right">3172</td>
+<td headers="perc" class="gt_row gt_right">52.5</td>
 </tr>
 <tr>
 <td headers="supp_file_type" class="gt_row gt_left">docx</td>
-<td headers="n" class="gt_row gt_right">150</td>
-<td headers="perc" class="gt_row gt_right">37.4</td>
+<td headers="n" class="gt_row gt_right">1656</td>
+<td headers="perc" class="gt_row gt_right">27.4</td>
 </tr>
 <tr>
 <td headers="supp_file_type" class="gt_row gt_left">xlsx</td>
-<td headers="n" class="gt_row gt_right">24</td>
-<td headers="perc" class="gt_row gt_right">6.0</td>
+<td headers="n" class="gt_row gt_right">386</td>
+<td headers="perc" class="gt_row gt_right">6.4</td>
 </tr>
 <tr>
 <td headers="supp_file_type" class="gt_row gt_left">pdf</td>
-<td headers="n" class="gt_row gt_right">14</td>
-<td headers="perc" class="gt_row gt_right">3.5</td>
+<td headers="n" class="gt_row gt_right">261</td>
+<td headers="perc" class="gt_row gt_right">4.3</td>
 </tr>
 <tr>
-<td headers="supp_file_type" class="gt_row gt_left">docx, xlsx</td>
-<td headers="n" class="gt_row gt_right">4</td>
-<td headers="perc" class="gt_row gt_right">1.0</td>
+<td headers="supp_file_type" class="gt_row gt_left">tif</td>
+<td headers="n" class="gt_row gt_right">259</td>
+<td headers="perc" class="gt_row gt_right">4.3</td>
 </tr>
 <tr>
-<td headers="supp_file_type" class="gt_row gt_left">pptx</td>
-<td headers="n" class="gt_row gt_right">4</td>
-<td headers="perc" class="gt_row gt_right">1.0</td>
+<td headers="supp_file_type" class="gt_row gt_left">tiff</td>
+<td headers="n" class="gt_row gt_right">99</td>
+<td headers="perc" class="gt_row gt_right">1.6</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">doc</td>
+<td headers="n" class="gt_row gt_right">54</td>
+<td headers="perc" class="gt_row gt_right">0.9</td>
 </tr>
 <tr>
 <td headers="supp_file_type" class="gt_row gt_left">png</td>
-<td headers="n" class="gt_row gt_right">1</td>
+<td headers="n" class="gt_row gt_right">38</td>
+<td headers="perc" class="gt_row gt_right">0.6</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">zip</td>
+<td headers="n" class="gt_row gt_right">22</td>
+<td headers="perc" class="gt_row gt_right">0.4</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">csv</td>
+<td headers="n" class="gt_row gt_right">20</td>
+<td headers="perc" class="gt_row gt_right">0.3</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">xls</td>
+<td headers="n" class="gt_row gt_right">18</td>
+<td headers="perc" class="gt_row gt_right">0.3</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">jpeg</td>
+<td headers="n" class="gt_row gt_right">12</td>
 <td headers="perc" class="gt_row gt_right">0.2</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">asc</td>
+<td headers="n" class="gt_row gt_right">8</td>
+<td headers="perc" class="gt_row gt_right">0.1</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">txt</td>
+<td headers="n" class="gt_row gt_right">7</td>
+<td headers="perc" class="gt_row gt_right">0.1</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">pptx</td>
+<td headers="n" class="gt_row gt_right">6</td>
+<td headers="perc" class="gt_row gt_right">0.1</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">do</td>
+<td headers="n" class="gt_row gt_right">5</td>
+<td headers="perc" class="gt_row gt_right">0.1</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">dat</td>
+<td headers="n" class="gt_row gt_right">2</td>
+<td headers="perc" class="gt_row gt_right">0.0</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">dta</td>
+<td headers="n" class="gt_row gt_right">2</td>
+<td headers="perc" class="gt_row gt_right">0.0</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">mp4</td>
+<td headers="n" class="gt_row gt_right">2</td>
+<td headers="perc" class="gt_row gt_right">0.0</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">7z</td>
+<td headers="n" class="gt_row gt_right">1</td>
+<td headers="perc" class="gt_row gt_right">0.0</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">if</td>
+<td headers="n" class="gt_row gt_right">1</td>
+<td headers="perc" class="gt_row gt_right">0.0</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">kml</td>
+<td headers="n" class="gt_row gt_right">1</td>
+<td headers="perc" class="gt_row gt_right">0.0</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">log</td>
+<td headers="n" class="gt_row gt_right">1</td>
+<td headers="perc" class="gt_row gt_right">0.0</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">md</td>
+<td headers="n" class="gt_row gt_right">1</td>
+<td headers="perc" class="gt_row gt_right">0.0</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">py</td>
+<td headers="n" class="gt_row gt_right">1</td>
+<td headers="perc" class="gt_row gt_right">0.0</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">r</td>
+<td headers="n" class="gt_row gt_right">1</td>
+<td headers="perc" class="gt_row gt_right">0.0</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">rar</td>
+<td headers="n" class="gt_row gt_right">1</td>
+<td headers="perc" class="gt_row gt_right">0.0</td>
+</tr>
+<tr>
+<td headers="supp_file_type" class="gt_row gt_left">rmd</td>
+<td headers="n" class="gt_row gt_right">1</td>
+<td headers="perc" class="gt_row gt_right">0.0</td>
 </tr>
 </tbody>
 <tfoot><tr class="gt_footnotes">
@@ -1809,11 +1935,12 @@ used in the supplementary materials.</p>
 </table>
 </div>
 <ul>
-<li><p>Half of the published articles still had no data published
+<li><p>69% of the published articles still had no file published
 alongside the article</p></li>
-<li><p>But, the most insightful take-away is that not a single file was
-shared in a file type format that would qualify for following FAIR
-principles for data sharing.</p></li>
+<li><p>But, the most insightful take-away is how few files were shared
+in a file type format that would qualify for following FAIR principles
+for data sharing: 20 of 2,866 files are CSV files, all of them in PLOS
+Water. Another 404 are Excel spreadsheets</p></li>
 <li><p>That is something we are hoping to change, where sharing data as
 CSV files would already go a long way.</p></li>
 </ul>

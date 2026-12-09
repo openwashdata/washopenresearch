@@ -1,4 +1,4 @@
-# Case Study I: Authors in WASH for Development
+# Case study: authors in WASHDEV
 
 In this post, we will explore the author information in the dataset
 `washdev`. According to the journal website, WASH Development gives
