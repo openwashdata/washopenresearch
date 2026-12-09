@@ -8,7 +8,7 @@
   "url": "https://openwashdata.github.io/washopenresearch/",
   "sameAs": "https://doi.org/10.5281/zenodo.11185699",
   "identifier": "10.5281/zenodo.11185699",
-  "datePublished": "2026-11-11",
+  "datePublished": "2026-12-09",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "isAccessibleForFree": true,
   "keywords": ["data availability statements", "data sharing", "open research data", "FAIR data", "water sanitation and hygiene", "metascience", "research data management", "R package", "reproducible pipeline", "open data", "washdata"],
@@ -125,7 +125,7 @@
     {
       "@type": "PropertyValue",
       "name": "washdev.issue",
-      "description": "Issue number of the journal"
+      "description": "Issue number of the journal, as text because combined issues (for example \"1-2\") occur"
     },
     {
       "@type": "PropertyValue",
@@ -265,7 +265,7 @@
     {
       "@type": "PropertyValue",
       "name": "ploswater.issue",
-      "description": "Issue number of the journal"
+      "description": "Issue number of the journal, as text because combined issues (for example \"1-2\") occur"
     },
     {
       "@type": "PropertyValue",
