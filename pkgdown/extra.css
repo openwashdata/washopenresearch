@@ -28,9 +28,54 @@ h1, h2, h3, h4, code, pre, table { hyphens: none; }
   .template-home .page-header h1 { font-size: 1.7rem; }
 }
 
-/* Charts with a light and a dark version: the dark file shows on the dark
-   theme. The page sets both, as <img class="chart-light"> and
-   <img class="chart-dark">. */
+/* Charts with a light and a dark version: the page sets both, with the
+   classes chart-light and chart-dark, and the one of the theme shows. */
 .chart-dark { display: none; }
 [data-bs-theme="dark"] .chart-light { display: none; }
-[data-bs-theme="dark"] .chart-dark { display: inline; }
+[data-bs-theme="dark"] .chart-dark { display: block; }
+
+/* The frame of an interactive chart keeps the shape of the chart. */
+iframe.chart-frame {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  aspect-ratio: 6.5 / 7;
+  margin: 1rem 0;
+  border: 0;
+}
+[data-bs-theme="dark"] iframe.chart-light { display: none; }
+[data-bs-theme="light"] iframe.chart-dark,
+iframe.chart-dark { display: none; }
+[data-bs-theme="dark"] iframe.chart-dark { display: block; }
+
+/* Variable tables: three columns on a wide page. On a phone every variable
+   is a block of its own: name and type, example, description. */
+@media (min-width: 768px) {
+  .variables table { table-layout: fixed; width: 100%; }
+  .variables th:nth-child(1) { width: 34%; }
+  .variables th:nth-child(2) { width: 24%; }
+  .variables td code { overflow-wrap: anywhere; }
+}
+@media (max-width: 767.98px) {
+  main .variables table { display: block; overflow-x: visible; }
+  .variables thead { display: none; }
+  .variables tbody, .variables tr, .variables td { display: block; }
+  main .variables table td { white-space: normal; border: 0; padding: 0.1rem 0; }
+  main .variables table td:last-child { min-width: 0; }
+  .variables tr { padding: 0.6rem 0; border-bottom: 1px solid var(--bs-border-color); }
+  .variables td:nth-child(2) code { overflow-wrap: anywhere; }
+  .variables td:nth-child(2)::before { content: "Example: "; }
+  .variables td:nth-child(2):empty { display: none; }
+  .variables td:first-child br { display: none; }
+  .variables td:first-child code { margin-right: 0.5rem; font-weight: 700; }
+}
+
+/* A reference to copy is one long line: it wraps on the page and is still
+   copied as one line. */
+#citation ~ div.sourceCode pre,
+#citation ~ div.sourceCode pre code,
+#citation ~ div.sourceCode pre code span {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+}
