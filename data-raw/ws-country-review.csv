@@ -10,27 +10,27 @@ paperid,volume,issue,first_author_affiliation,correspondence_author_affiliation
 25462,1,2,"Hydro- and Environmental Engineering Faculty, Technical University of Gdansk, Narutowicza 11/12, 80-952 Gdańsk, Poland","Hydro- and Environmental Engineering Faculty, Technical University of Gdansk, Narutowicza 11/12, 80-952 Gdańsk, Poland"
 25484,1,2,"Environmental Engineering Program, Department of Civil and Environmental Engineering, 304",NA
 25503,1,4,"Ecole Polytechnique de Montreal, NSERC Industrial Chair on Drinking Water, Civil Geological and Mining Engineering, CP 6079, Succ. centre-ville, Montreal (Quebec), Canada, H3C 3A7",NA
-25521,1,5-6,"Applications and Process Manager, USF Memcor, Sydney, Australia.","Applications and Process Manager, USF Memcor, Sydney, Australia."
-25600,1,5-6,"Department of Civil Engineering, National Taipei University of Technology, 1, Sec. 3, Chung Hsiao E. Rd, Taipei, 106, Chinese Taiwan",NA
-25601,1,5-6,"West of Scotland Water, West of Scotland Science Park, Thompson Pavilion, Acre Road, Glasgow G20 0XA. UK.","West of Scotland Water, West of Scotland Science Park, Thompson Pavilion, Acre Road, Glasgow G20 0XA. UK."
-25523,1,5-6,"Casali Institute of Applied Chemistry, The Hebrew University of Jerusalem, 91904 Jerusalem, Israel.","Casali Institute of Applied Chemistry, The Hebrew University of Jerusalem, 91904 Jerusalem, Israel."
-25525,1,5-6,"Department of Chemical and Environmental Engineering, National University of Singapore, 10 Kent Ridge Crescent, Singapore 119260","Department of Chemical and Environmental Engineering, National University of Singapore, 10 Kent Ridge Crescent, Singapore 119260"
-25528,1,5-6,"Department of Urban and Environmental Engineering, Hokkaido Univ., N13W8, Sapporo 060-8628, Japan.","Department of Urban and Environmental Engineering, Hokkaido Univ., N13W8, Sapporo 060-8628, Japan."
-25534,1,5-6,"Institute of polymer science, Zhejiang University, YuGu Road, 310027, Hangzhou, P.R.China","Institute of polymer science, Zhejiang University, YuGu Road, 310027, Hangzhou, P.R.China"
-25540,1,5-6,"Laboratory and Research Center, The Macao Water Supply Co. Ltd. (SAAM) 718, Avenida do Conselheiro Borja Macau, China.","Laboratory and Research Center, The Macao Water Supply Co. Ltd. (SAAM) 718, Avenida do Conselheiro Borja Macau, China."
-25542,1,5-6,"Institut für Verfahrenstechnik, Rheinisch-Westfälisch Technische Hochschule Aachen, Turmstraße 46, 52062 Aachen","Institut für Verfahrenstechnik, Rheinisch-Westfälisch Technische Hochschule Aachen, Turmstraße 46, 52062 Aachen"
-25550,1,5-6,"Zenon Environmental Systems Inc., Burlington, Ontario",NA
-25553,1,5-6,"Department of Water Supply Engineering, National Institute of Public Health, 4-6-1 Shirokanedai, Minato-ku, 108-8638 Japan.","Department of Water Supply Engineering, National Institute of Public Health, 4-6-1 Shirokanedai, Minato-ku, 108-8638 Japan."
-25561,1,5-6,"N.V. PWN Water Supply Company North Holland, PO Box 2113, 1990 AC Velserbroek, The Netherlands.","N.V. PWN Water Supply Company North Holland, PO Box 2113, 1990 AC Velserbroek, The Netherlands."
-25563,1,5-6,"Hach Company, 5600 Lindbergh Drive, Loveland, Colorado.","Hach Company, 5600 Lindbergh Drive, Loveland, Colorado."
-25566,1,5-6,"IWW Rheinisch-Westfaelisches Institut fur Wasserforschung gemeinnuetzige GmbH, Institut an der Gerhard-Mercator-Universitaet Duisburg, Moritzstr. 26; 45476 Muelheim/R","IWW Rheinisch-Westfaelisches Institut fur Wasserforschung gemeinnuetzige GmbH, Institut an der Gerhard-Mercator-Universitaet Duisburg, Moritzstr. 26; 45476 Muelheim/R"
-25568,1,5-6,"Membrane Technology Laboratory, Korea Institute of Science and Technology, Seoul 130-650, Korea.","Membrane Technology Laboratory, Korea Institute of Science and Technology, Seoul 130-650, Korea."
-25570,1,5-6,"City of San Diego, 600 ‘B’ Street, Suite 500, San Diego, California, 92101, USA.","City of San Diego, 600 ‘B’ Street, Suite 500, San Diego, California, 92101, USA."
-25573,1,5-6,"CH2M ILL, 1620 W. Fountainhead Parkway, Suite 550, Tempe, Arizona 85282","CH2M ILL, 1620 W. Fountainhead Parkway, Suite 550, Tempe, Arizona 85282"
-25584,1,5-6,"Montgomery Watson, 1340 Treat Blvd., Suite 300, Walnut Creek, CA USA",NA
-25592,1,5-6,"Department of R & D, Suido Kiko Co., Ltd., 48-16 Sakuragaoka 5-Chome Setagaya-ku Tokyo 194-0014 Japan.","Department of R & D, Suido Kiko Co., Ltd., 48-16 Sakuragaoka 5-Chome Setagaya-ku Tokyo 194-0014 Japan."
-25593,1,5-6,"Amafilter Deutschland GmbH; Am Pferdemarkt 11, D-30853 Langenhagen, Germany.","Amafilter Deutschland GmbH; Am Pferdemarkt 11, D-30853 Langenhagen, Germany."
-25594,1,5-6,"Explochem Water, PO Box 400, Ferndale, South Africa, 2160.","Explochem Water, PO Box 400, Ferndale, South Africa, 2160."
+25521,1,5,"Applications and Process Manager, USF Memcor, Sydney, Australia.","Applications and Process Manager, USF Memcor, Sydney, Australia."
+25600,1,5,"Department of Civil Engineering, National Taipei University of Technology, 1, Sec. 3, Chung Hsiao E. Rd, Taipei, 106, Chinese Taiwan",NA
+25601,1,5,"West of Scotland Water, West of Scotland Science Park, Thompson Pavilion, Acre Road, Glasgow G20 0XA. UK.","West of Scotland Water, West of Scotland Science Park, Thompson Pavilion, Acre Road, Glasgow G20 0XA. UK."
+25523,1,5,"Casali Institute of Applied Chemistry, The Hebrew University of Jerusalem, 91904 Jerusalem, Israel.","Casali Institute of Applied Chemistry, The Hebrew University of Jerusalem, 91904 Jerusalem, Israel."
+25525,1,5,"Department of Chemical and Environmental Engineering, National University of Singapore, 10 Kent Ridge Crescent, Singapore 119260","Department of Chemical and Environmental Engineering, National University of Singapore, 10 Kent Ridge Crescent, Singapore 119260"
+25528,1,5,"Department of Urban and Environmental Engineering, Hokkaido Univ., N13W8, Sapporo 060-8628, Japan.","Department of Urban and Environmental Engineering, Hokkaido Univ., N13W8, Sapporo 060-8628, Japan."
+25534,1,5,"Institute of polymer science, Zhejiang University, YuGu Road, 310027, Hangzhou, P.R.China","Institute of polymer science, Zhejiang University, YuGu Road, 310027, Hangzhou, P.R.China"
+25540,1,5,"Laboratory and Research Center, The Macao Water Supply Co. Ltd. (SAAM) 718, Avenida do Conselheiro Borja Macau, China.","Laboratory and Research Center, The Macao Water Supply Co. Ltd. (SAAM) 718, Avenida do Conselheiro Borja Macau, China."
+25542,1,5,"Institut für Verfahrenstechnik, Rheinisch-Westfälisch Technische Hochschule Aachen, Turmstraße 46, 52062 Aachen","Institut für Verfahrenstechnik, Rheinisch-Westfälisch Technische Hochschule Aachen, Turmstraße 46, 52062 Aachen"
+25550,1,5,"Zenon Environmental Systems Inc., Burlington, Ontario",NA
+25553,1,5,"Department of Water Supply Engineering, National Institute of Public Health, 4-6-1 Shirokanedai, Minato-ku, 108-8638 Japan.","Department of Water Supply Engineering, National Institute of Public Health, 4-6-1 Shirokanedai, Minato-ku, 108-8638 Japan."
+25561,1,5,"N.V. PWN Water Supply Company North Holland, PO Box 2113, 1990 AC Velserbroek, The Netherlands.","N.V. PWN Water Supply Company North Holland, PO Box 2113, 1990 AC Velserbroek, The Netherlands."
+25563,1,5,"Hach Company, 5600 Lindbergh Drive, Loveland, Colorado.","Hach Company, 5600 Lindbergh Drive, Loveland, Colorado."
+25566,1,5,"IWW Rheinisch-Westfaelisches Institut fur Wasserforschung gemeinnuetzige GmbH, Institut an der Gerhard-Mercator-Universitaet Duisburg, Moritzstr. 26; 45476 Muelheim/R","IWW Rheinisch-Westfaelisches Institut fur Wasserforschung gemeinnuetzige GmbH, Institut an der Gerhard-Mercator-Universitaet Duisburg, Moritzstr. 26; 45476 Muelheim/R"
+25568,1,5,"Membrane Technology Laboratory, Korea Institute of Science and Technology, Seoul 130-650, Korea.","Membrane Technology Laboratory, Korea Institute of Science and Technology, Seoul 130-650, Korea."
+25570,1,5,"City of San Diego, 600 ‘B’ Street, Suite 500, San Diego, California, 92101, USA.","City of San Diego, 600 ‘B’ Street, Suite 500, San Diego, California, 92101, USA."
+25573,1,5,"CH2M ILL, 1620 W. Fountainhead Parkway, Suite 550, Tempe, Arizona 85282","CH2M ILL, 1620 W. Fountainhead Parkway, Suite 550, Tempe, Arizona 85282"
+25584,1,5,"Montgomery Watson, 1340 Treat Blvd., Suite 300, Walnut Creek, CA USA",NA
+25592,1,5,"Department of R & D, Suido Kiko Co., Ltd., 48-16 Sakuragaoka 5-Chome Setagaya-ku Tokyo 194-0014 Japan.","Department of R & D, Suido Kiko Co., Ltd., 48-16 Sakuragaoka 5-Chome Setagaya-ku Tokyo 194-0014 Japan."
+25593,1,5,"Amafilter Deutschland GmbH; Am Pferdemarkt 11, D-30853 Langenhagen, Germany.","Amafilter Deutschland GmbH; Am Pferdemarkt 11, D-30853 Langenhagen, Germany."
+25594,1,5,"Explochem Water, PO Box 400, Ferndale, South Africa, 2160.","Explochem Water, PO Box 400, Ferndale, South Africa, 2160."
 30832,2,1,"DHV Water BV, P.O. Box 484, 3800 AL Amersfoort, The Netherlands.","DHV Water BV, P.O. Box 484, 3800 AL Amersfoort, The Netherlands."
 30805,2,1,"Australian Water Quality Centre, PMB 3, Salisbury, South Australia, 5108",NA
 30810,2,1,"Zweckverband Bodensee-Wasserversorgung,Water Control and Research Laboratory, Süflenmühle, D-78354 Sipplingen, Germany.","Zweckverband Bodensee-Wasserversorgung,Water Control and Research Laboratory, Süflenmühle, D-78354 Sipplingen, Germany."
@@ -69,24 +69,24 @@ paperid,volume,issue,first_author_affiliation,correspondence_author_affiliation
 25669,2,4,"Environment and Resources DTU, Technical University of Denmark, Bygning 115, 2800 Lyngby, Denmark (Website:",NA
 25644,2,4,Facultad de Química UAEMex. Paseo Colón y Paseo Tollocan s/n Toluca Estado de México,Facultad de Química UAEMex. Paseo Colón y Paseo Tollocan s/n Toluca Estado de México
 25658,2,4,"Seattle Public Utilities, 710 Second Avenue, 11th Floor, Seattle, WA 98104-USA","Seattle Public Utilities, 710 Second Avenue, 11th Floor, Seattle, WA 98104-USA"
-25672,2,5-6,"Department of Civil Engineering, Kitami Institute of Technology, 165 Koen-cho, Kitami, Hokkaido, 090-8507, Japan (*","Department of Civil Engineering, Kitami Institute of Technology, 165 Koen-cho, Kitami, Hokkaido, 090-8507, Japan (*"
-25680,2,5-6,Department of Environmental Engineering,Department of Environmental Engineering.
-25683,2,5-6,"Centre for Petroleum And Environmental Organic Geochemistry, Department Of Applied Chemistry, Curtin University Of Technology, GPO Box U1987, Perth, 6001, Western Australia","Centre for Petroleum And Environmental Organic Geochemistry, Department Of Applied Chemistry, Curtin University Of Technology, GPO Box U1987, Perth, 6001, Western Australia"
-25729,2,5-6,"Department of Environmental Engineering, Chungbuk National University, San 48 Kaesindong Cheongju, Seoul Korea 361-763","Department of Environmental Engineering, Chungbuk National University, San 48 Kaesindong Cheongju, Seoul Korea 361-763"
-25735,2,5-6,Sydney Water,Sydney Water
-25738,2,5-6,"Australian Water Quality Centre, SAWATER, CRCWQ&T","Australian Water Quality Centre, SAWATER, CRCWQ&T"
-25753,2,5-6,University of North Carolina at Chapel Hill,NA
-25712,3,1-2,"Water Services Association of Australia, 469 La Trobe Street, Melbourne, Victoria, Australia, 3000","Water Services Association of Australia, 469 La Trobe Street, Melbourne, Victoria, Australia, 3000"
-25716,3,1-2,"Department of Environmental Engineering, National Chung Hsing University, Taichung 402, Chinese, Taiwan","Department of Environmental Engineering, National Chung Hsing University, Taichung 402, Chinese, Taiwan"
-25721,3,1-2,"Department of Environmental Health, Flinders University of South Australia, GPO Box 2100, Adelaide, South Australia, 5001",NA
-25744,3,1-2,CRC for Water Quality and Treatment,NA
-25770,3,1-2,"Department of Safety, Health and Environmental Engineering, National Lien-Ho Institute of Technology, Miao-Li, 360, Taiwan, Republic of China","Department of Safety, Health and Environmental Engineering, National Lien-Ho Institute of Technology, Miao-Li, 360, Taiwan, Republic of China"
+25672,2,5,"Department of Civil Engineering, Kitami Institute of Technology, 165 Koen-cho, Kitami, Hokkaido, 090-8507, Japan (*","Department of Civil Engineering, Kitami Institute of Technology, 165 Koen-cho, Kitami, Hokkaido, 090-8507, Japan (*"
+25680,2,5,Department of Environmental Engineering,Department of Environmental Engineering.
+25683,2,5,"Centre for Petroleum And Environmental Organic Geochemistry, Department Of Applied Chemistry, Curtin University Of Technology, GPO Box U1987, Perth, 6001, Western Australia","Centre for Petroleum And Environmental Organic Geochemistry, Department Of Applied Chemistry, Curtin University Of Technology, GPO Box U1987, Perth, 6001, Western Australia"
+25729,2,5,"Department of Environmental Engineering, Chungbuk National University, San 48 Kaesindong Cheongju, Seoul Korea 361-763","Department of Environmental Engineering, Chungbuk National University, San 48 Kaesindong Cheongju, Seoul Korea 361-763"
+25735,2,5,Sydney Water,Sydney Water
+25738,2,5,"Australian Water Quality Centre, SAWATER, CRCWQ&T","Australian Water Quality Centre, SAWATER, CRCWQ&T"
+25753,2,5,University of North Carolina at Chapel Hill,NA
+25712,3,1,"Water Services Association of Australia, 469 La Trobe Street, Melbourne, Victoria, Australia, 3000","Water Services Association of Australia, 469 La Trobe Street, Melbourne, Victoria, Australia, 3000"
+25716,3,1,"Department of Environmental Engineering, National Chung Hsing University, Taichung 402, Chinese, Taiwan","Department of Environmental Engineering, National Chung Hsing University, Taichung 402, Chinese, Taiwan"
+25721,3,1,"Department of Environmental Health, Flinders University of South Australia, GPO Box 2100, Adelaide, South Australia, 5001",NA
+25744,3,1,CRC for Water Quality and Treatment,NA
+25770,3,1,"Department of Safety, Health and Environmental Engineering, National Lien-Ho Institute of Technology, Miao-Li, 360, Taiwan, Republic of China","Department of Safety, Health and Environmental Engineering, National Lien-Ho Institute of Technology, Miao-Li, 360, Taiwan, Republic of China"
 25847,3,3,"Queensland Nickel Pty Ltd, Private Mail Bag 5, Townsville Mail Centre, Australia 4818","Queensland Nickel Pty Ltd, Private Mail Bag 5, Townsville Mail Centre, Australia 4818"
 25856,3,3,Fundación AGBAR,Fundación AGBAR
 25871,3,3,Water Corporation of Western Australia,Water Corporation of Western Australia
 25873,3,3,"Grampians Water, PO Box 481, Horsham, Australia 3402","Grampians Water, PO Box 481, Horsham, Australia 3402"
 25881,3,3,"California Urban Water Conservation Council, 455 Capitol Mall, Suite 703, Sacramento,California 95814, U.S.A.","California Urban Water Conservation Council, 455 Capitol Mall, Suite 703, Sacramento,California 95814, U.S.A."
-27596,3,5-6,"UNESCO Centre for Membrane Science and Technology, University of New South Wales, Sydney, Australia 2052",NA
+27596,3,5,"UNESCO Centre for Membrane Science and Technology, University of New South Wales, Sydney, Australia 2052",NA
 25851,4,1,"Department of Civil Engineering, The National University of Singapore, 9, Engineering Drive 1, Singapore 117576","Department of Civil Engineering, The National University of Singapore, 9, Engineering Drive 1, Singapore 117576"
 25853,4,1,"Vivendi Water Systems Taiwan Corporation, 4F, No.14, Lane 609, Sec.5, Chung-Shin Rd., Sanchung, Taipei County, Chinese Taiwan","Vivendi Water Systems Taiwan Corporation, 4F, No.14, Lane 609, Sec.5, Chung-Shin Rd., Sanchung, Taipei County, Chinese Taiwan"
 25938,4,2,"Faculty of Civil Engineering, Environmental & Water Resources Engineering, Technion, Haifa, Israel 32000",NA
@@ -102,14 +102,14 @@ paperid,volume,issue,first_author_affiliation,correspondence_author_affiliation
 25935,4,4,"Australian Water Quality Centre, SA Water Corporation, Private Mail Bag 3, Salisbury, South Australia 5108",NA
 25937,4,4,"School of Water Sciences, Cranfield University, Cranfield, Bedfordshire, MK43 OAL","School of Water Sciences, Cranfield University, Cranfield, Bedfordshire, MK43 OAL"
 25950,4,4,"Institute of Environmental Science & Engineering, Nanyang Technological University, Innovation Center (NTU), Block 2, Unit 237, 18 Nanyang Drive, Singapore 637723","Institute of Environmental Science & Engineering, Nanyang Technological University, Innovation Center (NTU), Block 2, Unit 237, 18 Nanyang Drive, Singapore 637723"
-26030,4,5-6,"Department of Environmental Science and Engineering, Tsinghua University, Beijing P.R. China 100084","Department of Environmental Science and Engineering, Tsinghua University, Beijing P.R. China 100084"
-26042,4,5-6,"School of Water Sciences, Cranfield University, Bedfordshire MK43 0AL, U.K.",NA
-25995,4,5-6,"University of Oulu, Department of Process and Environmental Engineering, Water Resources and Environmental Engineering Laboratory, P.O. BOX 4300, FIN-90 014 University of Oulu, Finland Corresponding author:","University of Oulu, Department of Process and Environmental Engineering, Water Resources and Environmental Engineering Laboratory, P.O. BOX 4300, FIN-90 014 University of Oulu, Finland Corresponding author:"
-25997,4,5-6,"Instituto de Ingeniería, UNAM, Apdo. Postal 70-472 Coyoacán, 04510 México, D. F.","Instituto de Ingeniería, UNAM, Apdo. Postal 70-472 Coyoacán, 04510 México, D. F."
-26010,4,5-6,"Department of Environmental Engineering, National Cheng Kung University, Tainan 70101, Chinese Taiwan","Department of Environmental Engineering, National Cheng Kung University, Tainan 70101, Chinese Taiwan"
-26014,4,5-6,"Department of Civil, Construction and Environmental Engineering, Oregon State University, Corvallis, Oregon 97331, U.S.A.","Department of Civil, Construction and Environmental Engineering, Oregon State University, Corvallis, Oregon 97331, U.S.A."
-26024,4,5-6,"Department of Civil and Environmental Engineering, National University of Kaohsiung, 811 Kaohsiung, Chinese Taiwan",NA
-26037,4,5-6,Australian Water Quality Centre,NA
+26030,4,5,"Department of Environmental Science and Engineering, Tsinghua University, Beijing P.R. China 100084","Department of Environmental Science and Engineering, Tsinghua University, Beijing P.R. China 100084"
+26042,4,5,"School of Water Sciences, Cranfield University, Bedfordshire MK43 0AL, U.K.",NA
+25995,4,5,"University of Oulu, Department of Process and Environmental Engineering, Water Resources and Environmental Engineering Laboratory, P.O. BOX 4300, FIN-90 014 University of Oulu, Finland Corresponding author:","University of Oulu, Department of Process and Environmental Engineering, Water Resources and Environmental Engineering Laboratory, P.O. BOX 4300, FIN-90 014 University of Oulu, Finland Corresponding author:"
+25997,4,5,"Instituto de Ingeniería, UNAM, Apdo. Postal 70-472 Coyoacán, 04510 México, D. F.","Instituto de Ingeniería, UNAM, Apdo. Postal 70-472 Coyoacán, 04510 México, D. F."
+26010,4,5,"Department of Environmental Engineering, National Cheng Kung University, Tainan 70101, Chinese Taiwan","Department of Environmental Engineering, National Cheng Kung University, Tainan 70101, Chinese Taiwan"
+26014,4,5,"Department of Civil, Construction and Environmental Engineering, Oregon State University, Corvallis, Oregon 97331, U.S.A.","Department of Civil, Construction and Environmental Engineering, Oregon State University, Corvallis, Oregon 97331, U.S.A."
+26024,4,5,"Department of Civil and Environmental Engineering, National University of Kaohsiung, 811 Kaohsiung, Chinese Taiwan",NA
+26037,4,5,Australian Water Quality Centre,NA
 25963,5,1,"Mexican Institute of Water Technology, Paseo Cuauhnahuac 8532, Col. Progreso, Jiutepec, Morelos, México, C.P. 62500","Mexican Institute of Water Technology, Paseo Cuauhnahuac 8532, Col. Progreso, Jiutepec, Morelos, México, C.P. 62500"
 25982,5,2,"TU Dresden, Chair of Urban Engineering, D-01062 Dresden, Germany","TU Dresden, Chair of Urban Engineering, D-01062 Dresden, Germany"
 26018,5,2,"Department of Civil and Environmental Eng, KAIST (Korea Advanced Institute of Science and Technology), Daejon, 305-701, Korea","Department of Civil and Environmental Eng, KAIST (Korea Advanced Institute of Science and Technology), Daejon, 305-701, Korea"
@@ -120,9 +120,9 @@ paperid,volume,issue,first_author_affiliation,correspondence_author_affiliation
 26011,5,2,"Laboratory for Water and Sewerage Management (GEA), ENGREF, 648 rue Jean-François Breton, BP 44494 34093 Montpellier Cedex 5, France,","Laboratory for Water and Sewerage Management (GEA), ENGREF, 648 rue Jean-François Breton, BP 44494 34093 Montpellier Cedex 5, France,"
 26016,5,2,"Water Unit, Tecnoma-Cataluña. Mallorca, 272-276, 3r. E-08037, Barcelona, Spain","Water Unit, Tecnoma-Cataluña. Mallorca, 272-276, 3r. E-08037, Barcelona, Spain"
 25989,5,2,"Cooperative Research Centre for Water Quality and Treatment, Adelaide SA, Australia, Private Mail Bag 3, Salisbury SA 5108","Cooperative Research Centre for Water Quality and Treatment, Adelaide SA, Australia, Private Mail Bag 3, Salisbury SA 5108"
-26064,5,3-4,"Antonio Zúñiga 21 A Silao, Guanajuato Mexico C.P. 36110;","Antonio Zúñiga 21 A Silao, Guanajuato Mexico C.P. 36110;"
-26086,5,3-4,"Sales and Customer Service Division, Rand Water, P O Box 1127, Johannesburg 2000, Republic of South Africa","Sales and Customer Service Division, Rand Water, P O Box 1127, Johannesburg 2000, Republic of South Africa"
-26088,5,3-4,"Sales and Customer Service Division, Rand Water, P O Box 1127, Johannesburg 2000, Republic of South Africa","Sales and Customer Service Division, Rand Water, P O Box 1127, Johannesburg 2000, Republic of South Africa"
+26064,5,3,"Antonio Zúñiga 21 A Silao, Guanajuato Mexico C.P. 36110;","Antonio Zúñiga 21 A Silao, Guanajuato Mexico C.P. 36110;"
+26086,5,3,"Sales and Customer Service Division, Rand Water, P O Box 1127, Johannesburg 2000, Republic of South Africa","Sales and Customer Service Division, Rand Water, P O Box 1127, Johannesburg 2000, Republic of South Africa"
+26088,5,3,"Sales and Customer Service Division, Rand Water, P O Box 1127, Johannesburg 2000, Republic of South Africa","Sales and Customer Service Division, Rand Water, P O Box 1127, Johannesburg 2000, Republic of South Africa"
 26069,5,5,"Civil Engineering Department, National University of Singapore, 10 Kent Ridge Crescent, Singapore 119260","Civil Engineering Department, National University of Singapore, 10 Kent Ridge Crescent, Singapore 119260"
 26133,5,6,"Societá Metropolitana Acque Torino Spa, Corso XI Febbraio 14, 10152 Torino, Italy, Chairman of the IWA Statistics & Economics Specialist Group","Societá Metropolitana Acque Torino Spa, Corso XI Febbraio 14, 10152 Torino, Italy, Chairman of the IWA Statistics & Economics Specialist Group"
 26128,5,6,"Department of Environmental Engineering, Kun Shan University, 949 Da Wan Road, Yung-Kang City, Tainan Hsien 710, Chinese Taiwan","Department of Environmental Engineering, Kun Shan University, 949 Da Wan Road, Yung-Kang City, Tainan Hsien 710, Chinese Taiwan"
@@ -179,7 +179,7 @@ paperid,volume,issue,first_author_affiliation,correspondence_author_affiliation
 26278,7,1,"Universidad Nacional Autónoma de México, Instituto de Ingeniería, Apdo Postal 70472, 04510 Coyoacan, Ciudad Universitaria, Mexico D.F.","Universidad Nacional Autónoma de México, Instituto de Ingeniería, Apdo Postal 70472, 04510 Coyoacan, Ciudad Universitaria, Mexico D.F."
 26352,7,2,"Professor, Graduate Institute of Evnvironmental Engineering, National Taiwan University, 71 Chou-Shan Rd., Taipei, Chinese Taiwan","Professor, Graduate Institute of Evnvironmental Engineering, National Taiwan University, 71 Chou-Shan Rd., Taipei, Chinese Taiwan"
 26314,7,3,"Center for Scientific Research of Serbian Academy of Science and Arts and University of Kragujevac, University of Kragujevac, Jovana Cvijića bb, 34000 Kragujevac, Serbia and Montenegro","Center for Scientific Research of Serbian Academy of Science and Arts and University of Kragujevac, University of Kragujevac, Jovana Cvijića bb, 34000 Kragujevac, Serbia and Montenegro"
-26391,7,5-6,"Consultant and Editor,","Consultant and Editor,"
+26391,7,5,"Consultant and Editor,","Consultant and Editor,"
 26414,8,2,"Water Corporation, PO Box 100, Leederville, Western Australia","Water Corporation, PO Box 100, Leederville, Western Australia"
 26436,8,4,"Centre for Advanced Water Technology, Singapore Utilities International Pte Ltd, 82 Toh Guan Road East # C4-03, Singapore 608575, Republic of Singapore","Centre for Advanced Water Technology, Singapore Utilities International Pte Ltd, 82 Toh Guan Road East # C4-03, Singapore 608575, Republic of Singapore"
 26444,8,4,"Department of Chemical Engineering, University of Waterloo, 200 University Avenue West, Waterloo, Ontario , Canada N2L 3G1","Department of Chemical Engineering, University of Waterloo, 200 University Avenue West, Waterloo, Ontario , Canada N2L 3G1"

@@ -12,7 +12,7 @@
 #' \describe{
 #'   \item{paperid}{ID number of the paper on the journal website}
 #'   \item{volume}{Volume number of the journal}
-#'   \item{issue}{Issue number of the journal}
+#'   \item{issue}{Issue number of the journal; a combined issue (for example "5-6") has its first number, and a supplement issue (for example "S1") has no number and is missing}
 #'   \item{paper_url}{Official website url of the paper}
 #'   \item{journal}{Full name of the journal}
 #'   \item{title}{Title of the paper}

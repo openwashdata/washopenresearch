@@ -153,6 +153,26 @@ test_that("the IWA datasets share one schema", {
   expect_setequal(names(ws), names(washdev))
   expect_setequal(names(jwh), names(washdev))
   expect_setequal(names(aqua), names(washdev))
+  # The same column has the same type in all four, so the datasets stack.
+  types <- function(data) vapply(data[names(washdev)], \(x) class(x)[1], "")
+  expect_identical(types(ws), types(washdev))
+  expect_identical(types(jwh), types(washdev))
+  expect_identical(types(aqua), types(washdev))
+})
+
+test_that("issue is an integer in every dataset", {
+  # Types are fixed from 1.0.0 on. A combined issue has its first number.
+  expect_type(washdev$issue, "integer")
+  expect_type(ws$issue, "integer")
+  expect_type(jwh$issue, "integer")
+  expect_type(aqua$issue, "integer")
+  expect_type(ploswater$issue, "integer")
+  # Only the supplement issues of jwh (volumes 4 to 7) have no number.
+  expect_false(anyNA(washdev$issue))
+  expect_false(anyNA(ws$issue))
+  expect_false(anyNA(aqua$issue))
+  expect_false(anyNA(ploswater$issue))
+  expect_true(all(grepl("/S[0-9]+/", jwh$paper_url[is.na(jwh$issue)])))
 })
 
 test_that("das_type has the same six levels in every dataset", {
