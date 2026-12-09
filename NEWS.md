@@ -270,6 +270,11 @@ What the update command added, from `data-raw/update-log.csv`:
   <https://openwashdata.github.io/washopenresearch/washopenresearch.bib>
   holds it as a BibTeX file. On a phone the logo, the headings and the
   tables of the site fit the page.
+- The article "Missed Opportunity" covers all five journals up to 2026
+  with the statement types of this version, and its search for thirteen
+  WASH data platforms was run again on the statements of this version
+  (`data-raw/platforms/platform_mentions.csv`). The article on authors is
+  now titled "Case study: authors in WASHDEV".
 - After the review: the word cloud left the README, the plots of the
   README and of the article on authors have clearer labels, and the
   citation metadata name the package site

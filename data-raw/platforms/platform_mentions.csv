@@ -1,53 +1,66 @@
-platform,dataset,n_rows,das_text_hits,repo_url_hits
-Akvo,datapapers,8,0,0
-Akvo,ploswater,436,0,0
-Akvo,uncnewsletter,173,0,0
-Akvo,washdev,1173,0,0
-DHS Program,datapapers,8,0,0
-DHS Program,ploswater,436,4,4
-DHS Program,uncnewsletter,173,0,0
-DHS Program,washdev,1173,8,6
-GLAAS,datapapers,8,0,0
-GLAAS,ploswater,436,0,0
-GLAAS,uncnewsletter,173,0,0
-GLAAS,washdev,1173,0,0
-HDX,datapapers,8,0,0
-HDX,ploswater,436,2,2
-HDX,uncnewsletter,173,0,0
-HDX,washdev,1173,1,1
-IBNET,datapapers,8,0,0
-IBNET,ploswater,436,1,1
-IBNET,uncnewsletter,173,0,0
-IBNET,washdev,1173,0,0
-JMP,datapapers,8,0,0
-JMP,ploswater,436,0,0
-JMP,uncnewsletter,173,0,0
-JMP,washdev,1173,0,0
-KoboToolbox,datapapers,8,0,0
-KoboToolbox,ploswater,436,0,0
-KoboToolbox,uncnewsletter,173,0,0
-KoboToolbox,washdev,1173,0,0
-MICS,datapapers,8,0,0
-MICS,ploswater,436,2,2
-MICS,uncnewsletter,173,0,0
-MICS,washdev,1173,0,0
-Project W,datapapers,8,0,0
-Project W,ploswater,436,0,0
-Project W,uncnewsletter,173,0,0
-Project W,washdev,1173,0,0
-SDG 6 Data Portal,datapapers,8,0,0
-SDG 6 Data Portal,ploswater,436,0,0
-SDG 6 Data Portal,uncnewsletter,173,0,0
-SDG 6 Data Portal,washdev,1173,0,0
-WPdx,datapapers,8,0,0
-WPdx,ploswater,436,0,0
-WPdx,uncnewsletter,173,0,0
-WPdx,washdev,1173,0,0
-World Bank Microdata Library,datapapers,8,0,0
-World Bank Microdata Library,ploswater,436,0,0
-World Bank Microdata Library,uncnewsletter,173,0,0
-World Bank Microdata Library,washdev,1173,0,0
-mWater,datapapers,8,0,0
-mWater,ploswater,436,0,0
-mWater,uncnewsletter,173,0,0
-mWater,washdev,1173,0,0
+platform,dataset,n_rows,das_text_hits,repo_url_hits,articles
+Akvo,aqua,1819,0,0,0
+Akvo,jwh,2013,0,0,0
+Akvo,ploswater,486,0,0,0
+Akvo,washdev,1173,0,0,0
+Akvo,ws,4884,0,0,0
+DHS Program,aqua,1819,1,0,1
+DHS Program,jwh,2013,4,0,4
+DHS Program,ploswater,486,4,4,4
+DHS Program,washdev,1173,8,6,8
+DHS Program,ws,4884,0,0,0
+GLAAS,aqua,1819,0,0,0
+GLAAS,jwh,2013,0,0,0
+GLAAS,ploswater,486,0,0,0
+GLAAS,washdev,1173,0,0,0
+GLAAS,ws,4884,0,0,0
+HDX,aqua,1819,0,0,0
+HDX,jwh,2013,0,0,0
+HDX,ploswater,486,3,3,3
+HDX,washdev,1173,1,1,1
+HDX,ws,4884,0,0,0
+IBNET,aqua,1819,0,0,0
+IBNET,jwh,2013,0,0,0
+IBNET,ploswater,486,1,1,1
+IBNET,washdev,1173,0,0,0
+IBNET,ws,4884,0,0,0
+JMP,aqua,1819,0,0,0
+JMP,jwh,2013,2,0,2
+JMP,ploswater,486,0,0,0
+JMP,washdev,1173,0,0,0
+JMP,ws,4884,0,0,0
+KoboToolbox,aqua,1819,0,0,0
+KoboToolbox,jwh,2013,0,0,0
+KoboToolbox,ploswater,486,0,0,0
+KoboToolbox,washdev,1173,0,0,0
+KoboToolbox,ws,4884,0,0,0
+MICS,aqua,1819,0,0,0
+MICS,jwh,2013,1,0,1
+MICS,ploswater,486,2,2,2
+MICS,washdev,1173,0,0,0
+MICS,ws,4884,0,0,0
+Project W,aqua,1819,0,0,0
+Project W,jwh,2013,0,0,0
+Project W,ploswater,486,0,0,0
+Project W,washdev,1173,0,0,0
+Project W,ws,4884,0,0,0
+SDG 6 Data Portal,aqua,1819,0,0,0
+SDG 6 Data Portal,jwh,2013,0,0,0
+SDG 6 Data Portal,ploswater,486,0,0,0
+SDG 6 Data Portal,washdev,1173,0,0,0
+SDG 6 Data Portal,ws,4884,0,0,0
+WPdx,aqua,1819,0,0,0
+WPdx,jwh,2013,0,0,0
+WPdx,ploswater,486,0,0,0
+WPdx,washdev,1173,0,0,0
+WPdx,ws,4884,0,0,0
+World Bank Microdata Library,aqua,1819,0,0,0
+World Bank Microdata Library,jwh,2013,0,0,0
+World Bank Microdata Library,ploswater,486,0,0,0
+World Bank Microdata Library,washdev,1173,0,0,0
+World Bank Microdata Library,ws,4884,0,0,0
+mWater,aqua,1819,0,0,0
+mWater,jwh,2013,0,0,0
+mWater,ploswater,486,0,0,0
+mWater,washdev,1173,0,0,0
+mWater,ws,4884,0,0,0
