@@ -61,8 +61,8 @@ render <- function(to, ext, extra = character()) {
 # at the Word defaults, so Pandoc, which reads styles only, would not pick it
 # up. reference_doc() writes a copy of the template whose styles carry that
 # look: Times New Roman 12 point with double line spacing for the text, black
-# Times New Roman headings, bold labels for the subheadings, and a table
-# style with a grid and a bold header row. The template file stays as the
+# Times New Roman headings, bold labels for the subheadings, a table style
+# with a grid and a bold header row, and page numbers in the footer. The template file stays as the
 # journal provides it.
 edit_docx <- function(docx, out, edit) {
   dir <- tempfile("docx")
@@ -105,12 +105,48 @@ reference_doc <- function(template, out) {
       paste0('\\1<w:pPr><w:keepNext/><w:keepLines/><w:outlineLvl w:val="1"/></w:pPr><w:rPr>', times,
              '<w:b/><w:bCs/><w:color w:val="auto"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr>\\2')
     )
+    # Line numbers follow the Normal style. In the template they stand in the
+    # default font at 11 point, so the style for them says so.
+    x <- replace_once(
+      x, '(<w:style [^>]*w:styleId="LineNumber">.*?)(</w:style>)',
+      paste0('\\1<w:rPr><w:rFonts w:asciiTheme="minorHAnsi" w:hAnsiTheme="minorHAnsi" w:cstheme="minorBidi"/>',
+             '<w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr>\\2')
+    )
     # Pandoc gives every table the style "Table"
     table_style <- paste0(
       '<w:style w:type="table" w:customStyle="1" w:styleId="Table"><w:name w:val="Table"/>',
       '<w:basedOn w:val="TableGrid"/><w:tblStylePr w:type="firstRow"><w:rPr><w:b/><w:bCs/></w:rPr></w:tblStylePr></w:style>'
     )
     x <- replace_once(x, "</w:styles>", paste0(table_style, "</w:styles>"))
+    writeLines(x, path, useBytes = TRUE)
+
+    # The guidelines ask for numbered pages and the template has none: a
+    # footer with the page number, centred. Pandoc takes over the footer of
+    # the reference file.
+    footer <- paste0(
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+      '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">',
+      '<w:p><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/><w:jc w:val="center"/></w:pPr>',
+      '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>',
+      '<w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>',
+      '</w:p></w:ftr>'
+    )
+    writeLines(footer, file.path(dir, "word", "footer1.xml"), useBytes = TRUE)
+    path <- file.path(dir, "word", "_rels", "document.xml.rels")
+    x <- replace_once(read_xml_text(path), "</Relationships>", paste0(
+      '<Relationship Id="rIdPageFooter" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" ',
+      'Target="footer1.xml"/></Relationships>'
+    ))
+    writeLines(x, path, useBytes = TRUE)
+    path <- file.path(dir, "[Content_Types].xml")
+    x <- replace_once(read_xml_text(path), "</Types>", paste0(
+      '<Override PartName="/word/footer1.xml" ',
+      'ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>'
+    ))
+    writeLines(x, path, useBytes = TRUE)
+    path <- file.path(dir, "word", "document.xml")
+    x <- replace_once(read_xml_text(path), "(<w:sectPr[^>]*>)(?=<w:pgSz)",
+                      '\\1<w:footerReference w:type="default" r:id="rIdPageFooter"/>')
     writeLines(x, path, useBytes = TRUE)
   })
 }
