@@ -4,12 +4,13 @@
 #   Rscript paper/render.R paper/drafts/v1.qmd
 #   Rscript paper/render.R vignettes/articles/jeslib-data-paper.qmd
 #
-# Writes paper/out/<name>.docx (styled with the JeSLIB template) and
+# Writes paper/out/<name>.docx (with the look of the JeSLIB template) and
 # paper/out/<name>.html, refreshes paper/references.bib from the Zotero
 # collection when Zotero is running, and reports:
 # - words of the main text (limit 1,000) and of the abstract (limit 250),
 # - tables (only Table 1 is allowed) and figures (none are allowed),
 # - whether the title contains "data" or "dataset",
+# - whether every citation key is in references.bib,
 # - whether the version DOI is still pending.
 # Exits with status 1 when a limit is broken.
 
@@ -56,7 +57,77 @@ render <- function(to, ext, extra = character()) {
   produced <- file.path(dirname(input), paste0(name, ".", ext))
   invisible(file.rename(produced, file.path(out_dir, paste0(name, ".", ext))))
 }
-render("docx", "docx", c("-M", paste0("reference-doc=", file.path(paper, "jeslib-template.docx"))))
+# The journal's template sets its look on each paragraph and leaves the styles
+# at the Word defaults, so Pandoc, which reads styles only, would not pick it
+# up. reference_doc() writes a copy of the template whose styles carry that
+# look: Times New Roman 12 point with double line spacing for the text, black
+# Times New Roman headings, bold labels for the subheadings, and a table
+# style with a grid and a bold header row. The template file stays as the
+# journal provides it.
+edit_docx <- function(docx, out, edit) {
+  dir <- tempfile("docx")
+  utils::unzip(docx, exdir = dir)
+  edit(dir)
+  target <- file.path(normalizePath(dirname(out)), basename(out))
+  unlink(target)
+  old <- setwd(dir)
+  on.exit(setwd(old))
+  files <- list.files(all.files = TRUE, recursive = TRUE)
+  # Word expects the content types first
+  files <- c("[Content_Types].xml", setdiff(files, "[Content_Types].xml"))
+  status <- system2("zip", c("-q", "-X", shQuote(target), shQuote(files)))
+  if (status != 0) stop("zip failed for ", out, call. = FALSE)
+  invisible(out)
+}
+read_xml_text <- function(path) paste(readLines(path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+replace_once <- function(x, pattern, replacement) {
+  if (lengths(regmatches(x, gregexpr(pattern, x, perl = TRUE))) != 1) {
+    stop("Template has changed: expected one match for ", pattern, call. = FALSE)
+  }
+  sub(pattern, replacement, x, perl = TRUE)
+}
+reference_doc <- function(template, out) {
+  times <- '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'
+  edit_docx(template, out, function(dir) {
+    path <- file.path(dir, "word", "styles.xml")
+    x <- read_xml_text(path)
+    x <- replace_once(
+      x, '(<w:style [^>]*w:styleId="Normal">.*?<w:qFormat/>)(</w:style>)',
+      paste0('\\1<w:pPr><w:spacing w:line="480" w:lineRule="auto"/></w:pPr><w:rPr>', times,
+             '<w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr>\\2')
+    )
+    x <- replace_once(
+      x, '(<w:style [^>]*w:styleId="Heading1">.*?)<w:rPr>.*?</w:rPr>(</w:style>)',
+      paste0('\\1<w:rPr>', times, '<w:color w:val="auto"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr>\\2')
+    )
+    x <- replace_once(
+      x, '(<w:style [^>]*w:styleId="Heading2">.*?)<w:pPr>.*?</w:pPr><w:rPr>.*?</w:rPr>(</w:style>)',
+      paste0('\\1<w:pPr><w:keepNext/><w:keepLines/><w:outlineLvl w:val="1"/></w:pPr><w:rPr>', times,
+             '<w:b/><w:bCs/><w:color w:val="auto"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr>\\2')
+    )
+    # Pandoc gives every table the style "Table"
+    table_style <- paste0(
+      '<w:style w:type="table" w:customStyle="1" w:styleId="Table"><w:name w:val="Table"/>',
+      '<w:basedOn w:val="TableGrid"/><w:tblStylePr w:type="firstRow"><w:rPr><w:b/><w:bCs/></w:rPr></w:tblStylePr></w:style>'
+    )
+    x <- replace_once(x, "</w:styles>", paste0(table_style, "</w:styles>"))
+    writeLines(x, path, useBytes = TRUE)
+  })
+}
+# The template starts with "Article Information" and has no title line above
+# it, so the title block that Pandoc writes from the YAML header is removed.
+drop_title_block <- function(docx) {
+  edit_docx(docx, docx, function(dir) {
+    path <- file.path(dir, "word", "document.xml")
+    x <- read_xml_text(path)
+    x <- gsub('(?s)<w:p>(?:(?!</w:p>).)*?<w:pStyle w:val="Title" ?/>.*?</w:p>', "", x, perl = TRUE)
+    writeLines(x, path, useBytes = TRUE)
+  })
+}
+
+reference <- reference_doc(file.path(paper, "jeslib-template.docx"), file.path(tempdir(), "jeslib-reference.docx"))
+render("docx", "docx", c("-M", paste0("reference-doc=", reference)))
+drop_title_block(file.path(out_dir, paste0(name, ".docx")))
 render("html", "html", c("-M", "embed-resources=true"))
 
 # Check the rendered Word file, which is what the journal receives.
@@ -68,7 +139,12 @@ line <- grep("^WORDCOUNT", log, value = TRUE)
 if (length(line) != 1) stop("Word count failed:\n", paste(log, collapse = "\n"), call. = FALSE)
 wc <- jsonlite::fromJSON(sub("^WORDCOUNT", "", line))
 
+# A citation key that is missing from references.bib shows as "(key?)"
+plain <- system2(quarto, c("pandoc", shQuote(docx), "-t", "plain", "--wrap=none"), stdout = TRUE)
+unresolved <- unique(unlist(regmatches(plain, gregexpr("[A-Za-z0-9_:-]+(?=\\?[);,\\]])", plain, perl = TRUE))))
+
 checks <- c(
+  citations_resolved = length(unresolved) == 0,
   main_text = wc$main_words <= 1000,
   abstract = wc$abstract_words <= 250,
   only_table_1 = wc$tables <= 1,
@@ -83,6 +159,7 @@ cat(sprintf("  abstract   %4d /  250 words\n", wc$abstract_words))
 cat(sprintf("  tables %d (only Table 1 allowed), figures %d (none allowed)\n", wc$tables, wc$images))
 for (s in names(wc$sections)) cat(sprintf("    %-32s %4d\n", s, wc$sections[[s]]))
 if (version_doi_pending) cat("  NOTE: no version DOI for ", paper_version, " in paper/version-dois.csv; the concept DOI stands in\n", sep = "")
+if (length(unresolved) > 0) cat("  Citation keys missing from references.bib: ", paste(unresolved, collapse = ", "), "\n", sep = "")
 failed <- names(checks)[!checks]
 if (length(failed) > 0) {
   cat("  FAILED: ", paste(failed, collapse = ", "), "\n", sep = "")

@@ -94,3 +94,6 @@ table1 <- rbind(
   )
 )
 table1$`Data repository and identifier` <- paste("Zenodo", doi_url(version_doi))
+# Column headings as the template words them
+names(table1) <- c("Label", "Name of data file/data set", "File types (file extension)",
+                   "Data repository and identifier (DOI or accession number)")
