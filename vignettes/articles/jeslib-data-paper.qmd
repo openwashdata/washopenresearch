@@ -1,5 +1,5 @@
 ---
-title: "washopenresearch: how FAIR is WASH? Dataset on data and code sharing practices in WASH research journals"
+title: "washopenresearch: how FAIR is WASH? A dataset on data and code sharing practices in WASH research journals"
 bibliography: ../../paper/references.bib
 csl: ../../paper/chicago-author-date-17th-edition.csl
 format:
@@ -33,7 +33,7 @@ cov_text <- function(name) {
 
 ## Article title
 
-washopenresearch: how FAIR is WASH? Dataset on data and code sharing practices in WASH research journals
+washopenresearch: how FAIR is WASH? A dataset on data and code sharing practices in WASH research journals
 
 ## Authors
 
@@ -63,7 +63,7 @@ for (a in authors) {
 
 ## Abstract
 
-washopenresearch is an R data package about data sharing in water, sanitation and hygiene (WASH) research. For each published article, it records whether and how the authors made their data available. Version `r paper_version` holds `r n_datasets` datasets with `r fmt(n_articles)` articles published from `r first_year` to `r last_year`. Each dataset covers every article of a journal in which WASH research makes up more than half of the output: `r n_iwa` journals of IWA Publishing and PLOS Water. More journals will be added as new datasets in future releases. For each article the data record bibliographic metadata, the data availability statement and its type, the supplementary files, author names, affiliations, countries and ORCID iDs, and keywords. The IWA journals were collected by paced crawling of open access article pages and are a snapshot of October 2026. PLOS Water is collected through its public API and updated monthly. A pipeline rebuilds every dataset from saved copies of the source pages and from tables that record each manual correction. It checks every dataset against written validation rules, and its reproducibility is tested on every change. The datasets are released on Zenodo under CC BY 4.0 as CSV, Excel and R data files with a data dictionary, and are documented on a package website (https://openwashdata.github.io/washopenresearch/). The data can support research on data sharing practices, journal and funder policy work, the discovery of reusable WASH data, and the evaluation of training in open data practices.
+washopenresearch is an R data package about data sharing in water, sanitation and hygiene (WASH) research. For each published article, it records whether and how the authors made their data available. Version `r paper_version` holds `r n_datasets` datasets with `r fmt(n_articles)` articles published from `r first_year` to `r last_year`. Each dataset covers every article of a journal in which WASH research makes up more than half of the output: `r n_iwa` journals of IWA Publishing and PLOS Water. More journals will be added as new datasets in future releases. For each article the data record bibliographic metadata, the data availability statement and its type, the supplementary files, author names, affiliations, countries, ORCID iDs, and keywords. The IWA journals were collected by data extraction from open access article pages and are a snapshot of October 2026. PLOS Water is collected through its public API and updated monthly. A pipeline rebuilds every dataset from saved copies of the source pages and from tables that record each manual correction. It checks every dataset against written validation rules, and its reproducibility is tested on every change. The datasets are released on Zenodo under CC BY 4.0 as CSV, Excel and R data files with a data dictionary, and are documented on a package website (https://openwashdata.github.io/washopenresearch/). The data can support research on data sharing practices, journal and funder policy work, the discovery of reusable WASH data, and the evaluation of training in open data practices.
 
 ## Keywords
 
@@ -73,7 +73,7 @@ data availability statements, data sharing, open research data, FAIR data, water
 
 We started collecting these data to establish a baseline of data sharing practices in the water, sanitation and hygiene (WASH) sector. Similar baselines exist for other fields, for example agricultural research [@baxter2024data], and for the data policies of journals [@wiley2026evolving]. Our baseline shows which files authors attach to their articles or deposit in repositories. It also helps us find data that could be republished through the data sharing workflows of openwashdata, a community for open data in WASH [@openwashdata_website].
 
-We also teach an online course, data science for openwashdata [@ds4owd], on R, Git and GitHub, and Quarto, in which participants share a dataset following the FAIR principles [@wilkinson2016fair] as part of a capstone project. The baseline will let us track whether these courses leave a lasting mark on the research practices of participants.
+We also teach an online course: data science for openwashdata [@ds4owd], on R, Git and GitHub, and Quarto, in which participants share a dataset following the FAIR principles [@wilkinson2016fair] as part of a capstone project. The baseline will let us track whether these courses leave a lasting mark on the research practices of participants.
 
 The work is partly funded by the Open Research Data Program of the ETH Board, through two openwashdata Explore projects (2023 to 2026).
 
@@ -102,11 +102,11 @@ Each row is one article. The IWA datasets share `r n_vars_iwa` variables on arti
 
 The IWA journals were collected by one scraper written in R [@rcore2026] that drives a headless browser through the tables of contents and reads each open access article page. The `r n_iwa` IWA datasets are a snapshot of October 2026, because the publisher's website has refused the scraper since then and the project does not collect under a false client name. PLOS Water comes from the public PLOS search API and the article XML and is updated monthly. Every client identifies the project, checks robots.txt and paces its requests.
 
-A monthly command adds new issues of PLOS Water to the raw snapshots and logs what each run added. A targets pipeline [@landau2021targets] then builds the datasets from the committed snapshots. The versions of all R packages are pinned with renv [@renv]. Manual corrections live in decision sheets keyed on the article identifier. When no rule can classify a data availability statement or match an affiliation to a country, the record goes to a review sheet, and a person decides. A validation gate stops the build when a dataset differs from the dictionary, repeats a key, holds an email address, phone number or access token, uses a country name outside the United Nations list, or loses an article without a listed reason. On every push, continuous integration rebuilds the datasets and fails when they differ from the committed data.
+A monthly command adds new issues of PLOS Water to the raw snapshots and logs what each run added. A targets pipeline [@landau2021targets] then builds the datasets from the committed snapshots. The versions of all R packages are pinned with renv [@renv]. When no rule can classify a data availability statement or match an affiliation to a country, the record goes to a review sheet, and a person decides. A validation gate stops the build when a dataset differs from the dictionary, repeats a key, holds an email address, phone number or access token, uses a country name outside the United Nations list, or loses an article without a listed reason. On every push, continuous integration rebuilds the datasets and fails when they differ from the committed data.
 
 The dataset began as version 0.0.1 in May 2024 with `washdev` as its first journal, collected with a Python scraper and spreadsheets [@zhong2024washopenresearch]. From July 2026 the lead author reworked it into its current state. The scraper moved to R, the other datasets were added, author email addresses were removed, and the build became the pipeline described above. Most commits of this rework were written with the AI assistant Claude (Anthropic) under the lead author's direction, and each such commit carries a trailer that says so [@washopenresearch_1_0_0].
 
-From version 1.0.0 on, the schema stays stable. New data appear monthly as minor versions, at present for PLOS Water only. A release may append new journal issues and correct records through decision sheets, each correction with a changelog line. New sources arrive as new datasets and never change existing ones. A major version would signal a schema change. The variables on shared code prepare analyses of reproducibility. As for other growing datasets [@loisel2026cpeats], NEWS.md records every release with a coverage table. The package website is built with pkgdown [@pkgdown]. Zenodo gives each release its own version DOI and the dataset a concept DOI that resolves to the newest version [@gee2026hunt]. Users cite the version DOI of the release they used (for this article `r doi_url(version_doi)`), or the concept DOI (`r doi_url(concept_doi)`) for the dataset as it keeps changing.
+From version 1.0.0 on, the schema stays stable. New data appear monthly as minor versions, at present for PLOS Water only. A release may append new journal issues and correct records, and each correction has a changelog line. New sources arrive as new datasets and never change existing ones. A major version would signal a schema change. The variables on shared code prepare analyses of reproducibility. As for other growing datasets [@loisel2026cpeats], NEWS.md records every release with a coverage table. The package website is built with pkgdown [@pkgdown]. Zenodo gives each release its own version DOI and the dataset a concept DOI that resolves to the newest version [@gee2026hunt]. Users cite the version DOI of the release they used (for this article `r doi_url(version_doi)`), or the concept DOI (`r doi_url(concept_doi)`) for the dataset as it keeps changing.
 
 # Limitations
 
@@ -127,7 +127,7 @@ Other acknowledgements: none \[to follow: confirmation\]. The manuscript was dra
 
 ## Data Availability Statement
 
-The data and materials described in this Data in Action article can be freely and openly accessed on Zenodo under `r doi_url(version_doi)`. Please see Table 1 for details and links to the data.
+The data and materials described in this Data in Action article can be freely and openly accessed on Zenodo under `r doi_url(version_doi)`, under the licence CC BY 4.0. Please see Table 1 for details and links to the data.
 
 ## Conflict of interest
 
