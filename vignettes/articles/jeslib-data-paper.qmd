@@ -1,5 +1,5 @@
 ---
-title: "washopenresearch: how FAIR is WASH? A dataset on data and code sharing practices in WASH research journals"
+title: "washopenresearch: A dataset on data and code sharing practices in WASH research journals"
 bibliography: ../../paper/references.bib
 csl: ../../paper/chicago-author-date-17th-edition.csl
 format:
@@ -33,7 +33,7 @@ cov_text <- function(name) {
 
 ## Article title
 
-washopenresearch: how FAIR is WASH? A dataset on data and code sharing practices in WASH research journals
+washopenresearch: A dataset on data and code sharing practices in WASH research journals
 
 ## Authors
 
@@ -45,19 +45,20 @@ washopenresearch: how FAIR is WASH? A dataset on data and code sharing practices
 # never shows them.
 authors <- list(
   c("Lars Schöbitz (corresponding author)", "0000-0003-2196-5015"),
-  c("Mian Zhong", "0009-0009-4546-7214"),
+  c("Mian Zhong", "0009-0009-4546-7214", "Johns Hopkins University, \\[department and postal address to follow\\]. The work for this article was done at Global Health Engineering, ETH Zürich, Zürich, Switzerland"),
   c("Ludwig Luz", "0009-0007-9248-3204"),
   c("Yash Dubey", "0009-0001-2849-970X"),
   c("Elizabeth Tilley", "0000-0002-2095-9724")
 )
-affiliation <- "Global Health Engineering, ETH Zürich, Clausiusstrasse 37, CLD D 10.1, 8092 Zürich, Switzerland"
+affiliation <- "Global Health Engineering, ETH Zürich, Clausiusstrasse 37, 8092 Zürich, Switzerland"
 emails_file <- rprojroot::find_package_root_file("data-raw", "private", "author-emails.csv")
 emails <- if (file.exists(emails_file)) read.csv(emails_file) else data.frame(orcid = character(), email = character())
 for_journal <- isTRUE(knitr::pandoc_to("docx"))
 for (a in authors) {
   email <- emails$email[emails$orcid == a[2]]
   contact <- if (!for_journal) "" else if (length(email) == 1) paste0(" ", gsub("@", "\\\\@", email), ".") else " Email \\[to follow\\]."
-  cat("- ", a[1], ". ", affiliation, ".", contact, " ORCID ", a[2], ".\n", sep = "")
+  # A third element replaces the shared affiliation for that author
+  cat("- ", a[1], ". ", if (length(a) == 3) a[3] else affiliation, ".", contact, " ORCID ", a[2], ".\n", sep = "")
 }
 ```
 
@@ -123,7 +124,7 @@ Ethics approval and consent to participate: not applicable. The data describe pu
 
 Funding: Open Research Data Program of the ETH Board, no grant number (E.T., L.S.).
 
-Other acknowledgements: none \[to follow: confirmation\]. The manuscript was drafted with the AI assistant Claude (Anthropic) from the lead author's written answers and edited by him.
+Other acknowledgements: none \[to follow: confirmation\]. The manuscript was drafted with the AI assistant Claude (Anthropic) from the lead author's written answers and edited by him. The written answers, the two drafts by the assistant and the prompts are in the folders paper and prompts of the repository, on the branch paper/jeslib (https://github.com/openwashdata/washopenresearch/tree/paper/jeslib).
 
 ## Data Availability Statement
 
